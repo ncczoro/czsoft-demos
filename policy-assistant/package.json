@@ -1,0 +1,22 @@
+{
+  "name": "policy-assistant",
+  "version": "1.0.0",
+  "description": "Ask a company handbook questions and get answers with sources, using local open models. A CZsoft demo.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "index": "node scripts/build-index.ts",
+    "start": "node src/server.ts",
+    "eval": "node scripts/eval.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
+  }
+}

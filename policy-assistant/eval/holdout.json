@@ -1,0 +1,14 @@
+[
+  { "q": "Nghỉ ốm 3 ngày có cần giấy tờ gì không?", "doc": "02-nghi-phep", "expect": "y tế" },
+  { "q": "Đi taxi trong thành phố có được công ty thanh toán không?", "doc": "03-cong-tac-phi", "expect": "hoá đơn|hóa đơn|biên nhận" },
+  { "q": "Chưa quyết toán khoản tạm ứng cũ thì có tạm ứng tiếp được không?", "doc": "04-tam-ung-hoan-ung", "expect": "không" },
+  { "q": "Mật khẩu phải dài ít nhất bao nhiêu ký tự?", "doc": "06-bao-mat-va-ai", "expect": "12" },
+  { "q": "Máy tính xách tay được thay mới sau mấy năm?", "doc": "07-thiet-bi", "expect": "4" },
+  { "q": "Học khoá 25 triệu thì có phải cam kết làm việc không?", "doc": "08-dao-tao", "expect": "12 tháng" },
+  { "q": "Mua văn phòng phẩm 8 triệu thì ai duyệt?", "doc": "05-mua-sam", "expect": "trưởng bộ phận" },
+  { "q": "How far in advance must I register 3 days of leave?", "doc": "02-nghi-phep", "expect": "3" },
+  { "q": "What is the daily allowance for domestic business trips?", "doc": "03-cong-tac-phi", "expect": "300[.,]000" },
+  { "q": "Can I read work email on my personal phone?", "doc": "07-thiet-bi", "expect": "device management|management app|install" },
+  { "q": "Công ty có xe đưa đón nhân viên không?", "refuse": true },
+  { "q": "Do employees get stock options?", "refuse": true }
+]

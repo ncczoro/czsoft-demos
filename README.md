@@ -6,7 +6,7 @@ with its own README, tests and dependencies.
 | Demo | What it does | Status |
 | --- | --- | --- |
 | [einvoice-reader](einvoice-reader) | Reads Vietnamese e-invoice XML in the browser, checks the arithmetic, exports CSV | Ready |
-| policy-assistant | Answers questions from a company handbook, citing its sources | Planned |
+| [policy-assistant](policy-assistant) | Answers questions from a company handbook with local open models, citing its sources | Ready |
 | field-app | Offline checklist app for field staff (Expo) | Planned |
 
 ## Rules for every demo
