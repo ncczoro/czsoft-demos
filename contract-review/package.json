@@ -1,0 +1,22 @@
+{
+  "name": "contract-review",
+  "version": "1.0.0",
+  "description": "Reads a Vietnamese contract, extracts its key terms with the sentence each came from, and checks them against a company checklist. A CZsoft demo.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "contracts": "node scripts/make-contracts.ts",
+    "start": "node src/server.ts",
+    "eval": "node scripts/eval.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
+  }
+}
