@@ -16,6 +16,7 @@ with its own README, tests and dependencies.
 | [receipt-reader](receipt-reader) | Reads a photo of a shop receipt with a local vision model; code checks that the numbers add up and sends any that do not to a person | Ready |
 | [field-app](field-app) | A phone app for inspections that works offline: answers saved on the phone, an outbox that sends in order and never twice (Expo) | Ready |
 | [loyalty-app](loyalty-app) | A member card app: a QR code that changes every 30 seconds, points by tier that expire oldest first, rewards (Expo) | Ready |
+| [delivery-app](delivery-app) | A driver's route app: a short stop order on a map, signature and cash on delivery, works offline (Expo) | Ready |
 
 ## Rules for every demo
 
