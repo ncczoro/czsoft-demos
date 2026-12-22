@@ -45,7 +45,8 @@ export const DESCRIPTIONS: Record<FieldName, string> = {
   auto_renewal: 'true only if the contract renews or extends automatically unless someone gives notice.',
   notice_days: 'Days of written notice needed to end the contract or stop the renewal. null if none. Not notices about maintenance schedules.',
   penalty_percent: 'Contractual penalty for breach as a percent. If there is a weekly or daily rate with a total maximum, give the maximum. null if no penalty.',
-  liability_cap_percent: 'Maximum total compensation as a percent of the contract value (the whole contract value = 100). null if compensation is unlimited or not capped.',
+  liability_cap_percent:
+    'Maximum total compensation as a percent of the contract value. A cap equal to the total contract value (bằng tổng giá trị hợp đồng) is 100. null only if compensation has no limit.',
   dispute:
     'Where disputes go: court_vn (a Vietnamese court), arbitration_vn (arbitration in Vietnam, such as VIAC or in Hà Nội), court_abroad, arbitration_abroad (such as Singapore or Hong Kong), none if not stated.',
   confidentiality: 'true if there is a confidentiality clause.',
@@ -81,4 +82,19 @@ export const SCHEMA = {
     ]),
   ),
   required: FIELD_NAMES,
+}
+
+/**
+ * Words a quote must contain for its value to count: a payment term has to be quoted from a sentence about payment,
+ * not from the sentence about issuing invoices. Compared without accents.
+ */
+export const TOPICS: Partial<Record<FieldName, RegExp>> = {
+  vat_included: /vat|gtgt|gia tri gia tang/,
+  payment_days: /thanh toan|payment|pay/,
+  deposit_percent: /tam ung|dat coc|advance|deposit/,
+  auto_renewal: /gia han|keo dai|renew|extend/,
+  notice_days: /cham dut|gia han|keo dai|terminat|renew/,
+  penalty_percent: /phat|penalt/,
+  liability_cap_percent: /boi thuong|liab|compensat/,
+  warranty_months: /bao hanh|warrant/,
 }
