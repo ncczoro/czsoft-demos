@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        demo: [einvoice-reader, policy-assistant, vietqr-pay, qr-menu, booking, product-search]
+        demo: [einvoice-reader, policy-assistant, vietqr-pay, qr-menu, booking, product-search, support-agent]
     defaults:
       run:
         working-directory: ${{ matrix.demo }}
