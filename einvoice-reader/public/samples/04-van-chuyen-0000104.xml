@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic sample made by CZsoft for a demo. Not a real invoice. -->
+<HDon>
+  <DLHDon Id="data">
+    <TTChung>
+      <PBan>2.0.0</PBan><THDon>Hóa đơn giá trị gia tăng</THDon><KHMSHDon>1</KHMSHDon><KHHDon>K26TAA</KHHDon>
+      <SHDon>0000104</SHDon><NLap>2026-12-15</NLap><DVTTe>VND</DVTTe><HTTToan>Chuyển khoản</HTTToan>
+    </TTChung>
+    <NDHDon>
+      <NBan><Ten>CÔNG TY TNHH VẬN TẢI MẪU E (DỮ LIỆU MẪU)</Ten><MST>0000000005</MST><DChi>Địa chỉ mẫu, Cần Thơ</DChi></NBan>
+      <NMua><Ten>CÔNG TY CP THƯƠNG MẠI MẪU B (DỮ LIỆU MẪU)</Ten><MST>0000000002</MST><DChi>Địa chỉ mẫu, TP. Hồ Chí Minh</DChi></NMua>
+      <DSHHDVu>
+        <HHDVu><TChat>1</TChat><STT>1</STT><THHDVu>Cước vận chuyển TP. Hồ Chí Minh – Hà Nội</THHDVu><DVTinh>Chuyến</DVTinh><SLuong>3</SLuong><DGia>4200000</DGia><ThTien>12600000</ThTien><TSuat>8%</TSuat></HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat><TSuat>8%</TSuat><ThTien>12600000</ThTien><TThue>1008000</TThue></LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>12600000</TgTCThue><TgTThue>1108000</TgTThue><TgTTTBSo>13708000</TgTTTBSo>
+        <TgTTTBChu>Mười ba triệu bảy trăm linh tám nghìn đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <DSCKS><NBan><Signature xmlns="http://www.w3.org/2000/09/xmldsig#" Id="seller"><SignedInfo><Reference URI="#data"><DigestValue>DU-LIEU-MAU</DigestValue></Reference></SignedInfo><SignatureValue>CHU-KY-MAU-KHONG-PHAI-CHU-KY-THAT</SignatureValue><KeyInfo><X509Data><X509SubjectName>CN=CÔNG TY TNHH VẬN TẢI MẪU E (DỮ LIỆU MẪU)</X509SubjectName></X509Data></KeyInfo></Signature></NBan></DSCKS>
+</HDon>

@@ -1,0 +1,26 @@
+{
+  "name": "einvoice-reader",
+  "version": "1.0.0",
+  "description": "Read Vietnamese e-invoice XML in the browser, check the arithmetic and export CSV. A CZsoft demo.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "check": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "samples": "node scripts/make-samples.ts",
+    "bench": "node scripts/bench.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5"
+  }
+}

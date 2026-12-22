@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic sample made by CZsoft for a demo. Not a real invoice. -->
+<HDon>
+  <DLHDon Id="data">
+    <TTChung>
+      <PBan>2.0.0</PBan><THDon>Hóa đơn giá trị gia tăng</THDon><KHMSHDon>1</KHMSHDon><KHHDon>K26TAA</KHHDon>
+      <SHDon>0000103</SHDon><NLap>2026-12-08</NLap><DVTTe>VND</DVTTe><HTTToan>Chuyển khoản</HTTToan>
+    </TTChung>
+    <NDHDon>
+      <NBan><Ten>TRUNG TÂM ĐÀO TẠO MẪU D (DỮ LIỆU MẪU)</Ten><MST>0000000004</MST><DChi>Địa chỉ mẫu, Đà Nẵng</DChi></NBan>
+      <NMua><Ten>CÔNG TY CP THƯƠNG MẠI MẪU B (DỮ LIỆU MẪU)</Ten><MST>0000000002</MST><DChi>Địa chỉ mẫu, TP. Hồ Chí Minh</DChi></NMua>
+      <DSHHDVu>
+        <HHDVu><TChat>1</TChat><STT>1</STT><THHDVu>Khoá đào tạo kế toán nội bộ</THHDVu><DVTinh>Khoá</DVTinh><SLuong>1</SLuong><DGia>8000000</DGia><ThTien>8000000</ThTien><TSuat>KCT</TSuat></HHDVu>
+        <HHDVu><TChat>1</TChat><STT>2</STT><THHDVu>Tài liệu in kèm khoá học</THHDVu><DVTinh>Bộ</DVTinh><SLuong>10</SLuong><DGia>150000</DGia><ThTien>1500000</ThTien><TSuat>8%</TSuat></HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat><TSuat>KCT</TSuat><ThTien>8000000</ThTien><TThue>0</TThue></LTSuat>
+          <LTSuat><TSuat>8%</TSuat><ThTien>1500000</ThTien><TThue>120000</TThue></LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>9500000</TgTCThue><TgTThue>120000</TgTThue><TgTTTBSo>9620000</TgTTTBSo>
+        <TgTTTBChu>Chín triệu sáu trăm hai mươi nghìn đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <DSCKS></DSCKS>
+</HDon>
