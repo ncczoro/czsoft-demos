@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>H10 · CÀ PHÊ MẪU SÂN THƯỢNG (DỮ LIỆU MẪU)</title>
+<style>
+body{margin:0}
+.scene{display:inline-block;padding:46px 40px;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),rgba(0,0,0,.25)),#a08a72;overflow:hidden;position:relative}
+.paper{position:relative;background:#f6f4ee;color:#1f1f1f;padding:18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform: rotate(-2.6deg);filter: }
+.c{text-align:center}.b{font-weight:700}.big{font-size:1.12em}.small{font-size:.85em}.th{font-weight:700;border-bottom:1px solid #999}
+.row{display:flex;justify-content:space-between;gap:8px}
+hr{border:0;border-top:1px dashed #666;margin:6px 0}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(92deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.26) 32%,transparent 58%)}
+.fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 25%,rgba(246,244,238,.6) 48%,transparent 85%)}
+.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.22;mix-blend-mode:multiply;pointer-events:none}
+.paper{width:250px;font:12px/1.4 Helvetica,Arial,sans-serif}.grow{flex:1}.qty{width:28px;text-align:center}.amt{width:62px;text-align:right}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="crumple"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<div class="scene">
+<div class="paper">
+<div class="c b big">CÀ PHÊ MẪU SÂN THƯỢNG</div>
+<div class="c small">102 Đường Mẫu 8, P. Mẫu Hai</div>
+<div class="c b">RECEIPT</div>
+<div class="row "><span>Bill: 1031-0338</span><span>Table: 18</span></div>
+<div class="row "><span>Date: 31-10-2026</span><span>Time: 20:11</span></div>
+<div>Cashier: NV02</div><hr>
+<div class="row th"><span class="grow">Item</span><span class="qty">Qty</span><span class="amt">Amount</span></div>
+<div class="row"><span class="grow">Matcha đá xay<br><span class="small">@60,500</span></span><span class="qty">3</span><span class="amt">181,500</span></div>
+<div class="row"><span class="grow">Nước cam ép<br><span class="small">@46,000</span></span><span class="qty">2</span><span class="amt">92,000</span></div>
+<div class="row"><span class="grow">Cà phê sữa đá<br><span class="small">@32,000</span></span><span class="qty">2</span><span class="amt">64,000</span></div>
+<hr>
+<div class="row "><span>Sub total</span><span>337,500</span></div>
+<div class="row "><span>Discount</span><span>-20,000</span></div>
+
+<div class="row b big"><span>TOTAL</span><span>317,500</span></div>
+<div class="row "><span>Cash received</span><span>500,000</span></div><div class="row "><span>Change</span><span>182,500</span></div>
+<hr>
+
+<div class="c">Thank you! See you again</div>
+<div class="c small">SAMPLE DATA - DỮ LIỆU MẪU</div>
+
+
+</div>
+<svg class="grain"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+</div>
+</body>
+</html>

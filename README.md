@@ -13,6 +13,7 @@ with its own README, tests and dependencies.
 | [product-search](product-search) | Shop search that copes with missing accents, typos and plain descriptions, with a local model | Ready |
 | [support-agent](support-agent) | A support agent that looks up, cancels and refunds orders with tools; code enforces the rules and staff approve refunds | Ready |
 | [contract-review](contract-review) | Reads a contract, extracts 13 terms with their source sentences, and checks them against a company checklist | Ready |
+| [receipt-reader](receipt-reader) | Reads a photo of a shop receipt with a local vision model; code checks that the numbers add up and sends any that do not to a person | Ready |
 | field-app | Offline checklist app for field staff (Expo) | Planned |
 
 ## Rules for every demo
