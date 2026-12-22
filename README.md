@@ -10,6 +10,7 @@ with its own README, tests and dependencies.
 | [vietqr-pay](vietqr-pay) | A payment page that makes a VietQR code for each order, and checks codes against the shop's account | Ready |
 | [qr-menu](qr-menu) | Order from the table by QR code; the kitchen screen updates live | Ready |
 | [booking](booking) | Appointment booking for a clinic: free slots, no double booking, a calendar invite | Ready |
+| [product-search](product-search) | Shop search that copes with missing accents, typos and plain descriptions, with a local model | Ready |
 | field-app | Offline checklist app for field staff (Expo) | Planned |
 
 ## Rules for every demo

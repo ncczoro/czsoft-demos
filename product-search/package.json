@@ -1,0 +1,25 @@
+{
+  "name": "product-search",
+  "version": "1.0.0",
+  "description": "Shop search that finds products when customers type without accents, with typos or in their own words. A CZsoft demo.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "index": "node scripts/build-index.ts",
+    "start": "node src/server.ts",
+    "eval": "node scripts/eval.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "minisearch": "^7.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
+  }
+}
