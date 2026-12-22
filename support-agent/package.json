@@ -1,0 +1,21 @@
+{
+  "name": "support-agent",
+  "version": "1.0.0",
+  "description": "A customer support agent that looks up, cancels and refunds orders with tools, where code enforces the rules and staff approve every refund. A CZsoft demo.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "eval": "node scripts/eval.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
+  }
+}

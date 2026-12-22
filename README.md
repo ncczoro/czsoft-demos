@@ -11,6 +11,7 @@ with its own README, tests and dependencies.
 | [qr-menu](qr-menu) | Order from the table by QR code; the kitchen screen updates live | Ready |
 | [booking](booking) | Appointment booking for a clinic: free slots, no double booking, a calendar invite | Ready |
 | [product-search](product-search) | Shop search that copes with missing accents, typos and plain descriptions, with a local model | Ready |
+| [support-agent](support-agent) | A support agent that looks up, cancels and refunds orders with tools; code enforces the rules and staff approve refunds | Ready |
 | field-app | Offline checklist app for field staff (Expo) | Planned |
 
 ## Rules for every demo
