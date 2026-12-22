@@ -1,0 +1,33 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        demo: [einvoice-reader, policy-assistant, vietqr-pay, qr-menu, booking]
+    defaults:
+      run:
+        working-directory: ${{ matrix.demo }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.demo }}/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      # Web demos built with Vite also build their static site.
+      - if: hashFiles(format('{0}/vite.config.ts', matrix.demo)) != ''
+        run: npm run build

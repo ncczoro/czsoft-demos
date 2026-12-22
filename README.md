@@ -7,6 +7,9 @@ with its own README, tests and dependencies.
 | --- | --- | --- |
 | [einvoice-reader](einvoice-reader) | Reads Vietnamese e-invoice XML in the browser, checks the arithmetic, exports CSV | Ready |
 | [policy-assistant](policy-assistant) | Answers questions from a company handbook with local open models, citing its sources | Ready |
+| [vietqr-pay](vietqr-pay) | A payment page that makes a VietQR code for each order, and checks codes against the shop's account | Ready |
+| [qr-menu](qr-menu) | Order from the table by QR code; the kitchen screen updates live | Ready |
+| [booking](booking) | Appointment booking for a clinic: free slots, no double booking, a calendar invite | Ready |
 | field-app | Offline checklist app for field staff (Expo) | Planned |
 
 ## Rules for every demo
@@ -16,7 +19,8 @@ with its own README, tests and dependencies.
 - **Runs from the README** on a clean machine with Node 24, and its tests pass.
 - **Claims are measured.** Any number quoted about a demo comes from a script in its folder.
 
-Code is MIT-licensed. See [LICENSE](LICENSE).
+Every push and pull request runs each demo's type check and tests on GitHub Actions
+([`.github/workflows/test.yml`](.github/workflows/test.yml)). Code is MIT-licensed. See [LICENSE](LICENSE).
 
 ---
 
