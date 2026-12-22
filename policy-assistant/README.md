@@ -72,7 +72,7 @@ Apple M2 with 16 GB of memory, Ollama 0.40.25, Node 24.24.0, 22 December 2026 (U
 - **The held-out set was written after tuning and run once**, with no changes after it. Full answers are in
   `eval/results.md` and `eval/results-holdout.md`.
 - An answer counts as correct when it contains the expected fact (a pattern per question) and cites at least one
-  source. A person still read every answer; one held-out answer says "3 days in advance" where the handbook says
+  source. Every answer was also read, not only pattern-matched: one held-out answer says "3 days in advance" where the handbook says
   3 *working* days, which the pattern accepted.
 - **Nothing leaves the machine.** While answering, the browser talked only to `127.0.0.1:4500` (Chrome's network
   log) and Ollama held connections only to `127.0.0.1` (`lsof`).
