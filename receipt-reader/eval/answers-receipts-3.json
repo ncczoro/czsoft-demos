@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "T01",
+    "receipt": {
+      "merchant": "CỬA HÀNG TIỆN LỢI MẪU 24H",
+      "number": "HD025720",
+      "date": "2026-10-12",
+      "time": "11:04",
+      "payment": "ewallet",
+      "items": [
+        {
+          "name": "Sữa tuơi ít đường 1L",
+          "qty": 2,
+          "unitPrice": 37000,
+          "amount": 74000
+        },
+        {
+          "name": "Khăn giấy hộp",
+          "qty": 3,
+          "unitPrice": 20000,
+          "amount": 60000
+        },
+        {
+          "name": "Bột giặt 800g",
+          "qty": 3,
+          "unitPrice": 45000,
+          "amount": 135000
+        },
+        {
+          "name": "Trứng gà vi 10",
+          "qty": 3,
+          "unitPrice": 35000,
+          "amount": 105000
+        }
+      ],
+      "subtotal": 374000,
+      "discount": 0,
+      "vat": 29920,
+      "vatAdded": true,
+      "total": 403920
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 374000,
+        "found": 374000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 403920,
+        "found": 403920
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 29920,
+        "found": 29920
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-10-12"
+      }
+    ],
+    "ok": true,
+    "ms": 18550
+  },
+  {
+    "id": "T02",
+    "receipt": {
+      "merchant": "MẪU COFFEE - CN 1",
+      "number": "1212-0392",
+      "date": "2026-12-12",
+      "time": "08:40",
+      "payment": "ewallet",
+      "items": [
+        {
+          "name": "Trà sữa trân châu",
+          "qty": 4,
+          "unitPrice": 43000,
+          "amount": 172000
+        },
+        {
+          "name": "Sinh tố bơ",
+          "qty": 1,
+          "unitPrice": 54000,
+          "amount": 54000
+        },
+        {
+          "name": "Bạc xỉu",
+          "qty": 4,
+          "unitPrice": 35000,
+          "amount": 140000
+        }
+      ],
+      "subtotal": 366000,
+      "discount": 20000,
+      "vat": 27680,
+      "vatAdded": true,
+      "total": 373680
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 366000,
+        "found": 366000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 373680,
+        "found": 373680
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 27680,
+        "found": 27680
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-12-12"
+      }
+    ],
+    "ok": true,
+    "ms": 16298
+  },
+  {
+    "id": "T03",
+    "receipt": {
+      "merchant": "QUÁN NƯỚNG MÃU BẾP LỬA",
+      "number": "006207",
+      "date": "2026-10-11",
+      "time": "15:30",
+      "payment": "card",
+      "items": [
+        {
+          "name": "Gỏi cuốn tôm thịt",
+          "qty": 3,
+          "unitPrice": 65000,
+          "amount": 195000
+        },
+        {
+          "name": "Bia lon",
+          "qty": 3,
+          "unitPrice": 25000,
+          "amount": 75000
+        },
+        {
+          "name": "Sườn nướng",
+          "qty": 2,
+          "unitPrice": 155000,
+          "amount": 310000
+        },
+        {
+          "name": "Lẩu thái hải sản",
+          "qty": 2,
+          "unitPrice": 289000,
+          "amount": 578000
+        },
+        {
+          "name": "Gà nướng muối ớt",
+          "qty": 1,
+          "unitPrice": 185000,
+          "amount": 185000
+        }
+      ],
+      "subtotal": 1343000,
+      "discount": 201000,
+      "vat": 91360,
+      "vatAdded": true,
+      "total": 1233360
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 1343000,
+        "found": 1343000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 1233360,
+        "found": 1233360
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 91360,
+        "found": 91360
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-10-11"
+      }
+    ],
+    "ok": true,
+    "ms": 15054
+  },
+  {
+    "id": "T04",
+    "receipt": {
+      "merchant": "QUẦY THUỐC MẪU TÂM AN",
+      "number": "NT26-71193",
+      "date": "2026-11-15",
+      "time": "14:44",
+      "payment": "unknown",
+      "items": [
+        {
+          "name": "Nước muối sinh lý 0,9%",
+          "qty": 2,
+          "unitPrice": 6000,
+          "amount": 12000
+        },
+        {
+          "name": "Oresol",
+          "qty": 2,
+          "unitPrice": 3500,
+          "amount": 7000
+        },
+        {
+          "name": "Dầu giố",
+          "qty": 2,
+          "unitPrice": 28000,
+          "amount": 56000
+        }
+      ],
+      "subtotal": 75000,
+      "discount": 0,
+      "vat": 3571,
+      "vatAdded": false,
+      "total": 75000
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 75000,
+        "found": 75000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 75000,
+        "found": 75000
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 3571,
+        "found": 3571
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-11-15"
+      }
+    ],
+    "ok": true,
+    "ms": 9355
+  },
+  {
+    "id": "T05",
+    "receipt": {
+      "merchant": "CỬA HÀNG TIỆN LỢI MẪU 24H",
+      "number": "HD028217",
+      "date": "2026-11-26",
+      "time": "16:43",
+      "payment": "card",
+      "items": [
+        {
+          "name": "Mì gói tôm chua cay",
+          "qty": 4,
+          "unitPrice": 5000,
+          "amount": 20000
+        },
+        {
+          "name": "Sữa tươi ít đường 1L",
+          "qty": 3,
+          "unitPrice": 37000,
+          "amount": 111000
+        },
+        {
+          "name": "Dầu ăn 1L",
+          "qty": 2,
+          "unitPrice": 57000,
+          "amount": 114000
+        },
+        {
+          "name": "Trứng gà vi 10",
+          "qty": 2,
+          "unitPrice": 35000,
+          "amount": 70000
+        },
+        {
+          "name": "Sữa chua lốc 4",
+          "qty": 2,
+          "unitPrice": 29500,
+          "amount": 59000
+        }
+      ],
+      "subtotal": 374000,
+      "discount": 10000,
+      "vat": 0,
+      "vatAdded": false,
+      "total": 364000
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 374000,
+        "found": 374000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 364000,
+        "found": 364000
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-11-26"
+      }
+    ],
+    "ok": true,
+    "ms": 20675
+  },
+  {
+    "id": "T06",
+    "receipt": {
+      "merchant": "MẪU COFFEE - CN 1",
+      "number": "0915-0059",
+      "date": "2026-09-15",
+      "time": "07:19",
+      "payment": "card",
+      "items": [
+        {
+          "name": "Cacao nóng",
+          "qty": 2,
+          "unitPrice": 42000,
+          "amount": 84000
+        },
+        {
+          "name": "Bánh mì que",
+          "qty": 3,
+          "unitPrice": 16500,
+          "amount": 49500
+        },
+        {
+          "name": "Bánh flan",
+          "qty": 1,
+          "unitPrice": 20000,
+          "amount": 20000
+        }
+      ],
+      "subtotal": 153500,
+      "discount": 5000,
+      "vat": 11880,
+      "vatAdded": true,
+      "total": 160380
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 153500,
+        "found": 153500
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 160380,
+        "found": 160380
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 11880,
+        "found": 11880
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-09-15"
+      }
+    ],
+    "ok": true,
+    "ms": 16205
+  },
+  {
+    "id": "T07",
+    "receipt": {
+      "merchant": "QUÁN NƯỚNG MẨU BẾP LỬA",
+      "number": "001836",
+      "date": "",
+      "time": "18:42",
+      "payment": "card",
+      "items": [
+        {
+          "name": "Đậu hũ chiên sả",
+          "qty": 1,
+          "unitPrice": 60000,
+          "amount": 60000
+        },
+        {
+          "name": "Gỏi cuốn tôm thịt",
+          "qty": 3,
+          "unitPrice": 65000,
+          "amount": 195000
+        },
+        {
+          "name": "Bia lon",
+          "qty": 4,
+          "unitPrice": 25000,
+          "amount": 100000
+        },
+        {
+          "name": "Canh chua cá lóc",
+          "qty": 3,
+          "unitPrice": 120000,
+          "amount": 360000
+        },
+        {
+          "name": "Cơm trắng",
+          "qty": 3,
+          "unitPrice": 10000,
+          "amount": 30000
+        }
+      ],
+      "subtotal": 755000,
+      "discount": 0,
+      "vat": 59600,
+      "vatAdded": true,
+      "total": 814600
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": false,
+        "expected": 745000,
+        "found": 755000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 814600,
+        "found": 814600
+      },
+      {
+        "code": "vat",
+        "ok": false,
+        "expected": 60400,
+        "found": 59600
+      },
+      {
+        "code": "date",
+        "ok": false,
+        "expected": "2026-12-23",
+        "found": ""
+      }
+    ],
+    "ok": false,
+    "ms": 23130
+  },
+  {
+    "id": "T08",
+    "receipt": {
+      "merchant": "NHÀ THUỐC MẪU SỐ 7",
+      "number": "NT26-69942",
+      "date": "2026-11-05",
+      "time": "19:32",
+      "payment": "card",
+      "items": [
+        {
+          "name": "Gạc vô trùng",
+          "qty": 2,
+          "unitPrice": 7000,
+          "amount": 14000
+        },
+        {
+          "name": "Nước muối sinh lý 0,9%",
+          "qty": 3,
+          "unitPrice": 5500,
+          "amount": 16500
+        },
+        {
+          "name": "Nhiệt kế điện tử",
+          "qty": 1,
+          "unitPrice": 76500,
+          "amount": 76500
+        },
+        {
+          "name": "Băng cá nhân",
+          "qty": 3,
+          "unitPrice": 20000,
+          "amount": 60000
+        },
+        {
+          "name": "Paracetamol 500mg",
+          "qty": 1,
+          "unitPrice": 4500,
+          "amount": 4500
+        },
+        {
+          "name": "Thuốc nhỏ mắt",
+          "qty": 1,
+          "unitPrice": 38000,
+          "amount": 38000
+        }
+      ],
+      "subtotal": 209500,
+      "discount": 0,
+      "vat": 0,
+      "vatAdded": false,
+      "total": 209500
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 209500,
+        "found": 209500
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 209500,
+        "found": 209500
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-11-05"
+      }
+    ],
+    "ok": true,
+    "ms": 21302
+  },
+  {
+    "id": "T09",
+    "receipt": {
+      "merchant": "TẬP HÓA MẪU AN BÌNH",
+      "number": "HD018246",
+      "date": "2026-12-04",
+      "time": "21:56",
+      "payment": "cash",
+      "items": [
+        {
+          "name": "Trứng gà vi 10",
+          "qty": 4,
+          "unitPrice": 29000,
+          "amount": 116000
+        },
+        {
+          "name": "Sữa chua lốc 4",
+          "qty": 3,
+          "unitPrice": 24500,
+          "amount": 73500
+        },
+        {
+          "name": "Nước ngọt lon 330ml",
+          "qty": 3,
+          "unitPrice": 9500,
+          "amount": 28500
+        },
+        {
+          "name": "Bột giặt 800g",
+          "qty": 2,
+          "unitPrice": 37000,
+          "amount": 74000
+        },
+        {
+          "name": "Xà phòng tẩm 500g",
+          "qty": 1,
+          "unitPrice": 57500,
+          "amount": 57500
+        },
+        {
+          "name": "Dầu ăn 1L",
+          "qty": 2,
+          "unitPrice": 47000,
+          "amount": 94000
+        }
+      ],
+      "subtotal": 443500,
+      "discount": 0,
+      "vat": 35480,
+      "vatAdded": true,
+      "total": 478980
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 443500,
+        "found": 443500
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 478980,
+        "found": 478980
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 35480,
+        "found": 35480
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-12-04"
+      }
+    ],
+    "ok": true,
+    "ms": 16871
+  },
+  {
+    "id": "T10",
+    "receipt": {
+      "merchant": "CÀ PHÊ MẪU GÓC PHỐ",
+      "number": "1210-0329",
+      "date": "2026-12-10",
+      "time": "17:08",
+      "payment": "cash",
+      "items": [
+        {
+          "name": "Cà phê muối",
+          "qty": 4,
+          "unitPrice": 35000,
+          "amount": 140000
+        },
+        {
+          "name": "Bạc xỉu",
+          "qty": 3,
+          "unitPrice": 32000,
+          "amount": 96000
+        },
+        {
+          "name": "Bánh flan",
+          "qty": 1,
+          "unitPrice": 18000,
+          "amount": 18000
+        },
+        {
+          "name": "Bánh mì que",
+          "qty": 1,
+          "unitPrice": 15000,
+          "amount": 15000
+        },
+        {
+          "name": "Trà sữa trân châu",
+          "qty": 4,
+          "unitPrice": 39000,
+          "amount": 156000
+        }
+      ],
+      "subtotal": 425000,
+      "discount": 0,
+      "vat": 34000,
+      "vatAdded": true,
+      "total": 459000
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 425000,
+        "found": 425000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 459000,
+        "found": 459000
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 34000,
+        "found": 34000
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-12-10"
+      }
+    ],
+    "ok": true,
+    "ms": 20199
+  },
+  {
+    "id": "T11",
+    "receipt": {
+      "merchant": "NHÀ HÀNG MẪU HƯƠNG QUÊ",
+      "number": "006019",
+      "date": "2026-11-20",
+      "time": "15:07",
+      "payment": "transfer",
+      "items": [
+        {
+          "name": "Sườn nướng",
+          "qty": 2,
+          "unitPrice": 155000,
+          "amount": 310000
+        },
+        {
+          "name": "Gà nướng muối ớt",
+          "qty": 2,
+          "unitPrice": 185000,
+          "amount": 370000
+        },
+        {
+          "name": "Đậu hũ chiên sả",
+          "qty": 4,
+          "unitPrice": 60000,
+          "amount": 240000
+        },
+        {
+          "name": "Com tráng",
+          "qty": 2,
+          "unitPrice": 10000,
+          "amount": 20000
+        }
+      ],
+      "subtotal": 940000,
+      "discount": 10000,
+      "vat": 0,
+      "vatAdded": false,
+      "total": 930000
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 940000,
+        "found": 940000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 930000,
+        "found": 930000
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-11-20"
+      }
+    ],
+    "ok": true,
+    "ms": 20733
+  },
+  {
+    "id": "T12",
+    "receipt": {
+      "merchant": "QUẦY THUỐC MẪU TÂM AN",
+      "number": "NT26-78181",
+      "date": "2026-11-20",
+      "time": "16:36",
+      "payment": "ewallet",
+      "items": [
+        {
+          "name": "Dầu gió",
+          "qty": 3,
+          "unitPrice": 25000,
+          "amount": 75000
+        },
+        {
+          "name": "Oresol",
+          "qty": 1,
+          "unitPrice": 3000,
+          "amount": 3000
+        }
+      ],
+      "subtotal": 78000,
+      "discount": 12000,
+      "vat": 3143,
+      "vatAdded": false,
+      "total": 66000
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 78000,
+        "found": 78000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 66000,
+        "found": 66000
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 3143,
+        "found": 3143
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-11-20"
+      }
+    ],
+    "ok": true,
+    "ms": 8843
+  },
+  {
+    "id": "T13",
+    "receipt": {
+      "merchant": "CỬA HÀNG TIỆN LỢI MẪU 24H",
+      "number": "HD041080",
+      "date": "2026-09-09",
+      "time": "14:35",
+      "payment": "card",
+      "items": [
+        {
+          "name": "Nước ngọt lon 330ml",
+          "qty": 4,
+          "unitPrice": 11500,
+          "amount": 46000
+        },
+        {
+          "name": "Trứng gà vị 10",
+          "qty": 1,
+          "unitPrice": 35000,
+          "amount": 35000
+        },
+        {
+          "name": "Sữa chua lốc 4",
+          "qty": 4,
+          "unitPrice": 29500,
+          "amount": 118000
+        }
+      ],
+      "subtotal": 199000,
+      "discount": 10000,
+      "vat": 0,
+      "vatAdded": false,
+      "total": 189000
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 199000,
+        "found": 199000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 189000,
+        "found": 189000
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-09-09"
+      }
+    ],
+    "ok": true,
+    "ms": 17098
+  },
+  {
+    "id": "T14",
+    "receipt": {
+      "merchant": "MẪU COFFEE - CN 1",
+      "number": "0902-0041",
+      "date": "2026-09-02",
+      "time": "20:35",
+      "payment": "cash",
+      "items": [
+        {
+          "name": "Cà phê đen đá",
+          "qty": 4,
+          "unitPrice": 25000,
+          "amount": 100000
+        },
+        {
+          "name": "Bánh flan",
+          "qty": 1,
+          "unitPrice": 18000,
+          "amount": 18000
+        },
+        {
+          "name": "Cacao nóng",
+          "qty": 1,
+          "unitPrice": 38000,
+          "amount": 38000
+        },
+        {
+          "name": "Cà phê muối",
+          "qty": 3,
+          "unitPrice": 35000,
+          "amount": 105000
+        },
+        {
+          "name": "Bạc xỉu",
+          "qty": 4,
+          "unitPrice": 32000,
+          "amount": 128000
+        }
+      ],
+      "subtotal": 389000,
+      "discount": 39000,
+      "vat": 28000,
+      "vatAdded": true,
+      "total": 378000
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 389000,
+        "found": 389000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 378000,
+        "found": 378000
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 28000,
+        "found": 28000
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-09-02"
+      }
+    ],
+    "ok": true,
+    "ms": 20185
+  },
+  {
+    "id": "T15",
+    "receipt": {
+      "merchant": "QUÁN NƯỚNG MÃU BẾP LỬA",
+      "number": "004096",
+      "date": "2026-12-11",
+      "time": "17:29",
+      "payment": "cash",
+      "items": [
+        {
+          "name": "Lẩu thái hải sản",
+          "qty": 3,
+          "unitPrice": 260000,
+          "amount": 780000
+        },
+        {
+          "name": "Sườn nướng",
+          "qty": 4,
+          "unitPrice": 139500,
+          "amount": 558000
+        },
+        {
+          "name": "Canh chua cá lóc",
+          "qty": 2,
+          "unitPrice": 108000,
+          "amount": 216000
+        },
+        {
+          "name": "Bia lon",
+          "qty": 2,
+          "unitPrice": 22500,
+          "amount": 45000
+        },
+        {
+          "name": "Com tráng",
+          "qty": 2,
+          "unitPrice": 9000,
+          "amount": 18000
+        },
+        {
+          "name": "Đậu hũ chiến sả",
+          "qty": 1,
+          "unitPrice": 54000,
+          "amount": 54000
+        },
+        {
+          "name": "Gỏi cuốn tôm thịt",
+          "qty": 4,
+          "unitPrice": 58500,
+          "amount": 234000
+        }
+      ],
+      "subtotal": 1905000,
+      "discount": 0,
+      "vat": 152400,
+      "vatAdded": true,
+      "total": 2057400
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 1905000,
+        "found": 1905000
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 2057400,
+        "found": 2057400
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 152400,
+        "found": 152400
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-12-11"
+      }
+    ],
+    "ok": true,
+    "ms": 18281
+  },
+  {
+    "id": "T16",
+    "receipt": {
+      "merchant": "NHÀ THUỐC MẪU SỐ 7",
+      "number": "NT26-88927",
+      "date": "2026-12-12",
+      "time": "10:03",
+      "payment": "card",
+      "items": [
+        {
+          "name": "Thuốc nhỏ mắt",
+          "qty": 2,
+          "unitPrice": 38000,
+          "amount": 76000
+        },
+        {
+          "name": "Paracetamol 500mg",
+          "qty": 2,
+          "unitPrice": 4500,
+          "amount": 9000
+        },
+        {
+          "name": "Nhiệt kế điện tử",
+          "qty": 2,
+          "unitPrice": 76500,
+          "amount": 153000
+        },
+        {
+          "name": "Nước muối sinh lý 0,9%",
+          "qty": 1,
+          "unitPrice": 5500,
+          "amount": 5500
+        },
+        {
+          "name": "Gạc vớ trừng",
+          "qty": 3,
+          "unitPrice": 7000,
+          "amount": 21000
+        }
+      ],
+      "subtotal": 264500,
+      "discount": 5000,
+      "vat": 12357,
+      "vatAdded": false,
+      "total": 259500
+    },
+    "checks": [
+      {
+        "code": "items",
+        "ok": true
+      },
+      {
+        "code": "line",
+        "ok": true
+      },
+      {
+        "code": "sum",
+        "ok": true,
+        "expected": 264500,
+        "found": 264500
+      },
+      {
+        "code": "total",
+        "ok": true,
+        "expected": 259500,
+        "found": 259500
+      },
+      {
+        "code": "vat",
+        "ok": true,
+        "expected": 12357,
+        "found": 12357
+      },
+      {
+        "code": "date",
+        "ok": true,
+        "expected": "2026-12-23",
+        "found": "2026-12-12"
+      }
+    ],
+    "ok": true,
+    "ms": 20056
+  }
+]
