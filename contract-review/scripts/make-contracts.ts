@@ -257,20 +257,22 @@ function build(i: number, pool: Pool, random: () => number): { text: string; tru
   }
 }
 
-for (const [pool, count, seed] of [
-  ['tune', 12, 2026],
-  ['hold', 8, 9183],
-] as const) {
-  const random = rng(seed)
-  const dir = join(root, 'contracts', pool === 'tune' ? 'tuning' : 'holdout')
-  mkdirSync(dir, { recursive: true })
-  const set = []
-  for (let i = 0; i < count; i++) {
-    const { text, truth } = build(i, pool, random)
-    const file = `${pool === 'tune' ? 'tuning' : 'holdout'}/${String(i + 1).padStart(2, '0')}.md`
-    writeFileSync(join(root, 'contracts', file), text)
-    set.push({ file, truth })
+if (import.meta.main) {
+  for (const [pool, count, seed] of [
+    ['tune', 12, 2026],
+    ['hold', 8, 9183],
+  ] as const) {
+    const random = rng(seed)
+    const dir = join(root, 'contracts', pool === 'tune' ? 'tuning' : 'holdout')
+    mkdirSync(dir, { recursive: true })
+    const set = []
+    for (let i = 0; i < count; i++) {
+      const { text, truth } = build(i, pool, random)
+      const file = `${pool === 'tune' ? 'tuning' : 'holdout'}/${String(i + 1).padStart(2, '0')}.md`
+      writeFileSync(join(root, 'contracts', file), text)
+      set.push({ file, truth })
+    }
+    writeFileSync(join(root, 'eval', `${pool === 'tune' ? 'contracts' : 'holdout'}.json`), JSON.stringify(set, null, 2) + '\n')
+    console.log(`${pool}: ${count} contracts`)
   }
-  writeFileSync(join(root, 'eval', `${pool === 'tune' ? 'contracts' : 'holdout'}.json`), JSON.stringify(set, null, 2) + '\n')
-  console.log(`${pool}: ${count} contracts`)
 }
