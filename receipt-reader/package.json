@@ -1,0 +1,22 @@
+{
+  "name": "receipt-reader",
+  "version": "1.0.0",
+  "description": "Reads a photo of a Vietnamese shop receipt with a local vision model, then checks that its numbers add up. A CZsoft demo.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "receipts": "node scripts/make-receipts.ts && node scripts/render-receipts.ts",
+    "start": "node src/server.ts",
+    "eval": "node scripts/eval.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
+  }
+}

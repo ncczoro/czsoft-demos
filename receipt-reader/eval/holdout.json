@@ -1,0 +1,432 @@
+[
+  {
+    "id": "H01",
+    "file": "receipts/holdout/01.jpg",
+    "layout": "minimart",
+    "photo": [
+      "blur",
+      "perspective",
+      "rotate"
+    ],
+    "merchant": "SIÊU THỊ MINI MẪU HÒA AN",
+    "date": "2026-11-18",
+    "time": "15:25",
+    "number": "HD050739",
+    "payment": "ewallet",
+    "items": [
+      {
+        "name": "Bánh mì sandwich",
+        "qty": 4,
+        "unitPrice": 24000,
+        "amount": 96000
+      },
+      {
+        "name": "Kem đánh răng 180g",
+        "qty": 3,
+        "unitPrice": 32500,
+        "amount": 97500
+      },
+      {
+        "name": "Nước suối 500ml",
+        "qty": 3,
+        "unitPrice": 6500,
+        "amount": 19500
+      }
+    ],
+    "subtotal": 213000,
+    "discount": 0,
+    "vat": 0,
+    "vatAdded": false,
+    "total": 213000
+  },
+  {
+    "id": "H02",
+    "file": "receipts/holdout/02.jpg",
+    "layout": "cafe",
+    "photo": [
+      "rotate",
+      "shadow"
+    ],
+    "merchant": "MẪU TEA & COFFEE",
+    "date": "2026-09-22",
+    "time": "13:49",
+    "number": "0922-0365",
+    "payment": "card",
+    "items": [
+      {
+        "name": "Nước ép dưa hấu",
+        "qty": 4,
+        "unitPrice": 40000,
+        "amount": 160000
+      },
+      {
+        "name": "Cà phê sữa đá",
+        "qty": 2,
+        "unitPrice": 29000,
+        "amount": 58000
+      }
+    ],
+    "subtotal": 218000,
+    "discount": 0,
+    "vat": 17440,
+    "vatAdded": true,
+    "total": 235440
+  },
+  {
+    "id": "H03",
+    "file": "receipts/holdout/03.jpg",
+    "layout": "restaurant",
+    "photo": [
+      "blur",
+      "rotate"
+    ],
+    "merchant": "QUÁN LẨU MẪU PHỐ CŨ",
+    "date": "2026-11-11",
+    "time": "12:32",
+    "number": "004717",
+    "payment": "card",
+    "items": [
+      {
+        "name": "Khoai tây chiên",
+        "qty": 4,
+        "unitPrice": 49500,
+        "amount": 198000
+      },
+      {
+        "name": "Bò lúc lắc",
+        "qty": 3,
+        "unitPrice": 181500,
+        "amount": 544500
+      },
+      {
+        "name": "Nước suối",
+        "qty": 4,
+        "unitPrice": 13000,
+        "amount": 52000
+      },
+      {
+        "name": "Mực chiên giòn",
+        "qty": 1,
+        "unitPrice": 159500,
+        "amount": 159500
+      },
+      {
+        "name": "Rau muống xào tỏi",
+        "qty": 4,
+        "unitPrice": 60500,
+        "amount": 242000
+      }
+    ],
+    "subtotal": 1196000,
+    "discount": 179000,
+    "vat": 81360,
+    "vatAdded": true,
+    "total": 1098360
+  },
+  {
+    "id": "H04",
+    "file": "receipts/holdout/04.jpg",
+    "layout": "pharmacy",
+    "photo": [
+      "crumple",
+      "rotate",
+      "shadow"
+    ],
+    "merchant": "NHÀ THUỐC MẪU SỐ 12",
+    "date": "2026-09-22",
+    "time": "19:10",
+    "number": "NT26-41771",
+    "payment": "cash",
+    "items": [
+      {
+        "name": "Men vi sinh",
+        "qty": 3,
+        "unitPrice": 108000,
+        "amount": 324000
+      },
+      {
+        "name": "Siro ho thảo dược",
+        "qty": 3,
+        "unitPrice": 61000,
+        "amount": 183000
+      },
+      {
+        "name": "Khẩu trang y tế",
+        "qty": 2,
+        "unitPrice": 31500,
+        "amount": 63000
+      },
+      {
+        "name": "Viên ngậm họng",
+        "qty": 1,
+        "unitPrice": 29000,
+        "amount": 29000
+      },
+      {
+        "name": "Bông y tế 100g",
+        "qty": 1,
+        "unitPrice": 16000,
+        "amount": 16000
+      },
+      {
+        "name": "Cồn 70 độ 500ml",
+        "qty": 1,
+        "unitPrice": 22500,
+        "amount": 22500
+      }
+    ],
+    "subtotal": 637500,
+    "discount": 0,
+    "vat": 30357,
+    "vatAdded": false,
+    "total": 637500
+  },
+  {
+    "id": "H05",
+    "file": "receipts/holdout/05.jpg",
+    "layout": "minimart",
+    "photo": [
+      "noise",
+      "rotate"
+    ],
+    "merchant": "SIÊU THỊ MINI MẪU HÒA AN",
+    "date": "2026-11-26",
+    "time": "13:09",
+    "number": "HD045535",
+    "payment": "card",
+    "items": [
+      {
+        "name": "Bánh quy bơ hộp",
+        "qty": 2,
+        "unitPrice": 42000,
+        "amount": 84000
+      },
+      {
+        "name": "Cà phê hòa tan hộp",
+        "qty": 1,
+        "unitPrice": 56000,
+        "amount": 56000
+      },
+      {
+        "name": "Kem đánh răng 180g",
+        "qty": 3,
+        "unitPrice": 29500,
+        "amount": 88500
+      },
+      {
+        "name": "Nước suối 500ml",
+        "qty": 3,
+        "unitPrice": 6000,
+        "amount": 18000
+      }
+    ],
+    "subtotal": 246500,
+    "discount": 20000,
+    "vat": 0,
+    "vatAdded": false,
+    "total": 217500,
+    "printedError": "total"
+  },
+  {
+    "id": "H06",
+    "file": "receipts/holdout/06.jpg",
+    "layout": "cafe",
+    "photo": [
+      "perspective",
+      "rotate"
+    ],
+    "merchant": "MẪU TEA & COFFEE",
+    "date": "2026-11-03",
+    "time": "20:10",
+    "number": "1103-0282",
+    "payment": "cash",
+    "items": [
+      {
+        "name": "Cà phê sữa đá",
+        "qty": 3,
+        "unitPrice": 32000,
+        "amount": 96000
+      },
+      {
+        "name": "Bánh sừng bò",
+        "qty": 1,
+        "unitPrice": 38500,
+        "amount": 38500
+      }
+    ],
+    "subtotal": 134500,
+    "discount": 13000,
+    "vat": 9720,
+    "vatAdded": true,
+    "total": 131220
+  },
+  {
+    "id": "H07",
+    "file": "receipts/holdout/07.jpg",
+    "layout": "restaurant",
+    "photo": [
+      "noise",
+      "rotate"
+    ],
+    "merchant": "QUÁN LẨU MẪU PHỐ CŨ",
+    "date": "2026-11-28",
+    "time": "13:49",
+    "number": "006919",
+    "payment": "transfer",
+    "items": [
+      {
+        "name": "Rau muống xào tỏi",
+        "qty": 1,
+        "unitPrice": 49500,
+        "amount": 49500
+      },
+      {
+        "name": "Cơm chiên hải sản",
+        "qty": 4,
+        "unitPrice": 85500,
+        "amount": 342000
+      },
+      {
+        "name": "Cá kho tộ",
+        "qty": 2,
+        "unitPrice": 121500,
+        "amount": 243000
+      }
+    ],
+    "subtotal": 634500,
+    "discount": 63000,
+    "vat": 45720,
+    "vatAdded": true,
+    "total": 617220
+  },
+  {
+    "id": "H08",
+    "file": "receipts/holdout/08.jpg",
+    "layout": "pharmacy",
+    "photo": [
+      "perspective",
+      "rotate"
+    ],
+    "merchant": "NHÀ THUỐC MẪU SỐ 12",
+    "date": "2026-11-07",
+    "time": "17:49",
+    "number": "NT26-30018",
+    "payment": "transfer",
+    "items": [
+      {
+        "name": "Bông y tế 100g",
+        "qty": 2,
+        "unitPrice": 20000,
+        "amount": 40000
+      },
+      {
+        "name": "Cồn 70 độ 500ml",
+        "qty": 2,
+        "unitPrice": 27500,
+        "amount": 55000
+      },
+      {
+        "name": "Siro ho thảo dược",
+        "qty": 2,
+        "unitPrice": 75000,
+        "amount": 150000
+      },
+      {
+        "name": "Kẽm bổ sung",
+        "qty": 2,
+        "unitPrice": 104500,
+        "amount": 209000
+      },
+      {
+        "name": "Viên ngậm họng",
+        "qty": 3,
+        "unitPrice": 35000,
+        "amount": 105000
+      },
+      {
+        "name": "Khẩu trang y tế",
+        "qty": 3,
+        "unitPrice": 38500,
+        "amount": 115500
+      }
+    ],
+    "subtotal": 674500,
+    "discount": 0,
+    "vat": 32119,
+    "vatAdded": false,
+    "total": 674500
+  },
+  {
+    "id": "H09",
+    "file": "receipts/holdout/09.jpg",
+    "layout": "minimart",
+    "photo": [
+      "blur",
+      "perspective",
+      "rotate"
+    ],
+    "merchant": "SIÊU THỊ MINI MẪU HÒA AN",
+    "date": "2026-09-24",
+    "time": "16:52",
+    "number": "HD049545",
+    "payment": "ewallet",
+    "items": [
+      {
+        "name": "Cà phê hòa tan hộp",
+        "qty": 4,
+        "unitPrice": 50500,
+        "amount": 202000
+      },
+      {
+        "name": "Nước rửa chén 750ml",
+        "qty": 2,
+        "unitPrice": 28500,
+        "amount": 57000
+      }
+    ],
+    "subtotal": 259000,
+    "discount": 0,
+    "vat": 0,
+    "vatAdded": false,
+    "total": 259000
+  },
+  {
+    "id": "H10",
+    "file": "receipts/holdout/10.jpg",
+    "layout": "cafe",
+    "photo": [
+      "noise",
+      "rotate"
+    ],
+    "merchant": "CÀ PHÊ MẪU SÂN THƯỢNG",
+    "date": "2026-10-31",
+    "time": "20:11",
+    "number": "1031-0338",
+    "payment": "cash",
+    "items": [
+      {
+        "name": "Matcha đá xay",
+        "qty": 3,
+        "unitPrice": 60500,
+        "amount": 181500
+      },
+      {
+        "name": "Nước cam ép",
+        "qty": 2,
+        "unitPrice": 46000,
+        "amount": 92000
+      },
+      {
+        "name": "Cà phê sữa đá",
+        "qty": 2,
+        "unitPrice": 32000,
+        "amount": 64000
+      }
+    ],
+    "subtotal": 337500,
+    "discount": 20000,
+    "vat": 0,
+    "vatAdded": false,
+    "total": 317500
+  }
+]
