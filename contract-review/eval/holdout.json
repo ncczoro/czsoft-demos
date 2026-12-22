@@ -1,0 +1,146 @@
+[
+  {
+    "file": "holdout/01.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU K2 (DỮ LIỆU MẪU)",
+      "contract_value": 4800000000,
+      "vat_included": null,
+      "payment_days": 30,
+      "deposit_percent": 0,
+      "duration_months": 36,
+      "auto_renewal": true,
+      "notice_days": 90,
+      "penalty_percent": 15,
+      "liability_cap_percent": 100,
+      "dispute": "arbitration_abroad",
+      "confidentiality": false,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "holdout/02.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU L2 (DỮ LIỆU MẪU)",
+      "contract_value": 600000000,
+      "vat_included": true,
+      "payment_days": 60,
+      "deposit_percent": 30,
+      "duration_months": 24,
+      "auto_renewal": true,
+      "notice_days": 30,
+      "penalty_percent": 10,
+      "liability_cap_percent": null,
+      "dispute": "arbitration_vn",
+      "confidentiality": true,
+      "warranty_months": 24
+    }
+  },
+  {
+    "file": "holdout/03.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU M2 (DỮ LIỆU MẪU)",
+      "contract_value": 2500000000,
+      "vat_included": false,
+      "payment_days": null,
+      "deposit_percent": 40,
+      "duration_months": null,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": 5,
+      "liability_cap_percent": null,
+      "dispute": "court_vn",
+      "confidentiality": true,
+      "warranty_months": 12
+    }
+  },
+  {
+    "file": "holdout/04.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU N2 (DỮ LIỆU MẪU)",
+      "contract_value": 2500000000,
+      "vat_included": null,
+      "payment_days": 60,
+      "deposit_percent": 0,
+      "duration_months": 6,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": 12,
+      "liability_cap_percent": null,
+      "dispute": "court_vn",
+      "confidentiality": false,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "holdout/05.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU P2 (DỮ LIỆU MẪU)",
+      "contract_value": 2500000000,
+      "vat_included": true,
+      "payment_days": null,
+      "deposit_percent": 0,
+      "duration_months": 12,
+      "auto_renewal": false,
+      "notice_days": 15,
+      "penalty_percent": 10,
+      "liability_cap_percent": 100,
+      "dispute": "arbitration_abroad",
+      "confidentiality": true,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "holdout/06.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU Q2 (DỮ LIỆU MẪU)",
+      "contract_value": 4800000000,
+      "vat_included": true,
+      "payment_days": 10,
+      "deposit_percent": 30,
+      "duration_months": null,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": 10,
+      "liability_cap_percent": 50,
+      "dispute": "arbitration_vn",
+      "confidentiality": true,
+      "warranty_months": 6
+    }
+  },
+  {
+    "file": "holdout/07.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU R2 (DỮ LIỆU MẪU)",
+      "contract_value": 4800000000,
+      "vat_included": null,
+      "payment_days": 60,
+      "deposit_percent": 50,
+      "duration_months": 24,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": 10,
+      "liability_cap_percent": null,
+      "dispute": "court_vn",
+      "confidentiality": true,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "holdout/08.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU S2 (DỮ LIỆU MẪU)",
+      "contract_value": 300000000,
+      "vat_included": false,
+      "payment_days": 10,
+      "deposit_percent": 10,
+      "duration_months": 12,
+      "auto_renewal": false,
+      "notice_days": 30,
+      "penalty_percent": null,
+      "liability_cap_percent": 100,
+      "dispute": "court_vn",
+      "confidentiality": false,
+      "warranty_months": 18
+    }
+  }
+]

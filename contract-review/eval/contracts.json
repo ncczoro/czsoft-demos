@@ -1,0 +1,218 @@
+[
+  {
+    "file": "tuning/01.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU K (DỮ LIỆU MẪU)",
+      "contract_value": 240000000,
+      "vat_included": true,
+      "payment_days": 45,
+      "deposit_percent": 0,
+      "duration_months": 6,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": 5,
+      "liability_cap_percent": null,
+      "dispute": "arbitration_vn",
+      "confidentiality": true,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "tuning/02.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU L (DỮ LIỆU MẪU)",
+      "contract_value": 120000000,
+      "vat_included": true,
+      "payment_days": 60,
+      "deposit_percent": 50,
+      "duration_months": 12,
+      "auto_renewal": true,
+      "notice_days": 30,
+      "penalty_percent": 12,
+      "liability_cap_percent": 100,
+      "dispute": "court_vn",
+      "confidentiality": false,
+      "warranty_months": 6
+    }
+  },
+  {
+    "file": "tuning/03.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU M (DỮ LIỆU MẪU)",
+      "contract_value": 1250000000,
+      "vat_included": true,
+      "payment_days": 60,
+      "deposit_percent": 0,
+      "duration_months": 6,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": 12,
+      "liability_cap_percent": 100,
+      "dispute": "court_vn",
+      "confidentiality": true,
+      "warranty_months": 24
+    }
+  },
+  {
+    "file": "tuning/04.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU N (DỮ LIỆU MẪU)",
+      "contract_value": 1250000000,
+      "vat_included": true,
+      "payment_days": 30,
+      "deposit_percent": 30,
+      "duration_months": 12,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": null,
+      "liability_cap_percent": 100,
+      "dispute": "arbitration_vn",
+      "confidentiality": false,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "tuning/05.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU P (DỮ LIỆU MẪU)",
+      "contract_value": 85000000,
+      "vat_included": null,
+      "payment_days": 30,
+      "deposit_percent": 20,
+      "duration_months": 6,
+      "auto_renewal": true,
+      "notice_days": 90,
+      "penalty_percent": 10,
+      "liability_cap_percent": null,
+      "dispute": "court_vn",
+      "confidentiality": true,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "tuning/06.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU Q (DỮ LIỆU MẪU)",
+      "contract_value": 1250000000,
+      "vat_included": true,
+      "payment_days": 10,
+      "deposit_percent": 30,
+      "duration_months": 6,
+      "auto_renewal": true,
+      "notice_days": 30,
+      "penalty_percent": 15,
+      "liability_cap_percent": 50,
+      "dispute": "court_vn",
+      "confidentiality": true,
+      "warranty_months": 12
+    }
+  },
+  {
+    "file": "tuning/07.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU R (DỮ LIỆU MẪU)",
+      "contract_value": 1250000000,
+      "vat_included": true,
+      "payment_days": 60,
+      "deposit_percent": 0,
+      "duration_months": 6,
+      "auto_renewal": true,
+      "notice_days": 30,
+      "penalty_percent": 5,
+      "liability_cap_percent": 50,
+      "dispute": "court_vn",
+      "confidentiality": true,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "tuning/08.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU S (DỮ LIỆU MẪU)",
+      "contract_value": 240000000,
+      "vat_included": false,
+      "payment_days": 10,
+      "deposit_percent": 10,
+      "duration_months": 12,
+      "auto_renewal": true,
+      "notice_days": 15,
+      "penalty_percent": 5,
+      "liability_cap_percent": 50,
+      "dispute": "court_vn",
+      "confidentiality": true,
+      "warranty_months": 6
+    }
+  },
+  {
+    "file": "tuning/09.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU T (DỮ LIỆU MẪU)",
+      "contract_value": 120000000,
+      "vat_included": true,
+      "payment_days": 60,
+      "deposit_percent": 20,
+      "duration_months": null,
+      "auto_renewal": false,
+      "notice_days": null,
+      "penalty_percent": 10,
+      "liability_cap_percent": 100,
+      "dispute": "arbitration_abroad",
+      "confidentiality": false,
+      "warranty_months": 6
+    }
+  },
+  {
+    "file": "tuning/10.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU U (DỮ LIỆU MẪU)",
+      "contract_value": 85000000,
+      "vat_included": null,
+      "payment_days": 10,
+      "deposit_percent": 30,
+      "duration_months": 6,
+      "auto_renewal": true,
+      "notice_days": 15,
+      "penalty_percent": 8,
+      "liability_cap_percent": 50,
+      "dispute": "arbitration_vn",
+      "confidentiality": true,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "tuning/11.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU V (DỮ LIỆU MẪU)",
+      "contract_value": 750000000,
+      "vat_included": null,
+      "payment_days": null,
+      "deposit_percent": 30,
+      "duration_months": 24,
+      "auto_renewal": false,
+      "notice_days": 45,
+      "penalty_percent": 10,
+      "liability_cap_percent": 100,
+      "dispute": "arbitration_vn",
+      "confidentiality": false,
+      "warranty_months": null
+    }
+  },
+  {
+    "file": "tuning/12.md",
+    "truth": {
+      "supplier": "CÔNG TY CỔ PHẦN MẪU X (DỮ LIỆU MẪU)",
+      "contract_value": 120000000,
+      "vat_included": null,
+      "payment_days": 60,
+      "deposit_percent": 50,
+      "duration_months": 36,
+      "auto_renewal": true,
+      "notice_days": 30,
+      "penalty_percent": 5,
+      "liability_cap_percent": 50,
+      "dispute": "arbitration_vn",
+      "confidentiality": true,
+      "warranty_months": 24
+    }
+  }
+]
