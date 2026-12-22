@@ -249,7 +249,8 @@ async function run() {
 function downloadCsv() {
   const r = result.receipt
   const head = ['merchant', 'number', 'date', 'time', 'payment', 'line', 'item', 'qty', 'unit_price', 'amount', 'subtotal', 'discount', 'vat', 'vat_added', 'total', 'checks']
-  const quote = (v) => `"${String(v).replace(/"/g, '""')}"`
+  // Text read from a photo could start with = + - @ and run as a formula in a spreadsheet: prefix it with '.
+  const quote = (v) => `"${(typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v)).replace(/"/g, '""')}"`
   const rows = (r.items.length ? r.items : [{ name: '', qty: '', unitPrice: '', amount: '' }]).map((l, i) =>
     [r.merchant, r.number, r.date, r.time, r.payment, i + 1, l.name, l.qty, l.unitPrice, l.amount, r.subtotal, r.discount, r.vat, r.vatAdded, r.total, result.ok ? 'pass' : 'needs a person']
       .map(quote)
