@@ -1,0 +1,20 @@
+[package]
+name = "reorder-points"
+description = "Safety stock and reorder points per product from demand and supplier lead times, tested in a year-long simulation; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "reorder-points"
+path = "src/main.rs"
+test = false

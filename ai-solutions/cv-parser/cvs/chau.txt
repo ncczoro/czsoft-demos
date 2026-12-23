@@ -1,0 +1,18 @@
+LÊ MINH MẪU CHÂU
+Email: chau.mau@example.com
+Số điện thoại: +84 987 654 321
+Giới tính: Nữ
+
+KINH NGHIỆM LÀM VIỆC
+Tháng 7/2023 đến nay — Ngân hàng TMCP Mẫu
+Trưởng nhóm phân tích dữ liệu
+- Quản lý nhóm 5 người, xây dựng mô hình dự báo bằng Python
+- Thiết kế kho dữ liệu trên Oracle
+
+Tháng 9/2020 đến tháng 6/2023 — Công ty CP Bán lẻ Mẫu
+Chuyên viên phân tích dữ liệu
+- Phân tích doanh số bằng SQL và Pandas, làm báo cáo Power BI
+
+HỌC VẤN
+Thạc sĩ Khoa học dữ liệu, Đại học Mẫu Quốc gia, 2020
+Cử nhân Toán ứng dụng, Đại học Mẫu Khoa học Tự nhiên, 2018

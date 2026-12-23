@@ -1,0 +1,13 @@
+{
+  "note": "The effect each change has for the buyer (Sao Kim), written by hand.",
+  "changes": [
+    {"contains": "Miễn phí giao hàng", "effect": "worse_for_us"},
+    {"contains": "45 ngày", "effect": "better_for_us"},
+    {"contains": "0,1%", "effect": "worse_for_us"},
+    {"contains": "Hàng bị lỗi", "effect": "neutral"},
+    {"contains": "6 tháng", "effect": "worse_for_us"},
+    {"contains": "điều chỉnh đơn giá", "effect": "worse_for_us"},
+    {"contains": "bí mật", "effect": "neutral"},
+    {"contains": "bản 2026", "effect": "neutral"}
+  ]
+}

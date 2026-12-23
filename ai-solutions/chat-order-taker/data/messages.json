@@ -1,0 +1,18 @@
+[
+  {"text": "Cho chị 2 thùng nước suối với 1 thùng bia nhé, giao chiều mai", "expect": {"NS500": 2, "BIA330": 1}},
+  {"text": "e oi lay a 3 thung mi tom chua cay, 2 chai nuoc mam", "expect": {"MI-TCC": 3, "NM500": 2}},
+  {"text": "Shop ơi cho em 1 bao gạo 5kg, 1 chai dầu ăn. À thêm 2 vỉ trứng nữa", "expect": {"GAO5": 1, "DAU1L": 1, "TRUNG10": 2}},
+  {"text": "Lấy 5 lốc sữa tươi giúp mình", "expect": {"SUA180": 5}},
+  {"text": "Mình cần 10 kg đường, giao trước 5h chiều", "expect": {"DUONG1": 10}},
+  {"text": "3 két bia, 2 thùng coca", "expect": {"BIA330": 3, "NN320": 2}},
+  {"text": "cho anh 48 lon bia", "expect": {"BIA330": 2}},
+  {"text": "Cho anh 1 thùng nước tăng lực", "expect": {}, "question": true},
+  {"text": "lấy 2 thùng nước", "expect": {}, "question": true},
+  {"text": "Hủy giúp em đơn hôm qua nhé", "expect": {}, "not_order": true},
+  {"text": "Gửi mình 15 kg gạo", "expect": {"GAO5": 3}},
+  {"text": "1 túi bột giặt 3 ký với 2 lốc giấy vệ sinh", "expect": {"BG3KG": 1, "GIAY10": 2}},
+  {"text": "Cho em hỏi shop mấy giờ đóng cửa ạ?", "expect": {}, "not_order": true},
+  {"text": "thêm 1 thùng nước suối nữa nha, với 20 quả trứng", "expect": {"NS500": 1, "TRUNG10": 2}},
+  {"text": "Lấy 7 kg gạo", "expect": {}, "question": true},
+  {"text": "anh lấy 2 chai dầu, 1 chai mắm", "expect": {"DAU1L": 2, "NM500": 1}}
+]

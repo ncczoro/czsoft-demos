@@ -1,0 +1,20 @@
+[package]
+name = "meter-reading"
+description = "Reads utility meter photos with a vision model; two readings must agree and the code checks them against last month"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "meter-reading"
+path = "src/main.rs"
+test = false

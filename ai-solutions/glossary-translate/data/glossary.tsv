@@ -1,0 +1,23 @@
+# The company glossary: Vietnamese term, the English term to use, and translations to avoid
+# (separated by |). Matching ignores case and accents; a longer term wins over a shorter one
+# inside it ("miễn phí vận chuyển" over "phí vận chuyển").
+hóa đơn điện tử	e-invoice	electronic invoice|e-bill|electronic bill|invoice
+phiếu xuất kho	goods delivery note	delivery note|delivery slip|dispatch note|warehouse release
+phiếu nhập kho	goods received note	goods receipt|receiving slip|warehouse receipt
+khách hàng thân thiết	loyalty member	loyal customer|regular customer|vip customer
+đơn đặt hàng	purchase order	order form|sales order|order
+biên bản nghiệm thu	acceptance record	acceptance report|acceptance minutes|handover report
+hợp đồng khung	framework agreement	framework contract|master contract|master agreement
+tạm ứng	advance payment	deposit|down payment|prepayment|advance
+công nợ	outstanding balance	amount owed|debt|receivable|balance
+chiết khấu	trade discount	rebate|discount
+miễn phí vận chuyển	free shipping	free delivery
+phí vận chuyển	shipping fee	delivery fee|delivery charge|shipping cost|shipping
+bảo hành	warranty	guarantee
+mã số thuế	tax ID	tax code|tax number|tax identification number
+thuế GTGT	VAT	value-added tax|value added tax
+giờ làm việc	business hours	working hours|office hours
+chính sách đổi trả	return policy	exchange policy|refund policy|returns policy
+nghỉ phép năm	annual leave	paid leave|yearly leave|vacation
+MauPOS	MauPOS	Mau POS
+MauCloud	MauCloud	Mau Cloud

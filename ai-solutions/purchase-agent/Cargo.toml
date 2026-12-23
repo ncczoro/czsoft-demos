@@ -1,0 +1,20 @@
+[package]
+name = "purchase-agent"
+description = "Purchase requests to draft orders: the model picks items, code picks suppliers, budgets and approvals"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "purchase-agent"
+path = "src/main.rs"
+test = false

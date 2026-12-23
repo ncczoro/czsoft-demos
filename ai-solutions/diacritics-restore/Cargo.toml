@@ -1,0 +1,23 @@
+[package]
+name = "diacritics-restore"
+description = "Puts the accents back on Vietnamese typed without them, with an n-gram model and Viterbi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+unicode-normalization.workspace = true
+message-triage = { path = "../message-triage" }
+pii-redactor = { path = "../pii-redactor" }
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "diacritics-restore"
+path = "src/main.rs"
+test = false

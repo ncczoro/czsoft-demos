@@ -1,0 +1,14 @@
+[
+  {"sku": "NS500", "name": "Nước suối 500ml (thùng 24 chai)", "aliases": ["nước suối", "nước lọc", "nước khoáng"], "unit": "thùng", "price": 96000, "sizes": {"chai": 24}},
+  {"sku": "NN320", "name": "Nước ngọt có ga lon 320ml (thùng 24 lon)", "aliases": ["nước ngọt", "nước có ga", "coca"], "unit": "thùng", "price": 220000, "sizes": {"lon": 24}},
+  {"sku": "BIA330", "name": "Bia lon 330ml (thùng 24 lon)", "aliases": ["bia", "bia lon"], "unit": "thùng", "price": 380000, "sizes": {"lon": 24}},
+  {"sku": "MI-TCC", "name": "Mì gói tôm chua cay (thùng 30 gói)", "aliases": ["mì tôm", "mì gói", "mì tôm chua cay"], "unit": "thùng", "price": 120000, "sizes": {"gói": 30}},
+  {"sku": "GAO5", "name": "Gạo thơm 5kg", "aliases": ["gạo", "gạo thơm"], "unit": "bao", "price": 180000, "sizes": {"kg": 5}},
+  {"sku": "DAU1L", "name": "Dầu ăn 1 lít", "aliases": ["dầu ăn", "dầu"], "unit": "chai", "price": 52000, "sizes": {"lít": 1}},
+  {"sku": "NM500", "name": "Nước mắm 500ml", "aliases": ["nước mắm", "mắm"], "unit": "chai", "price": 38000, "sizes": {}},
+  {"sku": "DUONG1", "name": "Đường trắng 1kg", "aliases": ["đường", "đường trắng", "đường cát"], "unit": "gói", "price": 28000, "sizes": {"kg": 1}},
+  {"sku": "SUA180", "name": "Sữa tươi 180ml (lốc 4 hộp)", "aliases": ["sữa tươi", "sữa", "sữa hộp"], "unit": "lốc", "price": 32000, "sizes": {"hộp": 4}},
+  {"sku": "TRUNG10", "name": "Trứng gà (vỉ 10 quả)", "aliases": ["trứng", "trứng gà"], "unit": "vỉ", "price": 35000, "sizes": {"quả": 10}},
+  {"sku": "GIAY10", "name": "Giấy vệ sinh (lốc 10 cuộn)", "aliases": ["giấy vệ sinh", "giấy"], "unit": "lốc", "price": 65000, "sizes": {"cuộn": 10}},
+  {"sku": "BG3KG", "name": "Bột giặt 3kg", "aliases": ["bột giặt"], "unit": "túi", "price": 135000, "sizes": {"kg": 3}}
+]

@@ -1,0 +1,21 @@
+[package]
+name = "text-to-sql"
+description = "Questions in Vietnamese become read-only SQL over a sales database; the SQL is shown and guarded"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "text-to-sql"
+path = "src/main.rs"
+test = false

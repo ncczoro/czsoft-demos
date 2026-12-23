@@ -1,0 +1,21 @@
+[package]
+name = "data-cleaner"
+description = "Messy spreadsheet clean-up: the model picks actions from a fixed list, code checks and applies them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "data-cleaner"
+path = "src/main.rs"
+test = false

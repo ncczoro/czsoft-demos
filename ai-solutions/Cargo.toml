@@ -1,0 +1,77 @@
+[workspace]
+resolver = "3"
+members = [
+  "czai",
+  "address-normalizer",
+  "bank-reconciliation",
+  "cashflow-forecast",
+  "chat-order-taker",
+  "churn-risk",
+  "cited-answers",
+  "cod-risk",
+  "collections-assistant",
+  "customer-segments",
+  "cv-parser",
+  "data-cleaner",
+  "demand-forecast",
+  "diacritics-restore",
+  "duplicate-finder",
+  "duplicate-payments",
+  "escalation-radar",
+  "expense-audit",
+  "feedback-themes",
+  "form-extractor",
+  "glossary-translate",
+  "grounding-check",
+  "injection-guard",
+  "interview-kit",
+  "kpi-report-writer",
+  "lead-scoring",
+  "listing-writer",
+  "llm-gateway",
+  "log-triage",
+  "machine-anomalies",
+  "mcp-business-server",
+  "meeting-actions",
+  "message-triage",
+  "meter-reading",
+  "onboarding-agent",
+  "pii-redactor",
+  "po-invoice-match",
+  "policy-diff",
+  "product-recommender",
+  "prompt-eval",
+  "purchase-agent",
+  "quotation-compare",
+  "reorder-points",
+  "reply-drafts",
+  "review-insights",
+  "role-aware-answers",
+  "shift-roster",
+  "sku-matcher",
+  "text-to-sql",
+  "timesheet-check",
+  "vn-amounts",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+rust-version = "1.88"
+
+[workspace.dependencies]
+czai = { path = "czai" }
+serde_json = "1"
+ureq = { version = "3.6", features = ["json"] }
+regex = "1.13"
+unicode-normalization = "0.1.26"
+rusqlite = { version = "0.44", features = ["bundled"] }
+
+# Small, fast debug builds: the demos are about behaviour, not debugging symbols.
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

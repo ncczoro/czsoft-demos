@@ -36,3 +36,18 @@ jobs:
         run: npm run export
         env:
           CI: 1
+
+  ai-solutions:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-solutions
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ai-solutions
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked

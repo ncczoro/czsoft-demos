@@ -17,15 +17,16 @@ with its own README, tests and dependencies.
 | [field-app](field-app) | A phone app for inspections that works offline: answers saved on the phone, an outbox that sends in order and never twice (Expo) | Ready |
 | [loyalty-app](loyalty-app) | A member card app: a QR code that changes every 30 seconds, points by tier that expire oldest first, rewards (Expo) | Ready |
 | [delivery-app](delivery-app) | A driver's route app: a short stop order on a map, signature and cash on delivery, works offline (Expo) | Ready |
+| [ai-solutions](ai-solutions) | 50 AI demos in Rust for Vietnamese businesses: documents, search, customer service, forecasting, finance, HR, agents, AI safety and the Vietnamese language | Ready |
 
 ## Rules for every demo
 
 - **Synthetic data only.** Companies are invented and marked "DỮ LIỆU MẪU" (sample data); tax codes are
   `000000000x`. Nothing here comes from a client.
-- **Runs from the README** on a clean machine with Node 24, and its tests pass.
+- **Runs from the README** on a clean machine with Node 24 (Rust 1.88 for `ai-solutions`), and its tests pass.
 - **Claims are measured.** Any number quoted about a demo comes from a script in its folder.
 
-Every push and pull request runs each demo's type check and tests on GitHub Actions
+Every push and pull request runs each demo's checks and tests on GitHub Actions
 ([`.github/workflows/test.yml`](.github/workflows/test.yml)). Code is MIT-licensed. See [LICENSE](LICENSE).
 
 ---
@@ -35,3 +36,5 @@ Every push and pull request runs each demo's type check and tests on GitHub Acti
 Các dự án nhỏ, chạy được, cho thấy cách [CZsoft](https://czsoft.fyi) xây dựng phần mềm. Mỗi thư mục độc lập, có
 README, kiểm thử và thư viện riêng. Chỉ dùng dữ liệu tổng hợp: các công ty là giả định, có ghi "DỮ LIỆU MẪU", và
 mã số thuế có dạng `000000000x`.
+
+Thư mục [ai-solutions](ai-solutions) có 50 dự án mẫu về AI viết bằng Rust, mỗi dự án có README riêng.

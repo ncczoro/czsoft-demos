@@ -1,0 +1,5 @@
+[
+  {"sku": "NCK-55", "brand": "Mẫu Bếp Việt", "type": "Nồi chiên không dầu", "specs": {"dung tích": "5,5 lít", "công suất": "1700 W", "nhiệt độ": "80–200 °C", "hẹn giờ": "60 phút", "lòng nồi": "chống dính 2 lớp"}, "warranty_months": 12, "in_box": ["nồi", "khay chiên", "sách hướng dẫn"], "keywords": ["nồi chiên không dầu", "5,5 lít"]},
+  {"sku": "MLK-300", "brand": "Mẫu AirSạch", "type": "Máy lọc không khí", "specs": {"diện tích phòng": "đến 35 m²", "CADR": "300 m³/h", "màng lọc": "HEPA H13", "độ ồn": "24–52 dB", "công suất": "45 W"}, "warranty_months": 24, "in_box": ["máy", "màng lọc", "dây nguồn"], "keywords": ["máy lọc không khí", "HEPA H13"]},
+  {"sku": "BLN-750", "brand": "Mẫu Gia Dụng An", "type": "Bình giữ nhiệt", "specs": {"dung tích": "750 ml", "chất liệu": "thép không gỉ 304", "giữ nóng": "12 giờ", "giữ lạnh": "24 giờ", "trọng lượng": "350 g"}, "warranty_months": 6, "in_box": ["bình", "nắp", "túi vải"], "keywords": ["bình giữ nhiệt", "750 ml"]}
+]

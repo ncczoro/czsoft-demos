@@ -1,0 +1,21 @@
+[package]
+name = "prompt-eval"
+description = "Runs prompt versions against a fixed test set and gates a release on the results"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+message-triage = { path = "../message-triage" }
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "prompt-eval"
+path = "src/main.rs"
+test = false

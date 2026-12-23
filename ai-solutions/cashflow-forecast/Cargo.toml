@@ -1,0 +1,20 @@
+[package]
+name = "cashflow-forecast"
+description = "13-week cash forecast with customer payment habits and a range, not one number; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "cashflow-forecast"
+path = "src/main.rs"
+test = false

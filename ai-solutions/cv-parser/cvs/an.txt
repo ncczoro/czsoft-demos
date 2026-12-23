@@ -1,0 +1,21 @@
+NGUYỄN VĂN MẪU AN
+Ngày sinh: 12/04/1995
+Giới tính: Nam
+Quê quán: Nam Định
+Email: an.mau@example.com | Điện thoại: 0901 234 567
+
+KINH NGHIỆM LÀM VIỆC
+03/2021 - nay | Công ty TNHH Phần mềm Mẫu Xanh
+Lập trình viên Backend
+- Xây dựng API bằng Django và PostgreSQL cho hệ thống bán hàng
+- Viết báo cáo tự động bằng Pandas
+
+07/2018 - 02/2021 | Công ty CP Công nghệ Mẫu Đỏ
+Lập trình viên
+- Phát triển website bán hàng với PHP và MySQL
+
+HỌC VẤN
+2013 - 2017: Đại học Mẫu Bách khoa, Kỹ sư Công nghệ thông tin
+
+KỸ NĂNG
+Tiếng Anh: TOEIC 750

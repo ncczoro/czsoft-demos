@@ -1,0 +1,21 @@
+[package]
+name = "grounding-check"
+description = "Marks the sentences of an answer that its sources do not support, with no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "grounding-check"
+path = "src/main.rs"
+test = false

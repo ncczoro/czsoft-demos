@@ -1,0 +1,20 @@
+[package]
+name = "cod-risk"
+description = "Scores cash-on-delivery orders for refusal risk and asks a deposit only where it pays; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "cod-risk"
+path = "src/main.rs"
+test = false

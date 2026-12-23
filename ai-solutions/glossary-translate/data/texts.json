@@ -1,0 +1,102 @@
+[
+  {
+    "id": "t01",
+    "vi": "Chào anh, hóa đơn điện tử cho đơn đặt hàng số 1024 đã được gửi đến email của công ty anh ngày 15/01/2027. Tổng tiền là 12.650.000 đồng, đã bao gồm thuế GTGT 10%.",
+    "en": "Hello, the e-invoice for purchase order no. 1024 was sent to your company's email on 15/01/2027. The total is VND 12,650,000, including 10% VAT."
+  },
+  {
+    "id": "t02",
+    "vi": "Kho đã lập phiếu xuất kho cho 250 thùng hàng, giao trước 17h00 ngày 03/02/2027.",
+    "en": "The warehouse has issued a goods delivery note for 250 cartons, to be delivered before 17:00 on 03/02/2027."
+  },
+  {
+    "id": "t03",
+    "vi": "Khách hàng thân thiết được chiết khấu 5% cho mọi đơn từ 2 triệu đồng trở lên.",
+    "en": "Loyalty members get a 5% trade discount on every order of VND 2 million or more."
+  },
+  {
+    "id": "t04",
+    "vi": "Theo hợp đồng khung ký ngày 01/03/2027, bên mua tạm ứng 30% giá trị mỗi đơn đặt hàng trong vòng 7 ngày làm việc.",
+    "en": "Under the framework agreement signed on 01/03/2027, the buyer makes an advance payment of 30% of the value of each purchase order within 7 working days."
+  },
+  {
+    "id": "t05",
+    "vi": "Công nợ của quý khách tính đến ngày 31/12/2026 là 48.200.000 đồng. Vui lòng thanh toán trước ngày 15/01/2027.",
+    "en": "Your outstanding balance as of 31/12/2026 is VND 48,200,000. Please pay before 15/01/2027."
+  },
+  {
+    "id": "t06",
+    "vi": "Phí vận chuyển nội thành là 30.000 đồng, miễn phí cho đơn từ 500.000 đồng.",
+    "en": "The inner-city shipping fee is VND 30,000, waived for orders from VND 500,000."
+  },
+  {
+    "id": "t07",
+    "vi": "Máy in được bảo hành 24 tháng. Khi mang máy đến bảo hành, vui lòng kèm phiếu xuất kho hoặc hóa đơn điện tử.",
+    "en": "The printer has a 24-month warranty. When you bring it in under warranty, please include the goods delivery note or the e-invoice."
+  },
+  {
+    "id": "t08",
+    "vi": "Vui lòng ghi mã số thuế 0000000003 và tên Công ty TNHH Mẫu Ba trên đơn đặt hàng.",
+    "en": "Please write tax ID 0000000003 and the name Mẫu Ba Co., Ltd. on the purchase order."
+  },
+  {
+    "id": "t09",
+    "vi": "Nhân viên chính thức có 12 ngày nghỉ phép năm. Số ngày nghỉ phép năm chưa dùng được chuyển sang quý 1 năm sau.",
+    "en": "Permanent employees have 12 days of annual leave. Unused annual leave carries over to Q1 of the following year."
+  },
+  {
+    "id": "t10",
+    "vi": "Giờ làm việc của bộ phận hỗ trợ là 8h00 đến 17h30 từ thứ Hai đến thứ Sáu.",
+    "en": "Support business hours are 8:00 to 17:30, Monday to Friday."
+  },
+  {
+    "id": "t11",
+    "vi": "Phần mềm MauPOS bản 3.2 hỗ trợ xuất hóa đơn điện tử ngay tại quầy và đồng bộ công nợ mỗi 15 phút.",
+    "en": "MauPOS version 3.2 issues e-invoices right at the counter and syncs outstanding balances every 15 minutes."
+  },
+  {
+    "id": "t12",
+    "vi": "Gói MauCloud tiêu chuẩn có giá 1.200.000 đồng mỗi tháng, chưa gồm thuế GTGT 8%.",
+    "en": "The standard MauCloud plan costs VND 1,200,000 per month, excluding 8% VAT."
+  },
+  {
+    "id": "t13",
+    "vi": "Hai bên ký biên bản nghiệm thu ngày 20/04/2027; bên mua thanh toán phần còn lại 70% trong 10 ngày kể từ ngày ký.",
+    "en": "The two parties signed the acceptance record on 20/04/2027; the buyer pays the remaining 70% within 10 days of signing."
+  },
+  {
+    "id": "t14",
+    "vi": "Phiếu nhập kho số PNK-0457 ghi nhận 1.500 kg cà phê nhân, trong đó 20 kg bị ẩm.",
+    "en": "Goods received note no. PNK-0457 records 1,500 kg of green coffee, of which 20 kg is damp."
+  },
+  {
+    "id": "t15",
+    "vi": "Theo chính sách đổi trả, khách hàng được đổi sản phẩm lỗi trong 7 ngày; khách hàng thân thiết được 30 ngày.",
+    "en": "Under the return policy, customers can exchange a faulty product within 7 days; loyalty members get 30 days."
+  },
+  {
+    "id": "t16",
+    "vi": "Đơn đặt hàng trên 50 triệu đồng được chiết khấu 3% và miễn phí vận chuyển toàn quốc.",
+    "en": "Purchase orders over VND 50 million get a 3% trade discount and free shipping nationwide."
+  },
+  {
+    "id": "t17",
+    "vi": "Nếu hủy đơn sau ngày 10/05/2027, khoản tạm ứng 5.000.000 đồng sẽ không được hoàn lại.",
+    "en": "If the order is cancelled after 10/05/2027, the advance payment of VND 5,000,000 will not be refunded."
+  },
+  {
+    "id": "t18",
+    "vi": "Điều 6: Thời hạn bảo hành là 12 tháng kể từ ngày ký biên bản nghiệm thu, riêng pin được bảo hành 6 tháng.",
+    "en": "Article 6: The warranty period is 12 months from the date the acceptance record is signed, except the battery, which has a 6-month warranty."
+  },
+  {
+    "id": "t19",
+    "vi": "Ngoài giờ làm việc, quý khách vui lòng gọi 0900 000 019 hoặc để lại lời nhắn trên MauCloud; chúng tôi phản hồi trong 4 giờ.",
+    "en": "Outside business hours, please call 0900 000 019 or leave a message on MauCloud; we reply within 4 hours."
+  },
+  {
+    "id": "t20",
+    "vi": "Nếu thanh toán công nợ trước ngày 25/01/2027, quý khách được chiết khấu thêm 1,5% trên tổng giá trị hóa đơn điện tử.",
+    "en": "If you settle the outstanding balance before 25/01/2027, you get an extra 1.5% trade discount on the total value of the e-invoice."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {"text": "Giao hàng nhanh, đóng gói cẩn thận. Máy chạy êm, rất hài lòng.", "labels": {"delivery": 1, "packaging": 1, "quality": 1}},
+  {"text": "Hàng tốt nhưng giao chậm quá, đợi cả tuần.", "labels": {"quality": 1, "delivery": -1}},
+  {"text": "Giá hơi đắt so với chất lượng, vải mỏng.", "labels": {"price": -1, "quality": -1}},
+  {"text": "Shop tư vấn nhiệt tình, trả lời tin nhắn nhanh.", "labels": {"service": 1}},
+  {"text": "Hộp móp méo, may mà sản phẩm bên trong không sao.", "labels": {"packaging": -1}},
+  {"text": "Không tệ như mình nghĩ, dùng ổn trong tầm giá.", "labels": {"quality": 1, "price": 1}},
+  {"text": "nhan vien thai do te, goi dien hoi khong ai tra loi", "labels": {"service": -1}},
+  {"text": "Pin trâu, chụp ảnh đẹp, giá lại rẻ hơn chỗ khác.", "labels": {"quality": 1, "price": 1}},
+  {"text": "Shipper thân thiện nhưng hàng bị lỗi nút nguồn.", "labels": {"delivery": 1, "quality": -1}},
+  {"text": "Giao đúng hẹn. Tuy nhiên màu không giống hình.", "labels": {"delivery": 1, "quality": -1}},
+  {"text": "Đóng gói sơ sài, không có chống sốc nên bị vỡ một cái ly.", "labels": {"packaging": -1}},
+  {"text": "Chất lượng xứng đáng với giá tiền, sẽ ủng hộ tiếp.", "labels": {"quality": 1, "price": 1}},
+  {"text": "Ko hài lòng, máy kêu to, gửi bảo hành mãi chưa xong.", "labels": {"quality": -1, "service": -1}},
+  {"text": "giao hang sieu nhanh, dong goi chac chan", "labels": {"delivery": 1, "packaging": 1}},
+  {"text": "Mua lần thứ hai rồi, vẫn bền và đẹp như lần đầu.", "labels": {"quality": 1}},
+  {"text": "Nhân viên đổi hàng cho mình nhanh gọn, rất chuyên nghiệp.", "labels": {"service": 1}}
+]

@@ -1,0 +1,5 @@
+- Đổi trả trong 7 ngày kể từ ngày nhận nếu sản phẩm lỗi do nhà sản xuất, còn đủ hộp và phụ kiện.
+- Đổi vì không vừa ý: mất phí 10% giá trị sản phẩm.
+- Hoàn tiền trong 3-5 ngày làm việc, về đúng tài khoản đã thanh toán.
+- Đơn chưa giao có thể đổi địa chỉ một lần, miễn phí.
+- Không bồi thường bằng tiền mặt; sản phẩm lỗi được đổi mới hoặc sửa chữa.

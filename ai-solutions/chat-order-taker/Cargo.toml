@@ -1,0 +1,20 @@
+[package]
+name = "chat-order-taker"
+description = "Turns chat messages into order lines from a catalogue, and asks when unsure"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "chat-order-taker"
+path = "src/main.rs"
+test = false

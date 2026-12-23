@@ -1,0 +1,21 @@
+[package]
+name = "reply-drafts"
+description = "Drafts replies to customers from the order record; code checks every number and promise before a person sends it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "reply-drafts"
+path = "src/main.rs"
+test = false

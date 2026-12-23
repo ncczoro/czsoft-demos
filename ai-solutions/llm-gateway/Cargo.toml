@@ -1,0 +1,21 @@
+[package]
+name = "llm-gateway"
+description = "One door to models: team rules, budgets, masking, caching and an audit log without content"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+pii-redactor = { path = "../pii-redactor" }
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "llm-gateway"
+path = "src/main.rs"
+test = false
