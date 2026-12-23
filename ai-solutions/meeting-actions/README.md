@@ -28,7 +28,7 @@ code does perfectly.
 ## Run it
 
 ```sh
-cargo run -p meeting-actions              # the sales meeting; needs a model, see ../README.md
+cargo run -p meeting-actions              # the sales meeting; needs a model, see ../README.md#models
 cargo run -p meeting-actions -- --eval    # both meetings, compared with the expected items
 cargo test -p meeting-actions
 ```

@@ -29,7 +29,7 @@ presses send.
 ## Run it
 
 ```sh
-cargo run -p reply-drafts               # two messages; needs a model, see ../README.md
+cargo run -p reply-drafts               # two messages; needs a model, see ../README.md#models
 cargo run -p reply-drafts -- --eval     # all six, including a compensation demand and a prompt injection
 cargo test -p reply-drafts
 ```

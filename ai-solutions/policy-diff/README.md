@@ -26,7 +26,7 @@ demo lists every change and explains each one from our side.
 
 ```sh
 cargo run -p policy-diff -- --no-model   # the changes only, no model needed
-cargo run -p policy-diff                 # with explanations; needs a model, see ../README.md
+cargo run -p policy-diff                 # with explanations; needs a model, see ../README.md#models
 cargo run -p policy-diff -- --eval       # compare the effects with a reviewer's
 cargo test -p policy-diff
 ```

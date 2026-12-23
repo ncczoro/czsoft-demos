@@ -28,6 +28,8 @@ cargo run -p po-invoice-match -- --no-model  # code and text matching only
 cargo test -p po-invoice-match
 ```
 
+## Measured
+
 On 24 December 2026 with qwen3:4b-instruct (Ollama), the model matched the two lines left to it correctly
 and declined to match the delivery fee; code held the two problem invoices for the reasons above.
 

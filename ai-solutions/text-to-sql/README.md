@@ -29,7 +29,7 @@ four categories, 600 orders in 2026.
 ## Run it
 
 ```sh
-cargo run -p text-to-sql                     # three sample questions; needs a model, see ../README.md
+cargo run -p text-to-sql                     # three sample questions; needs a model, see ../README.md#models
 cargo run -p text-to-sql -- --eval           # fourteen questions, compared with reference queries
 cargo run -p text-to-sql -- "Doanh thu tháng 11 theo tỉnh?"
 cargo test -p text-to-sql

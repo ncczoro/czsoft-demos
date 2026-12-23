@@ -23,7 +23,7 @@ and every value on it can be traced to the words it came from.
 ## Run it
 
 ```sh
-cargo run -p form-extractor              # first sample document; needs a model, see ../README.md
+cargo run -p form-extractor              # first sample document; needs a model, see ../README.md#models
 cargo run -p form-extractor -- --eval    # all three documents
 cargo test -p form-extractor
 ```

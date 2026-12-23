@@ -26,7 +26,7 @@ can get the listing removed. This demo writes the listing and checks it before a
 ## Run it
 
 ```sh
-cargo run -p listing-writer              # the air fryer; needs a model, see ../README.md
+cargo run -p listing-writer              # the air fryer; needs a model, see ../README.md#models
 cargo run -p listing-writer -- --eval    # all three products
 cargo test -p listing-writer
 ```

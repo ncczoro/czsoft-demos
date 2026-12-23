@@ -27,7 +27,7 @@ shows the passage each answer came from, and holds back any answer it cannot bac
 ```sh
 cargo run -p cited-answers -- --retrieval            # search only, no model needed
 cargo run -p cited-answers -- --retrieval --verbose  # with scores per question
-cargo run -p cited-answers                           # four sample questions; needs a model, see ../README.md
+cargo run -p cited-answers                           # four sample questions; needs a model, see ../README.md#models
 cargo run -p cited-answers -- --eval                 # all fifteen
 cargo run -p cited-answers -- "Lắp máy giặt có mất phí không?"
 cargo test -p cited-answers

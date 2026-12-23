@@ -31,12 +31,14 @@ with no size) goes to a person.
 ## Run it
 
 ```sh
-cargo run -p quotation-compare   # needs a model; see ../README.md
+cargo run -p quotation-compare   # needs a model; see ../README.md#models
 cargo test -p quotation-compare
 ```
 
-With qwen3:4b-instruct (Ollama) on 24 December 2026 the three sample quotes ranked as computed by hand:
-Hoa Mai 53.436.000 đ, Giấy Việt 54.378.000 đ, Thành Đạt incomplete.
+## Measured
+
+With qwen3:4b-instruct (Ollama) on 24 December 2026 the three sample quotes ranked as computed by hand: Hoa Mai
+53,436,000 đồng, Giấy Việt 54,378,000 đồng, Thành Đạt incomplete.
 
 ## Limits
 
