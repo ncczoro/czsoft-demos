@@ -37,7 +37,8 @@ fn run(data: &[(Order, bool)], seed: u64) {
         czai::ml::auc(&scores, &labels),
         czai::ml::auc(&hidden, &labels)
     );
-    let policies: Vec<(&str, Box<dyn Fn(&Order) -> bool>)> = vec![
+    type Policy<'a> = (&'a str, Box<dyn Fn(&Order) -> bool + 'a>);
+    let policies: Vec<Policy> = vec![
         ("Ship everything COD", Box::new(|_| false)),
         (
             "Deposit from every new customer",

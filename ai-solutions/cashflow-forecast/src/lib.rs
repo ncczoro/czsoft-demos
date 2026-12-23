@@ -250,6 +250,7 @@ pub fn forecast(invoices: &[Invoice], cut: i64, cash: f64, seed: u64) -> Forecas
     let mut expected: Vec<(usize, i64, f64)> = Vec::new();
     let mut spread = vec![0.0; custs.len()];
     let mut expected_sales: BTreeMap<i64, f64> = BTreeMap::new();
+    #[allow(clippy::needless_range_loop)] // `c` is the customer id, matched against invoices
     for c in 0..custs.len() {
         let recent: Vec<f64> = known
             .iter()

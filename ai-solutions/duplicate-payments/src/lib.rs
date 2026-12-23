@@ -114,7 +114,7 @@ pub struct Pair {
 /// are removed.
 pub fn supplier_groups(suppliers: &[Supplier]) -> Vec<usize> {
     let mut parent: Vec<usize> = (0..suppliers.len()).collect();
-    fn find(p: &mut Vec<usize>, i: usize) -> usize {
+    fn find(p: &mut [usize], i: usize) -> usize {
         let mut i = i;
         while p[i] != i {
             p[i] = p[p[i]];
@@ -256,6 +256,7 @@ pub fn generate(seed: u64) -> (Vec<Supplier>, Vec<Entry>, Vec<(usize, usize)>) {
         });
         id
     };
+    #[allow(clippy::needless_range_loop)] // `s` is the supplier id, used for more than indexing
     for s in 0..originals {
         let series = format!(
             "1C26T{}{}",
