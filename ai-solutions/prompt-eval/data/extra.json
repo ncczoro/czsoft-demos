@@ -1,0 +1,18 @@
+[
+  {"text": "Tủ lạnh mới giao hôm qua mà cắm điện không chạy, đổi máy khác giúp em", "team": "returns"},
+  {"text": "Ổ cắm của máy sấy tóc nóng chảy và có mùi khét", "team": "technical", "urgent": true},
+  {"text": "Shipper quăng hàng trước cổng rồi đi, thái độ rất tệ", "team": "delivery"},
+  {"text": "Mình đã chuyển khoản 2.350.000 đ nhưng app vẫn báo chờ thanh toán", "team": "payment"},
+  {"text": "Đơn DH-2291 giao thiếu 1 cái quạt", "team": "returns"},
+  {"text": "Tivi này treo tường được không, có cần mua thêm giá treo không", "team": "technical"},
+  {"text": "Mã giảm giá TET2027 nhập vào báo hết hạn", "team": "payment"},
+  {"text": "Đây là lần thứ tư tôi gọi về việc hoàn tiền, mai không có tiền tôi sẽ kiện", "team": "payment", "urgent": true},
+  {"text": "Shop ơi bao giờ có hàng lại mẫu nồi chiên 5 lít", "team": "other"},
+  {"text": "máy lạnh chảy nước xuống sàn, có cần gọi thợ không", "team": "technical"},
+  {"text": "Em đặt nhầm 2 cái, hủy bớt 1 cái trước khi giao được không ạ", "team": "delivery"},
+  {"text": "Xuất hóa đơn công ty giúp em, MST 0000000003", "team": "payment"},
+  {"text": "HÀNG GIẢ!!! điện thoại không có tem chính hãng, tôi sẽ đăng lên báo", "team": "returns", "urgent": true},
+  {"text": "Tivi mua được 8 tháng thì bị sọc màn hình, mang bảo hành ở đâu", "team": "technical"},
+  {"text": "Cửa hàng có bán thẻ quà tặng không", "team": "other"},
+  {"text": "Đơn ghi đã giao nhưng em chưa nhận được gì, camera nhà em không thấy shipper", "team": "delivery"}
+]

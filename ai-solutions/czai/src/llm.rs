@@ -368,6 +368,12 @@ impl Claude {
         })
     }
 
+    /// The same connection with another model, for example a cheaper one for simple work.
+    pub fn with_model(mut self, model: impl Into<String>) -> Self {
+        self.model = model.into();
+        self
+    }
+
     /// Models that accept `fallbacks: "default"`.
     fn uses_fallbacks(&self) -> bool {
         matches!(

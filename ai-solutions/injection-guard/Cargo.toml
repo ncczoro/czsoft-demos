@@ -1,0 +1,21 @@
+[package]
+name = "injection-guard"
+description = "Flags prompt-injection attempts in Vietnamese and English text before it reaches a model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "injection-guard"
+path = "src/main.rs"
+test = false

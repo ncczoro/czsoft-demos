@@ -377,6 +377,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "grounding-check"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -525,6 +534,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "injection-guard"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "interview-kit"
 version = "0.1.0"
 dependencies = [
@@ -602,6 +620,15 @@ name = "litrs"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "02b614978e47ce529faee66579f2b2fe19c94aa96d910a6a9a8043b2b02d8175"
+
+[[package]]
+name = "llm-gateway"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "pii-redactor",
+ "serde_json",
+]
 
 [[package]]
 name = "log"
@@ -703,6 +730,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
+name = "pii-redactor"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "pkg-config"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -753,6 +789,15 @@ name = "product-recommender"
 version = "0.1.0"
 dependencies = [
  "czai",
+ "serde_json",
+]
+
+[[package]]
+name = "prompt-eval"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "message-triage",
  "serde_json",
 ]
 

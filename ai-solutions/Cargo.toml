@@ -2,6 +2,11 @@
 resolver = "3"
 members = [
   "czai",
+  "prompt-eval",
+  "grounding-check",
+  "llm-gateway",
+  "injection-guard",
+  "pii-redactor",
   "log-triage",
   "data-cleaner",
   "kpi-report-writer",
