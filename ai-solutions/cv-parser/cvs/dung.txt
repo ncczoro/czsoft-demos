@@ -1,0 +1,13 @@
+PHAM MAU DUNG
+Date of birth: 03/1992
+Email: dung.mau@example.com   Phone: 0388 111 222
+
+WORK EXPERIENCE
+01/2023 - present: Senior Backend Engineer, Mau Fintech Co., Ltd
+- Payment APIs in Python (FastAPI) on PostgreSQL
+
+2019 - 2022: Software Engineer, Mau Global Solutions JSC
+- Core banking modules in Java (Spring) with Oracle
+
+EDUCATION
+B.Sc. in Computer Science, Mau University, 2018

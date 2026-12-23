@@ -2,6 +2,11 @@
 resolver = "3"
 members = [
   "czai",
+  "onboarding-agent",
+  "timesheet-check",
+  "role-aware-answers",
+  "interview-kit",
+  "cv-parser",
   "collections-assistant",
   "duplicate-payments",
   "cashflow-forecast",
