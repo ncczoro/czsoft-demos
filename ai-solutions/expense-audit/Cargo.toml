@@ -1,0 +1,20 @@
+[package]
+name = "expense-audit"
+description = "Checks expense claims against policy: limits, invoices, duplicates, split claims; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "expense-audit"
+path = "src/main.rs"
+test = false
