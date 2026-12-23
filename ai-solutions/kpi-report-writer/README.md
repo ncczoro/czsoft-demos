@@ -48,7 +48,7 @@ reports each, about 30 s per set:
   caught**. The 8 that got through landed exactly on another fact (Miền Bắc's 1,67 tỷ × 1,1 = 1,84 tỷ, which is
   Miền Nam's revenue). Of 60 single "tăng"/"giảm" flips, **57 were caught**; the rest were in clauses with both
   words, or by numbers that match changes of both signs.
-- The model rounded the average order value to "0,4 triệu đồng" (386.498 đ). That passes, because it is correct to
+- The model rounded the average order value to "0,4 triệu đồng" (386,498 đ). That passes, because it is correct to
   the digit written, but it is coarser than a reader would want; the facts list could ask for whole thousands.
 
 ## Limits
@@ -56,7 +56,7 @@ reports each, about 30 s per set:
 - The check proves each number is one of the facts, not that it sits next to the right label. A number swapped
   between two regions passes. To catch that, also match the label words in the clause (region, channel), or have
   the model mark which fact each number is.
-- Rates and their changes: "tăng 0,9%" for a change of 0,9 percentage points is accepted, because it is common;
+- Rates and their changes: "tăng 0,9%" for a change of 0.9 percentage points is accepted, because it is common;
   a stricter check would require "điểm phần trăm".
 - The commentary ("cần theo dõi…") is the model's judgement and is not checked. Keep it short and let the person
   sending the report own it.

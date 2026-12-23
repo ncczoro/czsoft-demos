@@ -40,7 +40,7 @@ cargo test -p pii-redactor
 
 On 24 December 2026:
 
-- **600 generated support messages** (six message types, 1.700 planted values, 1.100 look-alikes) in 14 ms: every
+- **600 generated support messages** (six message types, 1,700 planted values, 1,100 look-alikes) in 14 ms: every
   planted value hidden, every look-alike kept. The rule many teams start with (hide emails and runs of nine or
   more digits) hid the emails and numbers too, but no names, addresses, plates or birth dates, and destroyed 300
   look-alikes (12-digit order numbers, product codes).

@@ -37,15 +37,15 @@ cargo test --release -p log-triage
 
 ## Measured
 
-On 24 December 2026, four generated weeks (seeds 2026, 1, 2, 3) of about 240.000 lines each from 20 kinds of
-message, with a lunch peak and an evening peak 3,2 times the daily average. Two incidents were planted on day 7:
+On 24 December 2026, four generated weeks (seeds 2026, 1, 2, 3) of about 240,000 lines each from 20 kinds of
+message, with a lunch peak and an evening peak 3.2 times the daily average. Two incidents were planted on day 7:
 a new error (payment gateway timeouts, 10:00–11:59) and a known error at 30 times its usual rate (inventory sync,
 14:00–15:59).
 
-- **Speed**: 0,3–0,4 s per week, including generating the lines.
-- **Grouping accuracy 86,0–86,1%**. The only kind of line grouped imperfectly is search: queries of one, two, four
+- **Speed**: 0.3–0.4 s per week, including generating the lines.
+- **Grouping accuracy 86.0–86.1%**. The only kind of line grouped imperfectly is search: queries of one, two, four
   and five words give four templates for one message. Every other kind gets exactly one template.
-- **Alerts on days 4–7: both incidents found in all four weeks, no other alert** over 2.208 template-hours. For
+- **Alerts on days 4–7: both incidents found in all four weeks, no other alert** over 2,208 template-hours. For
   seed 2026:
 
   ```text

@@ -42,7 +42,7 @@ On 24 December 2026 with `qwen3:4b-instruct` on Ollama, three generated spreadsh
 columns and header names in Vietnamese or English ("SĐT", "Mobile", "Ngày SN", "DOB", "City"…), 14 s:
 
 - **21 of 21** columns given the expected action; no action refused.
-- **5.751 of 5.751** cleanable cells equal to the known clean value after cleaning; **66 of 66** unreadable values
+- **5,751 of 5,751** cleanable cells equal to the known clean value after cleaning; **66 of 66** unreadable values
   flagged and left as typed; **49 of 49** repeated customers removed, none wrongly.
 - The first run failed on all three spreadsheets: the model wrote an explanation instead of JSON because the demo
   did not pass the schema to the model. With the schema passed (as every other demo does), it answered in 14 s.

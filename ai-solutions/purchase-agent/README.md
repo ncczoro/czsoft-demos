@@ -48,10 +48,10 @@ On 24 December 2026 with `qwen3:4b-instruct` on Ollama, nine requests from five 
   "200 áo thun" twice; after one reminder the model still wrote 20, so the T-shirts were left out of the order
   rather than ordered wrong.
 - **One wrong line got through**: "2 thùng băng keo, mỗi thùng 24 cuộn" became 2 rolls, not 48. The 2 is written
-  in the request, so the quantity check passes. The draft (2 rolls, 33.000 đ) shows it plainly to the person who
+  in the request, so the quantity check passes. The draft (2 rolls, 33,000 đ) shows it plainly to the person who
   sends it.
-- Code outcomes: the accountant's second request was not drafted (449.000 đ over the remaining budget after the
-  first), the laptops went to the director (54,3 M đ), and the IT monitors were not drafted because the laptops
+- Code outcomes: the accountant's second request was not drafted (449,000 đ over the remaining budget after the
+  first), the laptops went to the director (54.3 M đ), and the IT monitors were not drafted because the laptops
   had used the budget, whatever the request said about approval.
 - How it got there, on the same nine requests: the first run, without the line checks, scored 6 of 9 (20 T-shirts
   ordered, a mouse added for a keyboard). The checks were added after seeing those failures, so treat 7 of 9 as

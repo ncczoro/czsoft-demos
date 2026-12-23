@@ -3,6 +3,14 @@
 version = 4
 
 [[package]]
+name = "address-normalizer"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
+]
+
+[[package]]
 name = "adler2"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -230,6 +238,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 
 [[package]]
+name = "diacritics-restore"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "message-triage",
+ "pii-redactor",
+ "serde_json",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "displaydoc"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -374,6 +393,15 @@ dependencies = [
  "cfg-if",
  "libc",
  "r-efi",
+]
+
+[[package]]
+name = "glossary-translate"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
+ "serde_json",
 ]
 
 [[package]]
@@ -1267,6 +1295,14 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "vn-amounts"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
+]
 
 [[package]]
 name = "wasi"

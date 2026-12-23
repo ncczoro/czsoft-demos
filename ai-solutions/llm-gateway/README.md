@@ -15,7 +15,7 @@ For each request, in this order:
    replaced with tokens such as `[PHONE_1]` before the prompt goes to any model, local or not. The recognisers come
    from [pii-redactor](../pii-redactor/). Tokens in the answer are swapped back for the user; a token the model
    invented is left in place and counted.
-3. **Size limit**: prompts over 20.000 tokens are refused ("send the relevant part").
+3. **Size limit**: prompts over 20,000 tokens are refused ("send the relevant part").
 4. **Cache**: an identical masked request from the same team is answered from the cache at no cost. Because the
    key is the *masked* prompt, the same question about a different customer is a cache hit, and the answer comes
    back with that customer's own details: the model never saw either customer.
@@ -26,7 +26,7 @@ For each request, in this order:
    kind were masked. **Never the prompt or the answer.**
 
 Prices are per million tokens (Claude Opus 5.5: $4 in, $20 out; Claude Haiku 5.5: $0.10 in, $0.50 out), converted
-at a fixed setting of 26.000 đ per dollar; local models cost nothing per token. Tokens are estimated at three bytes
+at a fixed setting of 26,000 đ per dollar; local models cost nothing per token. Tokens are estimated at three bytes
 of text each; a production gateway reads the exact counts from the provider's `usage` field instead.
 
 ## What the code guarantees (tests in `src/lib.rs`)
@@ -58,11 +58,11 @@ five registered teams and one unregistered one:
 
 - **Routing**: 1 answered by the local model as asked, 2 rerouted to it and answered there (HR, and support asking
   for a model it may not use), 1 from the cache, 3 dry runs on Claude, 4 refused (a model the team may not use, a
-  request whose worst case was 4.171 đ against 1.000 đ left, a 41.484-token pasted ledger, an unregistered team).
+  request whose worst case was 4,171 đ against 1,000 đ left, a 41,484-token pasted ledger, an unregistered team).
 - **The cache** answered the same apology for a second customer, with the second customer's own name and phone
   number.
 - **The log** held **0 of 13** planted personal values, **0 of 175** three-word phrases from the short prompts and
-  **0 of 27.509** from the pasted ledger.
+  **0 of 27,509** from the pasted ledger.
 - **One invented token**: asked to reply to a delivery question, the local model added a `[PHONE_1]` that was not
   in the prompt. The gateway left it in place and counted it; a person sees it before the message goes out.
 - **The gateway's own work** (masking, fingerprints, cache, log), timed with a model that answers instantly:

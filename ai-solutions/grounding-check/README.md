@@ -45,7 +45,7 @@ cargo test -p grounding-check
 On 24 December 2026:
 
 - **The sample answer** (six sentences to "I bought a TV 10 days ago, can I return it?"): the three wrong ones are
-  marked, each for the right reason (14 days, Đà Nẵng, a 200.000 đ voucher), the two right ones pass, and the
+  marked, each for the right reason (14 days, Đà Nẵng, a 200,000 đ voucher), the two right ones pass, and the
   thank-you is skipped.
 - **341 generated sentences** (three seeds), made from the policy's own sentences:
 

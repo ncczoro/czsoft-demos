@@ -1,0 +1,21 @@
+[package]
+name = "glossary-translate"
+description = "Vietnamese to English translation with the company glossary enforced and every number, date and time checked in code"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "glossary-translate"
+path = "src/main.rs"
+test = false
