@@ -635,7 +635,10 @@ impl Llm for Ollama {
     }
 
     fn label(&self) -> String {
-        format!("{} (Ollama, local)", self.model)
+        format!(
+            "{}, images: {} (Ollama, local)",
+            self.model, self.vision_model
+        )
     }
 }
 

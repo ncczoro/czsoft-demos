@@ -217,7 +217,7 @@ pub fn find_themes(answers: &[String], k: usize, seed: u64) -> Themes {
             }
         })
         .collect();
-    themes.sort_by(|a, b| b.size.cmp(&a.size));
+    themes.sort_by_key(|t| std::cmp::Reverse(t.size));
     let silhouette = if groups.len() > 1 {
         silhouette(&points, &final_assign, groups.len())
     } else {

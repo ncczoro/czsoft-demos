@@ -1,0 +1,20 @@
+[package]
+name = "sku-matcher"
+description = "Matches supplier product names to your catalogue, sizes and units checked; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "sku-matcher"
+path = "src/main.rs"
+test = false

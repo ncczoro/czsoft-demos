@@ -119,7 +119,9 @@ pub fn segment(customers: &[Customer], seed: u64) -> Segmentation {
     let scaler = Scaler::fit(&rows);
     let points: Vec<Vec<f64>> = rows.iter().map(|r| scaler.apply(r)).collect();
     let mut silhouettes = Vec::new();
-    let mut best: Option<(f64, usize, Vec<usize>, Vec<Vec<f64>>)> = None;
+    // (silhouette, k, assignment, centroids)
+    type Fit = (f64, usize, Vec<usize>, Vec<Vec<f64>>);
+    let mut best: Option<Fit> = None;
     // Silhouette is O(n²): estimate it on a sample.
     let sample: Vec<usize> = (0..points.len())
         .step_by((points.len() / 1500).max(1))

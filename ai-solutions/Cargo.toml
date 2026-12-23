@@ -2,6 +2,12 @@
 resolver = "3"
 members = [
   "czai",
+  "meter-reading",
+  "sku-matcher",
+  "shift-roster",
+  "machine-anomalies",
+  "reorder-points",
+  "demand-forecast",
   "listing-writer",
   "churn-risk",
   "product-recommender",

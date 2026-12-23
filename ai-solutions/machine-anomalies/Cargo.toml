@@ -1,0 +1,20 @@
+[package]
+name = "machine-anomalies"
+description = "Finds spikes, slow drifts and stuck sensors in machine readings, with robust statistics and CUSUM; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "machine-anomalies"
+path = "src/main.rs"
+test = false
