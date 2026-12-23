@@ -1,0 +1,21 @@
+[package]
+name = "kpi-report-writer"
+description = "Monthly KPI report from facts computed in code; every number in the text is checked"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "kpi-report-writer"
+path = "src/main.rs"
+test = false

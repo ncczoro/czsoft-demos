@@ -2,6 +2,11 @@
 resolver = "3"
 members = [
   "czai",
+  "log-triage",
+  "data-cleaner",
+  "kpi-report-writer",
+  "purchase-agent",
+  "mcp-business-server",
   "onboarding-agent",
   "timesheet-check",
   "role-aware-answers",

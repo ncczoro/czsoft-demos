@@ -207,6 +207,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "data-cleaner"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "demand-forecast"
 version = "0.1.0"
 dependencies = [
@@ -540,6 +549,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "kpi-report-writer"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "lead-scoring"
 version = "0.1.0"
 dependencies = [
@@ -592,10 +610,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "log-triage"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "machine-anomalies"
 version = "0.1.0"
 dependencies = [
  "czai",
+ "serde_json",
+]
+
+[[package]]
+name = "mcp-business-server"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "regex",
  "serde_json",
 ]
 
@@ -714,6 +750,14 @@ dependencies = [
 
 [[package]]
 name = "product-recommender"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
+]
+
+[[package]]
+name = "purchase-agent"
 version = "0.1.0"
 dependencies = [
  "czai",
