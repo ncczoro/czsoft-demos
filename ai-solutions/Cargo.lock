@@ -93,6 +93,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "churn-risk"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
+]
+
+[[package]]
 name = "cited-answers"
 version = "0.1.0"
 dependencies = [
@@ -145,6 +153,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
 dependencies = [
  "cfg-if",
+]
+
+[[package]]
+name = "customer-segments"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
 ]
 
 [[package]]
@@ -458,6 +474,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "lead-scoring"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -473,6 +497,14 @@ dependencies = [
  "pkg-config",
  "sqlite-wasm-rs",
  "vcpkg",
+]
+
+[[package]]
+name = "listing-writer"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
 ]
 
 [[package]]
@@ -587,6 +619,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
+]
+
+[[package]]
+name = "product-recommender"
+version = "0.1.0"
+dependencies = [
+ "czai",
+ "serde_json",
 ]
 
 [[package]]

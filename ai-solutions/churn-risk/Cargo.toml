@@ -1,0 +1,20 @@
+[package]
+name = "churn-risk"
+description = "Spots regular customers who have gone quiet, from each customer's own buying rhythm; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "churn-risk"
+path = "src/main.rs"
+test = false
