@@ -1,0 +1,20 @@
+[package]
+name = "feedback-themes"
+description = "Groups open survey answers into themes with TF-IDF and k-means, names each theme and quotes it; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "feedback-themes"
+path = "src/main.rs"
+test = false

@@ -2,6 +2,11 @@
 resolver = "3"
 members = [
   "czai",
+  "feedback-themes",
+  "escalation-radar",
+  "review-insights",
+  "reply-drafts",
+  "message-triage",
   "policy-diff",
   "meeting-actions",
   "duplicate-finder",

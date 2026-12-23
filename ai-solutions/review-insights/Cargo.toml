@@ -1,0 +1,20 @@
+[package]
+name = "review-insights"
+description = "Reads product reviews by aspect (delivery, packaging, quality, price, service) with a Vietnamese lexicon and negation; no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "review-insights"
+path = "src/main.rs"
+test = false

@@ -1,0 +1,6 @@
+[
+  {"id": "DH20481", "customer": "Chị Lan (DỮ LIỆU MẪU)", "status": "đang giao", "carrier": "Giao Hàng Mẫu", "tracking": "GHM778120", "ordered": "2026-12-19", "expected": "2026-12-26", "total": 1250000, "paid": "COD", "items": ["Nồi chiên không dầu 5L x1"]},
+  {"id": "DH20502", "customer": "Anh Minh (DỮ LIỆU MẪU)", "status": "đã giao", "carrier": "Giao Hàng Mẫu", "tracking": "GHM778233", "ordered": "2026-12-15", "delivered": "2026-12-18", "total": 3490000, "paid": "chuyển khoản", "items": ["Máy lọc không khí AP300 x1"]},
+  {"id": "DH20517", "customer": "Chị Hà (DỮ LIỆU MẪU)", "status": "đã hủy", "ordered": "2026-12-20", "total": 450000, "paid": "chuyển khoản", "refund": "đang hoàn, 3-5 ngày làm việc từ 2026-12-21", "items": ["Bình giữ nhiệt 750ml x2"]},
+  {"id": "DH20533", "customer": "Anh Tuấn (DỮ LIỆU MẪU)", "status": "chờ lấy hàng", "carrier": "Giao Hàng Mẫu", "ordered": "2026-12-23", "expected": "2026-12-27", "total": 890000, "paid": "COD", "items": ["Bàn phím cơ K87 x1"]}
+]

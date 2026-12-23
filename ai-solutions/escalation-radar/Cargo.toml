@@ -1,0 +1,20 @@
+[package]
+name = "escalation-radar"
+description = "Ranks open support cases by the chance they escalate, with the reasons for each; logistic regression, no model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "escalation-radar"
+path = "src/main.rs"
+test = false
