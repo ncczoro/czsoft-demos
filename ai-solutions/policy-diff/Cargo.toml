@@ -1,0 +1,20 @@
+[package]
+name = "policy-diff"
+description = "Compares two versions of a contract; code finds every change, the model explains what it means for us"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "policy-diff"
+path = "src/main.rs"
+test = false

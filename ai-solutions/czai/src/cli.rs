@@ -9,11 +9,15 @@ pub struct Args {
 
 impl Args {
     pub fn parse() -> Self {
-        Args { items: std::env::args().skip(1).collect() }
+        Args {
+            items: std::env::args().skip(1).collect(),
+        }
     }
 
     pub fn from(items: &[&str]) -> Self {
-        Args { items: items.iter().map(|s| s.to_string()).collect() }
+        Args {
+            items: items.iter().map(|s| s.to_string()).collect(),
+        }
     }
 
     pub fn flag(&self, name: &str) -> bool {
@@ -21,7 +25,11 @@ impl Args {
     }
 
     pub fn value(&self, name: &str) -> Option<String> {
-        self.items.iter().position(|i| i == name).and_then(|p| self.items.get(p + 1)).cloned()
+        self.items
+            .iter()
+            .position(|i| i == name)
+            .and_then(|p| self.items.get(p + 1))
+            .cloned()
     }
 
     /// Words that are not flags or flag values.
@@ -77,14 +85,25 @@ pub fn table(headers: &[&str], rows: &[Vec<String>]) -> String {
         cells
             .iter()
             .enumerate()
-            .map(|(i, c)| format!("{c}{}", " ".repeat(widths[i].saturating_sub(c.chars().count()))))
+            .map(|(i, c)| {
+                format!(
+                    "{c}{}",
+                    " ".repeat(widths[i].saturating_sub(c.chars().count()))
+                )
+            })
             .collect::<Vec<_>>()
             .join("  ")
             .trim_end()
             .to_string()
     };
     let mut out = vec![line(headers.to_vec())];
-    out.push(widths.iter().map(|w| "-".repeat(*w)).collect::<Vec<_>>().join("  "));
+    out.push(
+        widths
+            .iter()
+            .map(|w| "-".repeat(*w))
+            .collect::<Vec<_>>()
+            .join("  "),
+    );
     for row in rows {
         out.push(line(row.iter().map(String::as_str).collect()));
     }

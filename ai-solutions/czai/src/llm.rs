@@ -59,7 +59,11 @@ pub struct Tool {
 
 impl Tool {
     pub fn new(name: &str, description: &str, input_schema: Value) -> Self {
-        Tool { name: name.into(), description: description.into(), input_schema }
+        Tool {
+            name: name.into(),
+            description: description.into(),
+            input_schema,
+        }
     }
 }
 
@@ -90,7 +94,8 @@ impl Request {
 
     pub fn user(mut self, text: impl Into<String>) -> Self {
         let text = text.into();
-        self.messages.push(json!({"role": "user", "content": [{"type": "text", "text": text}]}));
+        self.messages
+            .push(json!({"role": "user", "content": [{"type": "text", "text": text}]}));
         self
     }
 
@@ -145,7 +150,11 @@ impl Request {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Block {
     Text(String),
-    ToolUse { id: String, name: String, input: Value },
+    ToolUse {
+        id: String,
+        name: String,
+        input: Value,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -182,7 +191,9 @@ impl Response {
         self.blocks
             .iter()
             .filter_map(|b| match b {
-                Block::ToolUse { id, name, input } => Some((id.clone(), name.clone(), input.clone())),
+                Block::ToolUse { id, name, input } => {
+                    Some((id.clone(), name.clone(), input.clone()))
+                }
                 _ => None,
             })
             .collect()
@@ -256,12 +267,11 @@ pub fn parse_json_text(text: &str) -> Result<Value, Error> {
     }
     let start = trimmed.find(['{', '[']);
     let end = trimmed.rfind(['}', ']']);
-    if let (Some(s), Some(e)) = (start, end) {
-        if e > s {
-            if let Ok(v) = serde_json::from_str::<Value>(&trimmed[s..=e]) {
-                return Ok(v);
-            }
-        }
+    if let (Some(s), Some(e)) = (start, end)
+        && e > s
+        && let Ok(v) = serde_json::from_str::<Value>(&trimmed[s..=e])
+    {
+        return Ok(v);
     }
     Err(Error::Invalid(format!("not JSON: {}", preview(trimmed))))
 }
@@ -275,7 +285,11 @@ fn strip_think(text: &str) -> String {
 
 fn preview(text: &str) -> String {
     let short: String = text.chars().take(160).collect();
-    if short.len() < text.len() { format!("{short}…") } else { short }
+    if short.len() < text.len() {
+        format!("{short}…")
+    } else {
+        short
+    }
 }
 
 /// Pick a model from the environment.
@@ -283,7 +297,9 @@ fn preview(text: &str) -> String {
 /// `CZAI_BACKEND=claude|ollama` forces a choice. Otherwise Claude is used when a key or token is
 /// set, then a local Ollama server if one answers.
 pub fn from_env() -> Result<Box<dyn Llm>, Error> {
-    let backend = std::env::var("CZAI_BACKEND").unwrap_or_default().to_lowercase();
+    let backend = std::env::var("CZAI_BACKEND")
+        .unwrap_or_default()
+        .to_lowercase();
     match backend.as_str() {
         "claude" => Claude::from_env()
             .map(|c| Box::new(c) as Box<dyn Llm>)
@@ -294,9 +310,15 @@ pub fn from_env() -> Result<Box<dyn Llm>, Error> {
                 return Ok(Box::new(claude));
             }
             let ollama = Ollama::from_env();
-            if ollama.reachable() { Ok(Box::new(ollama)) } else { Err(Error::NoModel(SETUP_HELP.into())) }
+            if ollama.reachable() {
+                Ok(Box::new(ollama))
+            } else {
+                Err(Error::NoModel(SETUP_HELP.into()))
+            }
         }
-        other => Err(Error::NoModel(format!("unknown CZAI_BACKEND={other}; use claude or ollama"))),
+        other => Err(Error::NoModel(format!(
+            "unknown CZAI_BACKEND={other}; use claude or ollama"
+        ))),
     }
 }
 
@@ -327,21 +349,34 @@ pub struct Claude {
 impl Claude {
     /// Uses `ANTHROPIC_API_KEY`, or `ANTHROPIC_AUTH_TOKEN` (for example from `ant auth login`).
     pub fn from_env() -> Option<Self> {
-        let auth = match (std::env::var("ANTHROPIC_API_KEY"), std::env::var("ANTHROPIC_AUTH_TOKEN")) {
+        let auth = match (
+            std::env::var("ANTHROPIC_API_KEY"),
+            std::env::var("ANTHROPIC_AUTH_TOKEN"),
+        ) {
             (Ok(key), _) if !key.is_empty() => Auth::ApiKey(key),
             (_, Ok(token)) if !token.is_empty() => Auth::Bearer(token),
             _ => return None,
         };
         let model = std::env::var("CZAI_MODEL").unwrap_or_else(|_| DEFAULT_CLAUDE_MODEL.into());
-        let base_url = std::env::var("ANTHROPIC_BASE_URL").unwrap_or_else(|_| "https://api.anthropic.com".into());
-        Some(Claude { model, auth, base_url, agent: agent(Duration::from_secs(600)) })
+        let base_url = std::env::var("ANTHROPIC_BASE_URL")
+            .unwrap_or_else(|_| "https://api.anthropic.com".into());
+        Some(Claude {
+            model,
+            auth,
+            base_url,
+            agent: agent(Duration::from_secs(600)),
+        })
     }
 
     /// Models that accept `fallbacks: "default"`.
     fn uses_fallbacks(&self) -> bool {
         matches!(
             self.model.as_str(),
-            "claude-opus-5-5" | "claude-opus-5" | "claude-fable-5-2" | "claude-fable-5-1" | "claude-sonnet-5-5"
+            "claude-opus-5-5"
+                | "claude-opus-5"
+                | "claude-fable-5-2"
+                | "claude-fable-5-1"
+                | "claude-sonnet-5-5"
         )
     }
 
@@ -391,13 +426,19 @@ impl Llm for Claude {
         if self.uses_fallbacks() {
             call = call.header("anthropic-beta", FALLBACK_BETA);
         }
-        let mut response = call.send_json(self.body(request)).map_err(|e| Error::Network(e.to_string()))?;
+        let mut response = call
+            .send_json(self.body(request))
+            .map_err(|e| Error::Network(e.to_string()))?;
         let status = response.status().as_u16();
-        let text = response.body_mut().read_to_string().map_err(|e| Error::Network(e.to_string()))?;
+        let text = response
+            .body_mut()
+            .read_to_string()
+            .map_err(|e| Error::Network(e.to_string()))?;
         if status != 200 {
             return Err(Error::Http(status, preview(&text)));
         }
-        let value: Value = serde_json::from_str(&text).map_err(|e| Error::BadResponse(e.to_string()))?;
+        let value: Value =
+            serde_json::from_str(&text).map_err(|e| Error::BadResponse(e.to_string()))?;
         parse_claude(&value)
     }
 
@@ -411,14 +452,21 @@ pub fn parse_claude(value: &Value) -> Result<Response, Error> {
     let stop_reason = value["stop_reason"].as_str().unwrap_or_default();
     if stop_reason == "refusal" {
         let details = &value["stop_details"];
-        let why = details["explanation"].as_str().or(details["category"].as_str()).unwrap_or("no details");
+        let why = details["explanation"]
+            .as_str()
+            .or(details["category"].as_str())
+            .unwrap_or("no details");
         return Err(Error::Refused(why.to_string()));
     }
-    let content = value["content"].as_array().ok_or_else(|| Error::BadResponse("no content".into()))?;
+    let content = value["content"]
+        .as_array()
+        .ok_or_else(|| Error::BadResponse("no content".into()))?;
     let mut blocks = Vec::new();
     for block in content {
         match block["type"].as_str() {
-            Some("text") => blocks.push(Block::Text(block["text"].as_str().unwrap_or_default().to_string())),
+            Some("text") => blocks.push(Block::Text(
+                block["text"].as_str().unwrap_or_default().to_string(),
+            )),
             Some("tool_use") => blocks.push(Block::ToolUse {
                 id: block["id"].as_str().unwrap_or_default().to_string(),
                 name: block["name"].as_str().unwrap_or_default().to_string(),
@@ -457,21 +505,28 @@ static CALL_IDS: AtomicU64 = AtomicU64::new(1);
 impl Ollama {
     /// `OLLAMA_HOST` (default `http://127.0.0.1:11434`), `CZAI_OLLAMA_MODEL`, `CZAI_OLLAMA_VISION_MODEL`.
     pub fn from_env() -> Self {
-        let mut host = std::env::var("OLLAMA_HOST").unwrap_or_else(|_| "http://127.0.0.1:11434".into());
+        let mut host =
+            std::env::var("OLLAMA_HOST").unwrap_or_else(|_| "http://127.0.0.1:11434".into());
         if !host.starts_with("http") {
             host = format!("http://{host}");
         }
         Ollama {
             host,
-            model: std::env::var("CZAI_OLLAMA_MODEL").unwrap_or_else(|_| DEFAULT_OLLAMA_MODEL.into()),
-            vision_model: std::env::var("CZAI_OLLAMA_VISION_MODEL").unwrap_or_else(|_| DEFAULT_OLLAMA_VISION_MODEL.into()),
+            model: std::env::var("CZAI_OLLAMA_MODEL")
+                .unwrap_or_else(|_| DEFAULT_OLLAMA_MODEL.into()),
+            vision_model: std::env::var("CZAI_OLLAMA_VISION_MODEL")
+                .unwrap_or_else(|_| DEFAULT_OLLAMA_VISION_MODEL.into()),
             agent: agent(Duration::from_secs(600)),
         }
     }
 
     pub fn reachable(&self) -> bool {
         let quick = agent(Duration::from_secs(1));
-        quick.get(&format!("{}/api/tags", self.host)).call().map(|r| r.status().as_u16() == 200).unwrap_or(false)
+        quick
+            .get(&format!("{}/api/tags", self.host))
+            .call()
+            .map(|r| r.status().as_u16() == 200)
+            .unwrap_or(false)
     }
 
     /// The request body. Public so tests can check the translation from the Claude format.
@@ -503,12 +558,15 @@ impl Ollama {
                         let id = block["id"].as_str().unwrap_or_default().to_string();
                         let name = block["name"].as_str().unwrap_or_default().to_string();
                         tool_names.insert(id, name.clone());
-                        tool_calls.push(json!({"function": {"name": name, "arguments": block["input"]}}));
+                        tool_calls
+                            .push(json!({"function": {"name": name, "arguments": block["input"]}}));
                     }
                     Some("tool_result") => {
                         let id = block["tool_use_id"].as_str().unwrap_or_default();
                         let name = tool_names.get(id).cloned().unwrap_or_default();
-                        tool_results.push(json!({"role": "tool", "tool_name": name, "content": block["content"]}));
+                        tool_results.push(
+                            json!({"role": "tool", "tool_name": name, "content": block["content"]}),
+                        );
                     }
                     _ => {}
                 }
@@ -527,7 +585,11 @@ impl Ollama {
                 messages.push(m);
             }
         }
-        let model = if has_image { &self.vision_model } else { &self.model };
+        let model = if has_image {
+            &self.vision_model
+        } else {
+            &self.model
+        };
         let mut body = json!({
             "model": model,
             "messages": messages,
@@ -554,13 +616,21 @@ impl Llm for Ollama {
     fn complete(&self, request: &Request) -> Result<Response, Error> {
         let body = self.body(request);
         let url = format!("{}/api/chat", self.host);
-        let mut response = self.agent.post(&url).send_json(&body).map_err(|e| Error::Network(e.to_string()))?;
+        let mut response = self
+            .agent
+            .post(&url)
+            .send_json(&body)
+            .map_err(|e| Error::Network(e.to_string()))?;
         let status = response.status().as_u16();
-        let text = response.body_mut().read_to_string().map_err(|e| Error::Network(e.to_string()))?;
+        let text = response
+            .body_mut()
+            .read_to_string()
+            .map_err(|e| Error::Network(e.to_string()))?;
         if status != 200 {
             return Err(Error::Http(status, preview(&text)));
         }
-        let value: Value = serde_json::from_str(&text).map_err(|e| Error::BadResponse(e.to_string()))?;
+        let value: Value =
+            serde_json::from_str(&text).map_err(|e| Error::BadResponse(e.to_string()))?;
         Ok(parse_ollama(&value))
     }
 
@@ -572,7 +642,9 @@ impl Llm for Ollama {
 /// Turn an Ollama chat response into a [`Response`] in the Claude format.
 pub fn parse_ollama(value: &Value) -> Response {
     let message = &value["message"];
-    let text = strip_think(message["content"].as_str().unwrap_or_default()).trim().to_string();
+    let text = strip_think(message["content"].as_str().unwrap_or_default())
+        .trim()
+        .to_string();
     let mut blocks = Vec::new();
     let mut raw = Vec::new();
     if !text.is_empty() {
@@ -581,7 +653,10 @@ pub fn parse_ollama(value: &Value) -> Response {
     }
     for call in message["tool_calls"].as_array().into_iter().flatten() {
         let id = format!("call_{}", CALL_IDS.fetch_add(1, Ordering::Relaxed));
-        let name = call["function"]["name"].as_str().unwrap_or_default().to_string();
+        let name = call["function"]["name"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string();
         let mut input = call["function"]["arguments"].clone();
         if let Some(s) = input.as_str() {
             input = serde_json::from_str(s).unwrap_or(Value::Null);
@@ -597,7 +672,12 @@ pub fn parse_ollama(value: &Value) -> Response {
     } else {
         Stop::EndTurn
     };
-    Response { blocks, stop, raw_content: Value::Array(raw), model: value["model"].as_str().unwrap_or_default().to_string() }
+    Response {
+        blocks,
+        stop,
+        raw_content: Value::Array(raw),
+        model: value["model"].as_str().unwrap_or_default().to_string(),
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -625,7 +705,9 @@ impl Scripted {
     }
 
     pub fn text(self, text: impl Into<String>) -> Self {
-        self.replies.borrow_mut().push_back(Reply::Text(text.into()));
+        self.replies
+            .borrow_mut()
+            .push_back(Reply::Text(text.into()));
         self
     }
 
@@ -649,7 +731,9 @@ impl Scripted {
     }
 
     pub fn fail(self, message: &str) -> Self {
-        self.replies.borrow_mut().push_back(Reply::Fail(message.into()));
+        self.replies
+            .borrow_mut()
+            .push_back(Reply::Fail(message.into()));
         self
     }
 
@@ -666,7 +750,11 @@ impl Scripted {
 impl Llm for Scripted {
     fn complete(&self, request: &Request) -> Result<Response, Error> {
         self.requests.borrow_mut().push(request.clone());
-        let reply = self.replies.borrow_mut().pop_front().ok_or_else(|| Error::BadResponse("the script ran out of answers".into()))?;
+        let reply = self
+            .replies
+            .borrow_mut()
+            .pop_front()
+            .ok_or_else(|| Error::BadResponse("the script ran out of answers".into()))?;
         match reply {
             Reply::Text(text) => Ok(Response {
                 blocks: vec![Block::Text(text.clone())],
@@ -682,7 +770,12 @@ impl Llm for Scripted {
                     raw.push(json!({"type": "tool_use", "id": id, "name": name, "input": input}));
                     blocks.push(Block::ToolUse { id, name, input });
                 }
-                Ok(Response { blocks, stop: Stop::ToolUse, raw_content: Value::Array(raw), model: "scripted".into() })
+                Ok(Response {
+                    blocks,
+                    stop: Stop::ToolUse,
+                    raw_content: Value::Array(raw),
+                    model: "scripted".into(),
+                })
             }
             Reply::Refusal => Err(Error::Refused("scripted refusal".into())),
             Reply::Fail(message) => Err(Error::Network(message)),
@@ -701,12 +794,24 @@ pub fn base64(bytes: &[u8]) -> String {
     const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
     for chunk in bytes.chunks(3) {
-        let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
+        let b = [
+            chunk[0],
+            *chunk.get(1).unwrap_or(&0),
+            *chunk.get(2).unwrap_or(&0),
+        ];
         let n = (u32::from(b[0]) << 16) | (u32::from(b[1]) << 8) | u32::from(b[2]);
         out.push(TABLE[(n >> 18) as usize & 63] as char);
         out.push(TABLE[(n >> 12) as usize & 63] as char);
-        out.push(if chunk.len() > 1 { TABLE[(n >> 6) as usize & 63] as char } else { '=' });
-        out.push(if chunk.len() > 2 { TABLE[n as usize & 63] as char } else { '=' });
+        out.push(if chunk.len() > 1 {
+            TABLE[(n >> 6) as usize & 63] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            TABLE[n as usize & 63] as char
+        } else {
+            '='
+        });
     }
     out
 }
@@ -716,21 +821,32 @@ mod tests {
     use super::*;
 
     fn claude(model: &str) -> Claude {
-        Claude { model: model.into(), auth: Auth::ApiKey("test".into()), base_url: "http://localhost".into(), agent: agent(Duration::from_secs(1)) }
+        Claude {
+            model: model.into(),
+            auth: Auth::ApiKey("test".into()),
+            base_url: "http://localhost".into(),
+            agent: agent(Duration::from_secs(1)),
+        }
     }
 
     #[test]
     fn claude_body_uses_structured_outputs_effort_strict_tools_and_fallbacks() {
         let schema = json!({"type": "object", "properties": {"a": {"type": "string"}}, "required": ["a"], "additionalProperties": false});
         let tool = Tool::new("look_up", "Look something up", schema.clone());
-        let request = Request::new("sys").user("hi").schema(schema.clone()).tools(vec![tool]);
+        let request = Request::new("sys")
+            .user("hi")
+            .schema(schema.clone())
+            .tools(vec![tool]);
         let body = claude("claude-opus-5-5").body(&request);
         assert_eq!(body["model"], "claude-opus-5-5");
         assert_eq!(body["output_config"]["effort"], "low");
         assert_eq!(body["output_config"]["format"]["type"], "json_schema");
         assert_eq!(body["tools"][0]["strict"], true);
         assert_eq!(body["fallbacks"], "default");
-        assert!(body.get("temperature").is_none(), "API 2026-10-21 rejects temperature");
+        assert!(
+            body.get("temperature").is_none(),
+            "API 2026-10-21 rejects temperature"
+        );
         let haiku = claude("claude-haiku-5-5").body(&request);
         assert!(haiku.get("fallbacks").is_none());
     }
@@ -751,7 +867,8 @@ mod tests {
 
     #[test]
     fn refusal_is_an_error() {
-        let value = json!({"stop_reason": "refusal", "stop_details": {"category": "cyber"}, "content": []});
+        let value =
+            json!({"stop_reason": "refusal", "stop_details": {"category": "cyber"}, "content": []});
         assert!(matches!(parse_claude(&value), Err(Error::Refused(_))));
     }
 
@@ -782,9 +899,14 @@ mod tests {
     #[test]
     fn json_is_found_inside_fences_and_checked() {
         let schema = json!({"type": "object", "properties": {"n": {"type": "integer"}}, "required": ["n"], "additionalProperties": false});
-        let llm = Scripted::new().text("```json\n{\"n\": 3}\n```").json(json!({"n": "three"}));
+        let llm = Scripted::new()
+            .text("```json\n{\"n\": 3}\n```")
+            .json(json!({"n": "three"}));
         assert_eq!(ask_json(&llm, "s", "u", &schema).unwrap()["n"], 3);
-        assert!(matches!(ask_json(&llm, "s", "u", &schema), Err(Error::Invalid(_))));
+        assert!(matches!(
+            ask_json(&llm, "s", "u", &schema),
+            Err(Error::Invalid(_))
+        ));
     }
 
     #[test]

@@ -20,14 +20,29 @@ fn main() {
         .iter()
         .map(|c| {
             let mut row = vec![c.supplier.clone()];
-            row.extend(c.unit_prices.iter().map(|(_, p)| p.map_or("-".into(), |p| format_vnd(p.round() as i64))));
+            row.extend(
+                c.unit_prices
+                    .iter()
+                    .map(|(_, p)| p.map_or("-".into(), |p| format_vnd(p.round() as i64))),
+            );
             row.push(format_vnd(c.total as i64));
-            row.push(if c.missing.is_empty() { String::new() } else { format!("missing {}", c.missing.join(", ")) });
+            row.push(if c.missing.is_empty() {
+                String::new()
+            } else {
+                format!("missing {}", c.missing.join(", "))
+            });
             row
         })
         .collect();
-    println!("Prices per requested unit, before VAT:\n{}", cli::table(&headers, &rows));
+    println!(
+        "Prices per requested unit, before VAT:\n{}",
+        cli::table(&headers, &rows)
+    );
     if let Some(best) = ranked.iter().find(|c| c.missing.is_empty()) {
-        println!("\nCheapest complete quote: {} ({}).", best.supplier, format_vnd(best.total as i64));
+        println!(
+            "\nCheapest complete quote: {} ({}).",
+            best.supplier,
+            format_vnd(best.total as i64)
+        );
     }
 }

@@ -17,11 +17,17 @@ pub struct Outcome {
 
 impl Outcome {
     pub fn ok(content: impl Into<String>) -> Self {
-        Outcome { content: content.into(), is_error: false }
+        Outcome {
+            content: content.into(),
+            is_error: false,
+        }
     }
 
     pub fn error(content: impl Into<String>) -> Self {
-        Outcome { content: content.into(), is_error: true }
+        Outcome {
+            content: content.into(),
+            is_error: true,
+        }
     }
 }
 
@@ -60,7 +66,13 @@ pub struct Agent {
 
 impl Agent {
     pub fn new(system: impl Into<String>, tools: Vec<Tool>) -> Self {
-        Agent { system: system.into(), tools, messages: Vec::new(), max_steps: 8, effort: Effort::Medium }
+        Agent {
+            system: system.into(),
+            tools,
+            messages: Vec::new(),
+            max_steps: 8,
+            effort: Effort::Medium,
+        }
     }
 
     /// Send one user message and run tools until the model answers in text.
@@ -70,7 +82,8 @@ impl Agent {
         user: &str,
         handler: &mut dyn FnMut(&str, &Value) -> Outcome,
     ) -> Result<Turn, Error> {
-        self.messages.push(json!({"role": "user", "content": [{"type": "text", "text": user}]}));
+        self.messages
+            .push(json!({"role": "user", "content": [{"type": "text", "text": user}]}));
         let mut steps = Vec::new();
         loop {
             let request = Request {
@@ -82,10 +95,15 @@ impl Agent {
                 max_tokens: 16_000,
             };
             let response = llm.complete(&request)?;
-            self.messages.push(json!({"role": "assistant", "content": response.raw_content}));
+            self.messages
+                .push(json!({"role": "assistant", "content": response.raw_content}));
             let calls = response.tool_calls();
             if calls.is_empty() {
-                return Ok(Turn { reply: response.text().trim().to_string(), steps, end: End::Answered });
+                return Ok(Turn {
+                    reply: response.text().trim().to_string(),
+                    steps,
+                    end: End::Answered,
+                });
             }
             if steps.len() >= self.max_steps {
                 // Close the open tool calls so the conversation stays valid, then stop.
@@ -93,8 +111,13 @@ impl Agent {
                     .iter()
                     .map(|(id, _, _)| json!({"type": "tool_result", "tool_use_id": id, "content": "Step limit reached.", "is_error": true}))
                     .collect();
-                self.messages.push(json!({"role": "user", "content": results}));
-                return Ok(Turn { reply: String::new(), steps, end: End::StepLimit });
+                self.messages
+                    .push(json!({"role": "user", "content": results}));
+                return Ok(Turn {
+                    reply: String::new(),
+                    steps,
+                    end: End::StepLimit,
+                });
             }
             let mut results = Vec::new();
             for (id, name, input) in calls {
@@ -106,9 +129,14 @@ impl Agent {
                     },
                 };
                 results.push(json!({"type": "tool_result", "tool_use_id": id, "content": outcome.content, "is_error": outcome.is_error}));
-                steps.push(Step { tool: name, input, outcome });
+                steps.push(Step {
+                    tool: name,
+                    input,
+                    outcome,
+                });
             }
-            self.messages.push(json!({"role": "user", "content": results}));
+            self.messages
+                .push(json!({"role": "user", "content": results}));
         }
     }
 }
@@ -128,9 +156,15 @@ mod tests {
 
     #[test]
     fn runs_tools_until_the_model_answers() {
-        let llm = Scripted::new().tool("stock", json!({"sku": "A1"})).text("There are 12.");
+        let llm = Scripted::new()
+            .tool("stock", json!({"sku": "A1"}))
+            .text("There are 12.");
         let mut agent = Agent::new("sys", tools());
-        let turn = agent.send(&llm, "How many A1?", &mut |_, input| Outcome::ok(format!("{} has 12", input["sku"]))).unwrap();
+        let turn = agent
+            .send(&llm, "How many A1?", &mut |_, input| {
+                Outcome::ok(format!("{} has 12", input["sku"]))
+            })
+            .unwrap();
         assert_eq!(turn.reply, "There are 12.");
         assert_eq!(turn.steps.len(), 1);
         assert!(llm.requests()[1].user_text().contains("has 12"));
@@ -138,7 +172,10 @@ mod tests {
 
     #[test]
     fn bad_input_and_unknown_tools_never_reach_the_handler() {
-        let llm = Scripted::new().tool("stock", json!({"sku": 5})).tool("delete_all", json!({})).text("Sorry.");
+        let llm = Scripted::new()
+            .tool("stock", json!({"sku": 5}))
+            .tool("delete_all", json!({}))
+            .text("Sorry.");
         let mut agent = Agent::new("sys", tools());
         let mut calls = 0;
         let turn = agent
@@ -159,7 +196,9 @@ mod tests {
         }
         let mut agent = Agent::new("sys", tools());
         agent.max_steps = 3;
-        let turn = agent.send(&llm, "loop", &mut |_, _| Outcome::ok("1")).unwrap();
+        let turn = agent
+            .send(&llm, "loop", &mut |_, _| Outcome::ok("1"))
+            .unwrap();
         assert_eq!(turn.end, End::StepLimit);
         assert_eq!(turn.steps.len(), 3);
     }

@@ -12,8 +12,10 @@ use regex::Regex;
 use std::collections::{BTreeSet, HashSet};
 use std::sync::LazyLock;
 
-static NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)(?:HD|HOA DON(?: SO)?)\s*0*(\d{1,6})").expect("regex"));
-static AND_NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\bVA\s+(?:HD)?\s*0*(\d{1,6})").expect("regex"));
+static NUMBER: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)(?:HD|HOA DON(?: SO)?)\s*0*(\d{1,6})").expect("regex"));
+static AND_NUMBER: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)\bVA\s+(?:HD)?\s*0*(\d{1,6})").expect("regex"));
 
 #[derive(Clone, Debug)]
 pub struct Invoice {
@@ -64,7 +66,10 @@ pub struct Generated {
 
 fn bank_name(customer: &str) -> String {
     // Banks print names in capitals without accents, often abbreviated.
-    text::fold(customer).to_uppercase().replace("CONG TY TNHH", "CTY TNHH").replace("CONG TY CP", "CTY CP")
+    text::fold(customer)
+        .to_uppercase()
+        .replace("CONG TY TNHH", "CTY TNHH")
+        .replace("CONG TY CP", "CTY CP")
 }
 
 /// A month of invoices and transfers with the messy memos banks really show.
@@ -84,8 +89,19 @@ pub fn generate(seed: u64) -> Generated {
     let mut transfers = Vec::new();
     let mut truth = Vec::new();
     let mut paid: HashSet<usize> = HashSet::new();
-    let mut push = |date: Date, amount: i64, payer: String, memo: String, inv: BTreeSet<String>, transfers: &mut Vec<Transfer>| {
-        transfers.push(Transfer { id: transfers.len(), date, amount, payer, memo });
+    let mut push = |date: Date,
+                    amount: i64,
+                    payer: String,
+                    memo: String,
+                    inv: BTreeSet<String>,
+                    transfers: &mut Vec<Transfer>| {
+        transfers.push(Transfer {
+            id: transfers.len(),
+            date,
+            amount,
+            payer,
+            memo,
+        });
         truth.push(inv);
     };
     for i in 0..invoices.len() {
@@ -95,15 +111,28 @@ pub fn generate(seed: u64) -> Generated {
         let inv = invoices[i].clone();
         let date = inv.date.add_days(rng.range(1, 20));
         let payer = bank_name(&inv.customer);
-        let digits = inv.number.trim_start_matches("HD").trim_start_matches('0').to_string();
+        let digits = inv
+            .number
+            .trim_start_matches("HD")
+            .trim_start_matches('0')
+            .to_string();
         let roll = rng.f64();
         if roll < 0.10 {
             // Pays this and another open invoice of the same customer in one transfer.
-            if let Some(j) = (i + 1..invoices.len()).find(|&j| !paid.contains(&j) && invoices[j].customer == inv.customer) {
+            if let Some(j) = (i + 1..invoices.len())
+                .find(|&j| !paid.contains(&j) && invoices[j].customer == inv.customer)
+            {
                 paid.insert(j);
                 let other = invoices[j].clone();
                 let memo = format!("{payer} TT HD {} VA {}", inv.number, other.number);
-                push(date, inv.amount + other.amount, payer, memo, [inv.number.clone(), other.number].into(), &mut transfers);
+                push(
+                    date,
+                    inv.amount + other.amount,
+                    payer,
+                    memo,
+                    [inv.number.clone(), other.number].into(),
+                    &mut transfers,
+                );
                 paid.insert(i);
                 continue;
             }
@@ -117,10 +146,24 @@ pub fn generate(seed: u64) -> Generated {
             (inv.amount, format!("{payer} CHUYEN TIEN HANG THANG 11"))
         } else if roll < 0.79 {
             // The bank fee came out of the transfer.
-            (inv.amount - 11_000, format!("MBVCB.{}.{payer} TT {}", rng.range(100_000, 999_999), inv.number))
+            (
+                inv.amount - 11_000,
+                format!(
+                    "MBVCB.{}.{payer} TT {}",
+                    rng.range(100_000, 999_999),
+                    inv.number
+                ),
+            )
         } else if roll < 0.87 {
             // The owner pays from a personal account and writes nothing useful.
-            payer = rng.pick(&["NGUYEN VAN AN", "TRAN THI BICH", "LE MINH TUAN", "PHAM THU HA"]).to_string();
+            payer = rng
+                .pick(&[
+                    "NGUYEN VAN AN",
+                    "TRAN THI BICH",
+                    "LE MINH TUAN",
+                    "PHAM THU HA",
+                ])
+                .to_string();
             (inv.amount, "CK TIEN HANG".to_string())
         } else if roll < 0.94 {
             // The customer mistypes the invoice number (two digits swapped).
@@ -132,18 +175,41 @@ pub fn generate(seed: u64) -> Generated {
             (inv.amount / 2, format!("{payer} TT 50% {}", inv.number))
         };
         paid.insert(i);
-        push(date, amount, payer, memo, [inv.number].into(), &mut transfers);
+        push(
+            date,
+            amount,
+            payer,
+            memo,
+            [inv.number].into(),
+            &mut transfers,
+        );
     }
     // Credits that are not customer payments.
     for k in 0..4 {
-        push(start.add_days(28), rng.range(10, 90) * 1_000 + k, "NGAN HANG".into(), "LAI TIEN GUI THANG 11".into(), BTreeSet::new(), &mut transfers);
+        push(
+            start.add_days(28),
+            rng.range(10, 90) * 1_000 + k,
+            "NGAN HANG".into(),
+            "LAI TIEN GUI THANG 11".into(),
+            BTreeSet::new(),
+            &mut transfers,
+        );
     }
-    Generated { invoices, transfers, truth }
+    Generated {
+        invoices,
+        transfers,
+        truth,
+    }
 }
 
 fn name_words(s: &str) -> HashSet<String> {
-    const SKIP: [&str; 9] = ["cong", "ty", "cty", "tnhh", "cp", "mau", "tt", "ck", "chuyen"];
-    text::words(s).into_iter().filter(|w| !SKIP.contains(&w.as_str()) && !w.chars().all(|c| c.is_ascii_digit())).collect()
+    const SKIP: [&str; 9] = [
+        "cong", "ty", "cty", "tnhh", "cp", "mau", "tt", "ck", "chuyen",
+    ];
+    text::words(s)
+        .into_iter()
+        .filter(|w| !SKIP.contains(&w.as_str()) && !w.chars().all(|c| c.is_ascii_digit()))
+        .collect()
 }
 
 /// Score one transfer against one invoice, with the reasons.
@@ -179,9 +245,16 @@ pub fn amount_fits(t: &Transfer, inv: &Invoice) -> bool {
 
 /// Invoice numbers written in a memo: "HD0123", "HD 123", "HOA DON SO 123".
 pub fn numbers_in_memo(memo: &str) -> HashSet<u64> {
-    let mut out: HashSet<u64> = NUMBER.captures_iter(memo).filter_map(|c| c[1].parse().ok()).collect();
+    let mut out: HashSet<u64> = NUMBER
+        .captures_iter(memo)
+        .filter_map(|c| c[1].parse().ok())
+        .collect();
     // "HD 0123 VA 0124": numbers after a listed one.
-    out.extend(AND_NUMBER.captures_iter(memo).filter_map(|c| c[1].parse::<u64>().ok()));
+    out.extend(
+        AND_NUMBER
+            .captures_iter(memo)
+            .filter_map(|c| c[1].parse::<u64>().ok()),
+    );
     out
 }
 
@@ -201,29 +274,51 @@ pub fn reconcile(invoices: &[Invoice], transfers: &[Transfer]) -> Vec<Decision> 
         let named = numbers_in_memo(&t.memo);
         // Several invoices named, and their sum is the amount: one transfer for several invoices.
         if named.len() > 1 {
-            let idx: Vec<usize> = (0..invoices.len()).filter(|&i| open[i] && named.contains(&invoice_no(&invoices[i]))).collect();
-            if idx.len() == named.len() && idx.iter().map(|&i| invoices[i].amount).sum::<i64>() == t.amount {
+            let idx: Vec<usize> = (0..invoices.len())
+                .filter(|&i| open[i] && named.contains(&invoice_no(&invoices[i])))
+                .collect();
+            if idx.len() == named.len()
+                && idx.iter().map(|&i| invoices[i].amount).sum::<i64>() == t.amount
+            {
                 for &i in &idx {
                     open[i] = false;
                 }
-                decisions[k] = Decision::Matched(idx.iter().map(|&i| invoices[i].number.clone()).collect(), 9.0);
+                decisions[k] = Decision::Matched(
+                    idx.iter().map(|&i| invoices[i].number.clone()).collect(),
+                    9.0,
+                );
                 continue;
             }
         }
         let mut scored: Vec<(usize, f64)> = (0..invoices.len())
             .filter(|&i| open[i])
-            .map(|i| (i, score(t, &invoices[i], named.contains(&invoice_no(&invoices[i])))))
+            .map(|i| {
+                (
+                    i,
+                    score(t, &invoices[i], named.contains(&invoice_no(&invoices[i]))),
+                )
+            })
             .filter(|(_, s)| *s > 0.0)
             .collect();
         scored.sort_by(|a, b| b.1.total_cmp(&a.1));
         decisions[k] = match scored.as_slice() {
             [] => Decision::NoInvoice,
-            [(i, s), rest @ ..] if *s >= AUTO_MATCH && amount_fits(t, &invoices[*i]) && rest.first().is_none_or(|(_, next)| s - next >= 1.0) => {
+            [(i, s), rest @ ..]
+                if *s >= AUTO_MATCH
+                    && amount_fits(t, &invoices[*i])
+                    && rest.first().is_none_or(|(_, next)| s - next >= 1.0) =>
+            {
                 open[*i] = false;
                 Decision::Matched(vec![invoices[*i].number.clone()], *s)
             }
             [(_, s), ..] if *s < 2.0 => Decision::NoInvoice,
-            candidates => Decision::Review(candidates.iter().take(3).map(|(i, _)| invoices[*i].number.clone()).collect()),
+            candidates => Decision::Review(
+                candidates
+                    .iter()
+                    .take(3)
+                    .map(|(i, _)| invoices[*i].number.clone())
+                    .collect(),
+            ),
         };
     }
     decisions
@@ -239,7 +334,13 @@ pub struct Score {
 }
 
 pub fn evaluate(g: &Generated, decisions: &[Decision]) -> Score {
-    let mut s = Score { auto_matched: 0, correct: 0, payments: g.truth.iter().filter(|t| !t.is_empty()).count(), review: 0, false_alarms: 0 };
+    let mut s = Score {
+        auto_matched: 0,
+        correct: 0,
+        payments: g.truth.iter().filter(|t| !t.is_empty()).count(),
+        review: 0,
+        false_alarms: 0,
+    };
     for (d, truth) in decisions.iter().zip(&g.truth) {
         match d {
             Decision::Matched(numbers, _) => {
@@ -263,16 +364,30 @@ mod tests {
     use super::*;
 
     fn inv(number: &str, customer: &str, amount: i64) -> Invoice {
-        Invoice { number: number.into(), customer: customer.into(), amount, date: Date::new(2026, 11, 5).unwrap() }
+        Invoice {
+            number: number.into(),
+            customer: customer.into(),
+            amount,
+            date: Date::new(2026, 11, 5).unwrap(),
+        }
     }
 
     fn transfer(amount: i64, payer: &str, memo: &str) -> Transfer {
-        Transfer { id: 0, date: Date::new(2026, 11, 20).unwrap(), amount, payer: payer.into(), memo: memo.into() }
+        Transfer {
+            id: 0,
+            date: Date::new(2026, 11, 20).unwrap(),
+            amount,
+            payer: payer.into(),
+            memo: memo.into(),
+        }
     }
 
     #[test]
     fn reads_invoice_numbers_from_memos() {
-        assert_eq!(numbers_in_memo("CTY TNHH MAU AN PHAT CK THANH TOAN HD0123"), [123].into());
+        assert_eq!(
+            numbers_in_memo("CTY TNHH MAU AN PHAT CK THANH TOAN HD0123"),
+            [123].into()
+        );
         assert_eq!(numbers_in_memo("TT HOA DON SO 45"), [45].into());
         assert_eq!(numbers_in_memo("TT HD HD0101 VA HD0102"), [101, 102].into());
         assert!(numbers_in_memo("LAI TIEN GUI").is_empty());
@@ -280,43 +395,80 @@ mod tests {
 
     #[test]
     fn the_memo_decides_between_equal_amounts() {
-        let invoices = [inv("HD0001", "Công ty TNHH Mẫu An Phát", 1_000_000), inv("HD0002", "Công ty CP Mẫu Bình Minh", 1_000_000)];
+        let invoices = [
+            inv("HD0001", "Công ty TNHH Mẫu An Phát", 1_000_000),
+            inv("HD0002", "Công ty CP Mẫu Bình Minh", 1_000_000),
+        ];
         let d = reconcile(&invoices, &[transfer(1_000_000, "X", "TT HOA DON SO 2")]);
         assert_eq!(d[0], Decision::Matched(vec!["HD0002".into()], 6.0));
     }
 
     #[test]
     fn equal_amounts_without_a_clue_go_to_a_person() {
-        let invoices = [inv("HD0001", "Công ty TNHH Mẫu An Phát", 1_000_000), inv("HD0002", "Công ty CP Mẫu Bình Minh", 1_000_000)];
-        let d = reconcile(&invoices, &[transfer(1_000_000, "NGUYEN VAN A", "CHUYEN TIEN")]);
+        let invoices = [
+            inv("HD0001", "Công ty TNHH Mẫu An Phát", 1_000_000),
+            inv("HD0002", "Công ty CP Mẫu Bình Minh", 1_000_000),
+        ];
+        let d = reconcile(
+            &invoices,
+            &[transfer(1_000_000, "NGUYEN VAN A", "CHUYEN TIEN")],
+        );
         assert!(matches!(d[0], Decision::Review(_)));
     }
 
     #[test]
     fn one_transfer_can_pay_two_invoices() {
-        let invoices = [inv("HD0101", "Công ty TNHH Mẫu An Phát", 400_000), inv("HD0102", "Công ty TNHH Mẫu An Phát", 600_000)];
-        let d = reconcile(&invoices, &[transfer(1_000_000, "CTY TNHH MAU AN PHAT", "TT HD HD0101 VA HD0102")]);
-        assert_eq!(d[0], Decision::Matched(vec!["HD0101".into(), "HD0102".into()], 9.0));
+        let invoices = [
+            inv("HD0101", "Công ty TNHH Mẫu An Phát", 400_000),
+            inv("HD0102", "Công ty TNHH Mẫu An Phát", 600_000),
+        ];
+        let d = reconcile(
+            &invoices,
+            &[transfer(
+                1_000_000,
+                "CTY TNHH MAU AN PHAT",
+                "TT HD HD0101 VA HD0102",
+            )],
+        );
+        assert_eq!(
+            d[0],
+            Decision::Matched(vec!["HD0101".into(), "HD0102".into()], 9.0)
+        );
     }
 
     #[test]
     fn a_partial_payment_goes_to_a_person() {
         let invoices = [inv("HD0001", "Công ty TNHH Mẫu An Phát", 1_000_000)];
-        let d = reconcile(&invoices, &[transfer(500_000, "CTY TNHH MAU AN PHAT", "TT 50% HD0001")]);
+        let d = reconcile(
+            &invoices,
+            &[transfer(500_000, "CTY TNHH MAU AN PHAT", "TT 50% HD0001")],
+        );
         assert!(matches!(d[0], Decision::Review(_)));
     }
 
     #[test]
     fn a_mistyped_number_loses_to_amount_and_name() {
-        let invoices = [inv("HD0125", "Công ty TNHH Mẫu An Phát", 1_250_000), inv("HD0152", "Công ty CP Mẫu Bình Minh", 3_400_000)];
-        let d = reconcile(&invoices, &[transfer(1_250_000, "CTY TNHH MAU AN PHAT", "TT HD0152")]);
+        let invoices = [
+            inv("HD0125", "Công ty TNHH Mẫu An Phát", 1_250_000),
+            inv("HD0152", "Công ty CP Mẫu Bình Minh", 3_400_000),
+        ];
+        let d = reconcile(
+            &invoices,
+            &[transfer(1_250_000, "CTY TNHH MAU AN PHAT", "TT HD0152")],
+        );
         assert_eq!(d[0], Decision::Matched(vec!["HD0125".into()], 4.5));
     }
 
     #[test]
     fn interest_is_not_a_payment() {
         let invoices = [inv("HD0001", "Công ty TNHH Mẫu An Phát", 1_000_000)];
-        assert_eq!(reconcile(&invoices, &[transfer(35_001, "NGAN HANG", "LAI TIEN GUI THANG 11")]), vec![Decision::NoInvoice]);
+        assert_eq!(
+            reconcile(
+                &invoices,
+                &[transfer(35_001, "NGAN HANG", "LAI TIEN GUI THANG 11")]
+            ),
+            vec![Decision::NoInvoice]
+        );
     }
 
     #[test]
@@ -326,9 +478,19 @@ mod tests {
             let g = generate(seed);
             let s = evaluate(&g, &reconcile(&g.invoices, &g.transfers));
             assert_eq!(s.false_alarms, 0);
-            (auto, correct, payments) = (auto + s.auto_matched, correct + s.correct, payments + s.payments);
+            (auto, correct, payments) = (
+                auto + s.auto_matched,
+                correct + s.correct,
+                payments + s.payments,
+            );
         }
-        assert!(correct as f64 / auto as f64 >= 0.98, "precision {correct}/{auto}");
-        assert!(correct as f64 / payments as f64 >= 0.75, "recall {correct}/{payments}");
+        assert!(
+            correct as f64 / auto as f64 >= 0.98,
+            "precision {correct}/{auto}"
+        );
+        assert!(
+            correct as f64 / payments as f64 >= 0.75,
+            "recall {correct}/{payments}"
+        );
     }
 }

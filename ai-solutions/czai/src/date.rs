@@ -101,9 +101,17 @@ mod tests {
         let d = Date::parse("2026-12-24").unwrap();
         assert_eq!(Date::from_days(d.days()), d);
         assert_eq!(d.weekday(), 3); // Thursday
-        assert_eq!(Date::parse("29/02/2028").unwrap().add_days(1).to_string(), "2028-03-01");
+        assert_eq!(
+            Date::parse("29/02/2028").unwrap().add_days(1).to_string(),
+            "2028-03-01"
+        );
         assert!(Date::parse("29/02/2026").is_none());
-        assert_eq!(Date::parse("2026-01-01").unwrap().until(Date::parse("2026-12-31").unwrap()), 364);
+        assert_eq!(
+            Date::parse("2026-01-01")
+                .unwrap()
+                .until(Date::parse("2026-12-31").unwrap()),
+            364
+        );
         assert_eq!(Date::from_days(0).to_string(), "1970-01-01");
     }
 }

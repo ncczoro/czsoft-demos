@@ -22,7 +22,11 @@ pub fn fold(s: &str) -> String {
 
 /// Folded words: letters and digits only.
 pub fn words(s: &str) -> Vec<String> {
-    fold(s).split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(str::to_string).collect()
+    fold(s)
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(str::to_string)
+        .collect()
 }
 
 /// Character n-grams of the folded text, padded with spaces, for fuzzy matching.
@@ -129,7 +133,11 @@ pub fn numbers_in(s: &str) -> Vec<f64> {
             continue;
         }
         let start = i;
-        while i < chars.len() && (chars[i].is_ascii_digit() || ((chars[i] == '.' || chars[i] == ',') && chars.get(i + 1).is_some_and(char::is_ascii_digit))) {
+        while i < chars.len()
+            && (chars[i].is_ascii_digit()
+                || ((chars[i] == '.' || chars[i] == ',')
+                    && chars.get(i + 1).is_some_and(char::is_ascii_digit)))
+        {
             i += 1;
         }
         let run: String = chars[start..i].iter().collect();
@@ -165,7 +173,7 @@ pub fn group_thousands(n: i64) -> String {
     let digits = n.unsigned_abs().to_string();
     let mut out = String::new();
     for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i) % 3 == 0 {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
             out.push('.');
         }
         out.push(c);
@@ -179,7 +187,10 @@ mod tests {
 
     #[test]
     fn folds_vietnamese() {
-        assert_eq!(fold("Đơn hàng SỐ 5 giao chiều mai"), "don hang so 5 giao chieu mai");
+        assert_eq!(
+            fold("Đơn hàng SỐ 5 giao chiều mai"),
+            "don hang so 5 giao chieu mai"
+        );
         assert_eq!(words("Nước suối, 500ml!"), vec!["nuoc", "suoi", "500ml"]);
         // Decomposed input folds the same way.
         assert_eq!(fold("Vie\u{0302}\u{0323}t"), "viet");
@@ -202,8 +213,14 @@ mod tests {
 
     #[test]
     fn reads_numbers_in_both_conventions() {
-        assert_eq!(numbers_in("Tổng 1.250.000 đ, giảm 2,5% còn 1,218,750"), vec![1_250_000.0, 2.5, 1_218_750.0]);
-        assert_eq!(numbers_in("v1.5 on 2025-01-29"), vec![1.5, 2025.0, 1.0, 29.0]);
+        assert_eq!(
+            numbers_in("Tổng 1.250.000 đ, giảm 2,5% còn 1,218,750"),
+            vec![1_250_000.0, 2.5, 1_218_750.0]
+        );
+        assert_eq!(
+            numbers_in("v1.5 on 2025-01-29"),
+            vec![1.5, 2025.0, 1.0, 29.0]
+        );
         assert_eq!(format_vnd(1_250_000), "1.250.000 đ");
         assert_eq!(group_thousands(-950), "-950");
     }

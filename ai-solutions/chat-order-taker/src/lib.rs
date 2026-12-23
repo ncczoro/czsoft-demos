@@ -21,17 +21,29 @@ pub struct Product {
 }
 
 pub fn catalog() -> Vec<Product> {
-    let raw: Value = serde_json::from_str(include_str!("../data/catalog.json")).expect("catalog.json");
+    let raw: Value =
+        serde_json::from_str(include_str!("../data/catalog.json")).expect("catalog.json");
     raw.as_array()
         .expect("array")
         .iter()
         .map(|p| Product {
             sku: p["sku"].as_str().unwrap_or_default().into(),
             name: p["name"].as_str().unwrap_or_default().into(),
-            aliases: p["aliases"].as_array().into_iter().flatten().filter_map(Value::as_str).map(String::from).collect(),
+            aliases: p["aliases"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .map(String::from)
+                .collect(),
             unit: p["unit"].as_str().unwrap_or_default().into(),
             price: p["price"].as_i64().unwrap_or_default(),
-            sizes: p["sizes"].as_object().into_iter().flatten().map(|(k, v)| (k.clone(), v.as_f64().unwrap_or(1.0))).collect(),
+            sizes: p["sizes"]
+                .as_object()
+                .into_iter()
+                .flatten()
+                .map(|(k, v)| (k.clone(), v.as_f64().unwrap_or(1.0)))
+                .collect(),
         })
         .collect()
 }
@@ -138,14 +150,21 @@ fn phrase_score(mention: &[String], phrase: &[String]) -> f64 {
     let word_score = |w: &str| {
         if phrase.iter().any(|p| p == w) {
             1.0
-        } else if w.len() >= 5 && phrase.iter().any(|p| p.len() >= 5 && text::levenshtein(w, p) <= 1) {
+        } else if w.len() >= 5
+            && phrase
+                .iter()
+                .any(|p| p.len() >= 5 && text::levenshtein(w, p) <= 1)
+        {
             0.7
         } else {
             0.0
         }
     };
     let found: f64 = mention.iter().map(|w| word_score(w)).sum();
-    let covered = phrase.iter().filter(|p| mention.iter().any(|w| w == *p)).count() as f64;
+    let covered = phrase
+        .iter()
+        .filter(|p| mention.iter().any(|w| w == *p))
+        .count() as f64;
     found / mention.len() as f64 + 0.1 * covered / phrase.len() as f64
 }
 
@@ -162,7 +181,10 @@ pub fn find_product(catalog: &[Product], mention: &str) -> Match {
         .iter()
         .enumerate()
         .map(|(i, p)| {
-            let best = std::iter::once(&p.name).chain(&p.aliases).map(|phrase| phrase_score(&words, &text::words(phrase))).fold(0.0, f64::max);
+            let best = std::iter::once(&p.name)
+                .chain(&p.aliases)
+                .map(|phrase| phrase_score(&words, &text::words(phrase)))
+                .fold(0.0, f64::max);
             (i, best)
         })
         .filter(|(_, s)| *s >= 0.75)
@@ -172,8 +194,16 @@ pub fn find_product(catalog: &[Product], mention: &str) -> Match {
         [] => Match::None,
         [(i, _)] => Match::One(*i),
         [(i, top), rest @ ..] => {
-            let close: Vec<usize> = rest.iter().filter(|(_, s)| top - s < 0.08).map(|(j, _)| *j).collect();
-            if close.is_empty() { Match::One(*i) } else { Match::Several(std::iter::once(*i).chain(close).collect()) }
+            let close: Vec<usize> = rest
+                .iter()
+                .filter(|(_, s)| top - s < 0.08)
+                .map(|(j, _)| *j)
+                .collect();
+            if close.is_empty() {
+                Match::One(*i)
+            } else {
+                Match::Several(std::iter::once(*i).chain(close).collect())
+            }
         }
     }
 }
@@ -209,14 +239,22 @@ fn selling_quantity(product: &Product, mention: &Mention) -> Result<i64, Questio
 
 /// Turn mentions into priced lines and questions. No model involved.
 pub fn build_order(catalog: &[Product], is_order: bool, mentions: &[Mention]) -> Order {
-    let mut order = Order { is_order, ..Order::default() };
+    let mut order = Order {
+        is_order,
+        ..Order::default()
+    };
     if !is_order {
         return order;
     }
     for mention in mentions {
         match find_product(catalog, &mention.text) {
-            Match::None => order.questions.push(Question::NotInCatalog(mention.text.clone())),
-            Match::Several(options) => order.questions.push(Question::Which(mention.text.clone(), options.iter().map(|&i| catalog[i].name.clone()).collect())),
+            Match::None => order
+                .questions
+                .push(Question::NotInCatalog(mention.text.clone())),
+            Match::Several(options) => order.questions.push(Question::Which(
+                mention.text.clone(),
+                options.iter().map(|&i| catalog[i].name.clone()).collect(),
+            )),
             Match::One(i) => {
                 let product = &catalog[i];
                 match selling_quantity(product, mention) {
@@ -244,16 +282,28 @@ pub fn reply(order: &Order) -> String {
     if !order.lines.is_empty() {
         out.push("Shop xác nhận đơn:".to_string());
         for line in &order.lines {
-            out.push(format!("- {} {} {}: {}", line.quantity, line.unit, line.name, text::format_vnd(line.amount)));
+            out.push(format!(
+                "- {} {} {}: {}",
+                line.quantity,
+                line.unit,
+                line.name,
+                text::format_vnd(line.amount)
+            ));
         }
         out.push(format!("Tổng cộng: {}", text::format_vnd(order.total())));
     }
     for q in &order.questions {
         out.push(match q {
-            Question::NotInCatalog(t) => format!("Shop chưa có \"{t}\". Anh/chị muốn chọn sản phẩm khác không?"),
-            Question::Which(t, options) => format!("\"{t}\" là loại nào ạ: {}?", options.join(" / ")),
+            Question::NotInCatalog(t) => {
+                format!("Shop chưa có \"{t}\". Anh/chị muốn chọn sản phẩm khác không?")
+            }
+            Question::Which(t, options) => {
+                format!("\"{t}\" là loại nào ạ: {}?", options.join(" / "))
+            }
             Question::Quantity(t) => format!("Anh/chị kiểm tra lại số lượng \"{t}\" giúp shop ạ."),
-            Question::Unit(name, unit) => format!("{name} không bán lẻ theo \"{unit}\". Anh/chị lấy theo đơn vị nào ạ?"),
+            Question::Unit(name, unit) => {
+                format!("{name} không bán lẻ theo \"{unit}\". Anh/chị lấy theo đơn vị nào ạ?")
+            }
         });
     }
     out.join("\n")
@@ -271,7 +321,11 @@ mod tests {
     use czai::llm::Scripted;
 
     fn mention(text: &str, quantity: f64, unit: &str) -> Mention {
-        Mention { text: text.into(), quantity, unit: unit.into() }
+        Mention {
+            text: text.into(),
+            quantity,
+            unit: unit.into(),
+        }
     }
 
     fn skus(order: &Order) -> Vec<(String, i64)> {
@@ -280,17 +334,46 @@ mod tests {
 
     #[test]
     fn matches_products_typed_without_accents() {
-        let order = build_order(&catalog(), true, &[mention("nuoc suoi", 2.0, "thung"), mention("mi tom chua cay", 3.0, "thùng")]);
-        assert_eq!(skus(&order), vec![("MI-TCC".into(), 3), ("NS500".into(), 2)]);
+        let order = build_order(
+            &catalog(),
+            true,
+            &[
+                mention("nuoc suoi", 2.0, "thung"),
+                mention("mi tom chua cay", 3.0, "thùng"),
+            ],
+        );
+        assert_eq!(
+            skus(&order),
+            vec![("MI-TCC".into(), 3), ("NS500".into(), 2)]
+        );
         assert_eq!(order.total(), 2 * 96_000 + 3 * 120_000);
     }
 
     #[test]
     fn converts_units_and_asks_when_they_do_not_divide() {
         let c = catalog();
-        let order = build_order(&c, true, &[mention("đường", 10.0, "kg"), mention("bia", 48.0, "lon"), mention("gạo", 15.0, "ký")]);
-        assert_eq!(skus(&order), vec![("BIA330".into(), 2), ("DUONG1".into(), 10), ("GAO5".into(), 3)]);
-        let order = build_order(&c, true, &[mention("gạo", 7.0, "kg"), mention("bia", 10.0, "lon")]);
+        let order = build_order(
+            &c,
+            true,
+            &[
+                mention("đường", 10.0, "kg"),
+                mention("bia", 48.0, "lon"),
+                mention("gạo", 15.0, "ký"),
+            ],
+        );
+        assert_eq!(
+            skus(&order),
+            vec![
+                ("BIA330".into(), 2),
+                ("DUONG1".into(), 10),
+                ("GAO5".into(), 3)
+            ]
+        );
+        let order = build_order(
+            &c,
+            true,
+            &[mention("gạo", 7.0, "kg"), mention("bia", 10.0, "lon")],
+        );
         assert!(order.lines.is_empty());
         assert_eq!(order.questions.len(), 2);
     }
@@ -308,19 +391,39 @@ mod tests {
     #[test]
     fn never_orders_a_product_the_shop_does_not_sell() {
         let order = build_order(&catalog(), true, &[mention("nước tăng lực", 1.0, "thùng")]);
-        assert_eq!(order.questions, vec![Question::NotInCatalog("nước tăng lực".into())]);
+        assert_eq!(
+            order.questions,
+            vec![Question::NotInCatalog("nước tăng lực".into())]
+        );
         assert!(reply(&order).contains("chưa có"));
     }
 
     #[test]
     fn a_typo_never_beats_a_real_word() {
-        let order = build_order(&catalog(), true, &[mention("trứng", 20.0, "quả"), mention("nuoc khoan", 1.0, "thùng")]);
-        assert_eq!(skus(&order), vec![("NS500".into(), 1), ("TRUNG10".into(), 2)]);
+        let order = build_order(
+            &catalog(),
+            true,
+            &[
+                mention("trứng", 20.0, "quả"),
+                mention("nuoc khoan", 1.0, "thùng"),
+            ],
+        );
+        assert_eq!(
+            skus(&order),
+            vec![("NS500".into(), 1), ("TRUNG10".into(), 2)]
+        );
     }
 
     #[test]
     fn rejects_impossible_quantities() {
-        let order = build_order(&catalog(), true, &[mention("bia", 0.0, "thùng"), mention("bia", 5000.0, "thùng")]);
+        let order = build_order(
+            &catalog(),
+            true,
+            &[
+                mention("bia", 0.0, "thùng"),
+                mention("bia", 5000.0, "thùng"),
+            ],
+        );
         assert!(order.lines.is_empty());
         assert_eq!(order.questions.len(), 2);
     }

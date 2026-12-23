@@ -58,7 +58,17 @@ pub fn cases() -> Vec<Case> {
                     price: l["price"].as_i64().unwrap_or(0),
                 })
                 .collect(),
-            received: c["receipt"]["lines"].as_array().into_iter().flatten().map(|l| (l["code"].as_str().unwrap_or_default().to_string(), l["qty"].as_i64().unwrap_or(0))).collect(),
+            received: c["receipt"]["lines"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|l| {
+                    (
+                        l["code"].as_str().unwrap_or_default().to_string(),
+                        l["qty"].as_i64().unwrap_or(0),
+                    )
+                })
+                .collect(),
             invoice_number: c["invoice"]["number"].as_str().unwrap_or_default().into(),
             invoice: c["invoice"]["lines"]
                 .as_array()
@@ -87,10 +97,24 @@ pub enum Via {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Exception {
-    NotOnOrder { line: usize, description: String },
-    BilledMoreThanReceived { code: String, billed: i64, received: i64 },
-    PriceChanged { code: String, ordered: i64, billed: i64 },
-    TotalMismatch { computed: i64, stated: i64 },
+    NotOnOrder {
+        line: usize,
+        description: String,
+    },
+    BilledMoreThanReceived {
+        code: String,
+        billed: i64,
+        received: i64,
+    },
+    PriceChanged {
+        code: String,
+        ordered: i64,
+        billed: i64,
+    },
+    TotalMismatch {
+        computed: i64,
+        stated: i64,
+    },
 }
 
 #[derive(Clone, Debug)]
@@ -118,7 +142,10 @@ pub fn match_without_model(case: &Case) -> (BTreeMap<usize, (String, Via)>, Vec<
     let mut links = BTreeMap::new();
     let mut used: HashSet<String> = HashSet::new();
     for (i, line) in case.invoice.iter().enumerate() {
-        if !line.code.is_empty() && case.po.iter().any(|p| p.code == line.code) && used.insert(line.code.clone()) {
+        if !line.code.is_empty()
+            && case.po.iter().any(|p| p.code == line.code)
+            && used.insert(line.code.clone())
+        {
             links.insert(i, (line.code.clone(), Via::Code));
         }
     }
@@ -130,7 +157,12 @@ pub fn match_without_model(case: &Case) -> (BTreeMap<usize, (String, Via)>, Vec<
             .po
             .iter()
             .filter(|p| !used.contains(&p.code))
-            .map(|p| (p, text::jaccard(&trigrams(&line.description), &trigrams(&p.description))))
+            .map(|p| {
+                (
+                    p,
+                    text::jaccard(&trigrams(&line.description), &trigrams(&p.description)),
+                )
+            })
             .collect();
         scored.sort_by(|a, b| b.1.total_cmp(&a.1));
         let clear = match scored.as_slice() {
@@ -143,7 +175,9 @@ pub fn match_without_model(case: &Case) -> (BTreeMap<usize, (String, Via)>, Vec<
             links.insert(i, (p.code.clone(), Via::Text));
         }
     }
-    let left = (0..case.invoice.len()).filter(|i| !links.contains_key(i)).collect();
+    let left = (0..case.invoice.len())
+        .filter(|i| !links.contains_key(i))
+        .collect();
     (links, left)
 }
 
@@ -166,7 +200,12 @@ Suppliers use their own product names. Return one entry per invoice line listed.
 purchase order line is the same product (for example a delivery fee). Never use one po_code twice.";
 
 /// Ask the model about the lines code could not match, and keep only answers that pass the checks.
-pub fn match_with_model(llm: &dyn Llm, case: &Case, links: &mut BTreeMap<usize, (String, Via)>, left: &[usize]) -> Result<(), Error> {
+pub fn match_with_model(
+    llm: &dyn Llm,
+    case: &Case,
+    links: &mut BTreeMap<usize, (String, Via)>,
+    left: &[usize],
+) -> Result<(), Error> {
     if left.is_empty() {
         return Ok(());
     }
@@ -185,7 +224,8 @@ pub fn match_with_model(llm: &dyn Llm, case: &Case, links: &mut BTreeMap<usize, 
     for m in answer["matches"].as_array().into_iter().flatten() {
         let i = m["invoice_line"].as_i64().unwrap_or(-1);
         let code = m["po_code"].as_str().unwrap_or_default();
-        let valid_line = i >= 0 && left.contains(&(i as usize)) && !links.contains_key(&(i as usize));
+        let valid_line =
+            i >= 0 && left.contains(&(i as usize)) && !links.contains_key(&(i as usize));
         let valid_code = open.iter().any(|p| p.code == code) && !taken.contains(code);
         if valid_line && valid_code {
             taken.insert(code.to_string());
@@ -200,24 +240,38 @@ pub fn check(case: &Case, links: BTreeMap<usize, (String, Via)>) -> Matching {
     let mut exceptions = Vec::new();
     for (i, line) in case.invoice.iter().enumerate() {
         let Some((code, _)) = links.get(&i) else {
-            exceptions.push(Exception::NotOnOrder { line: i, description: line.description.clone() });
+            exceptions.push(Exception::NotOnOrder {
+                line: i,
+                description: line.description.clone(),
+            });
             continue;
         };
         let received = case.received.get(code).copied().unwrap_or(0);
         if line.qty > received {
-            exceptions.push(Exception::BilledMoreThanReceived { code: code.clone(), billed: line.qty, received });
+            exceptions.push(Exception::BilledMoreThanReceived {
+                code: code.clone(),
+                billed: line.qty,
+                received,
+            });
         }
         if let Some(po) = case.po.iter().find(|p| &p.code == code) {
             let change = (line.price - po.price) as f64 / po.price.max(1) as f64;
             if change.abs() > PRICE_TOLERANCE {
-                exceptions.push(Exception::PriceChanged { code: code.clone(), ordered: po.price, billed: line.price });
+                exceptions.push(Exception::PriceChanged {
+                    code: code.clone(),
+                    ordered: po.price,
+                    billed: line.price,
+                });
             }
         }
     }
     let subtotal: i64 = case.invoice.iter().map(|l| l.qty * l.price).sum();
     let computed = (subtotal as f64 * (1.0 + case.vat_rate)).round() as i64;
     if (computed - case.invoice_total).abs() > 1 {
-        exceptions.push(Exception::TotalMismatch { computed, stated: case.invoice_total });
+        exceptions.push(Exception::TotalMismatch {
+            computed,
+            stated: case.invoice_total,
+        });
     }
     Matching { links, exceptions }
 }
@@ -233,12 +287,30 @@ pub fn run(llm: Option<&dyn Llm>, case: &Case) -> Result<Matching, Error> {
 
 pub fn describe(e: &Exception) -> String {
     match e {
-        Exception::NotOnOrder { line, description } => format!("line {line} \"{description}\" is not on the purchase order"),
-        Exception::BilledMoreThanReceived { code, billed, received } => format!("{code}: billed {billed}, received {received}"),
-        Exception::PriceChanged { code, ordered, billed } => {
-            format!("{code}: ordered at {}, billed at {}", text::format_vnd(*ordered), text::format_vnd(*billed))
+        Exception::NotOnOrder { line, description } => {
+            format!("line {line} \"{description}\" is not on the purchase order")
         }
-        Exception::TotalMismatch { computed, stated } => format!("total should be {}, invoice says {}", text::format_vnd(*computed), text::format_vnd(*stated)),
+        Exception::BilledMoreThanReceived {
+            code,
+            billed,
+            received,
+        } => format!("{code}: billed {billed}, received {received}"),
+        Exception::PriceChanged {
+            code,
+            ordered,
+            billed,
+        } => {
+            format!(
+                "{code}: ordered at {}, billed at {}",
+                text::format_vnd(*ordered),
+                text::format_vnd(*billed)
+            )
+        }
+        Exception::TotalMismatch { computed, stated } => format!(
+            "total should be {}, invoice says {}",
+            text::format_vnd(*computed),
+            text::format_vnd(*stated)
+        ),
     }
 }
 
@@ -276,21 +348,40 @@ mod tests {
     fn without_a_model_unclear_lines_hold_the_invoice() {
         let result = run(None, &cases()[0]).unwrap();
         assert!(!result.ready_to_pay());
-        assert!(matches!(result.exceptions[0], Exception::NotOnOrder { line: 2, .. }));
+        assert!(matches!(
+            result.exceptions[0],
+            Exception::NotOnOrder { line: 2, .. }
+        ));
     }
 
     #[test]
     fn short_delivery_is_held() {
         let result = run(None, &cases()[1]).unwrap();
-        assert_eq!(result.exceptions, vec![Exception::BilledMoreThanReceived { code: "TP-GAO".into(), billed: 40, received: 36 }]);
+        assert_eq!(
+            result.exceptions,
+            vec![Exception::BilledMoreThanReceived {
+                code: "TP-GAO".into(),
+                billed: 40,
+                received: 36
+            }]
+        );
     }
 
     #[test]
     fn price_changes_and_extra_lines_are_held() {
         let llm = Scripted::new().json(json!({"matches": [{"invoice_line": 0, "po_code": "DT-BONG"}, {"invoice_line": 2, "po_code": ""}]}));
         let result = run(Some(&llm), &cases()[2]).unwrap();
-        assert!(result.exceptions.contains(&Exception::PriceChanged { code: "DT-BONG".into(), ordered: 35_000, billed: 38_500 }));
-        assert!(result.exceptions.iter().any(|e| matches!(e, Exception::NotOnOrder { line: 2, .. })));
+        assert!(result.exceptions.contains(&Exception::PriceChanged {
+            code: "DT-BONG".into(),
+            ordered: 35_000,
+            billed: 38_500
+        }));
+        assert!(
+            result
+                .exceptions
+                .iter()
+                .any(|e| matches!(e, Exception::NotOnOrder { line: 2, .. }))
+        );
     }
 
     #[test]
@@ -299,6 +390,9 @@ mod tests {
         case.received.insert("TP-GAO".into(), 40);
         case.invoice_total += 1_000;
         let result = run(None, &case).unwrap();
-        assert!(matches!(result.exceptions[0], Exception::TotalMismatch { .. }));
+        assert!(matches!(
+            result.exceptions[0],
+            Exception::TotalMismatch { .. }
+        ));
     }
 }

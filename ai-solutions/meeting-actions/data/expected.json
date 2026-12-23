@@ -1,0 +1,15 @@
+[
+  [
+    {"owner": "Minh", "due": "2026-12-23", "task": "đặt thêm 300 ram giấy A4 từ Hoa Mai"},
+    {"owner": "Tuấn", "due": "2026-12-25", "task": "gửi báo giá cho Sao Kim, chiết khấu 5%"},
+    {"owner": "Hà", "due": "2026-12-31", "task": "tổng hợp danh sách khách đại lý cần khảo sát"},
+    {"owner": "Minh", "due": "2026-12-21", "task": "cập nhật bảng tồn kho lên nhóm chung"}
+  ],
+  [
+    {"owner": "Vy", "due": "2026-12-24", "task": "sửa màu nút đặt hàng, gửi lại thiết kế cho khách"},
+    {"owner": "Quân", "due": "2026-12-28", "task": "xin tài khoản thử Zalo Pay gửi Sơn"},
+    {"owner": "Sơn", "due": "2027-01-08", "task": "tích hợp Zalo Pay"},
+    {"owner": "Quân", "due": null, "task": "hỏi phòng marketing người viết trang Giới thiệu"},
+    {"owner": "Sơn", "due": "2026-12-26", "task": "dựng môi trường thử nghiệm"}
+  ]
+]

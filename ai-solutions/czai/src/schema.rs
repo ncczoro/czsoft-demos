@@ -13,7 +13,10 @@ pub fn validate(schema: &Value, value: &Value) -> Result<(), String> {
 
 fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
     if let Some(options) = schema["anyOf"].as_array() {
-        if options.iter().any(|option| check(option, value, path).is_ok()) {
+        if options
+            .iter()
+            .any(|option| check(option, value, path).is_ok())
+        {
             return Ok(());
         }
         return Err(format!("{path}: matches none of the allowed shapes"));
@@ -25,17 +28,29 @@ fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
             _ => vec![],
         };
         if !allowed.is_empty() && !allowed.iter().any(|t| type_matches(t, value)) {
-            return Err(format!("{path}: expected {}, got {}", allowed.join(" or "), kind(value)));
+            return Err(format!(
+                "{path}: expected {}, got {}",
+                allowed.join(" or "),
+                kind(value)
+            ));
         }
     }
-    if let Some(options) = schema["enum"].as_array() {
-        if !options.contains(value) {
-            return Err(format!("{path}: {value} is not one of {}", Value::Array(options.clone())));
-        }
+    if let Some(options) = schema["enum"].as_array()
+        && !options.contains(value)
+    {
+        return Err(format!(
+            "{path}: {value} is not one of {}",
+            Value::Array(options.clone())
+        ));
     }
     if let Value::Object(map) = value {
         let properties = schema["properties"].as_object();
-        for name in schema["required"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+        for name in schema["required"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+        {
             if !map.contains_key(name) {
                 return Err(format!("{path}: missing \"{name}\""));
             }
@@ -66,7 +81,9 @@ fn type_matches(t: &str, value: &Value) -> bool {
         "boolean" => value.is_boolean(),
         "null" => value.is_null(),
         "number" => value.is_number(),
-        "integer" => value.is_i64() || value.is_u64() || value.as_f64().is_some_and(|f| f.fract() == 0.0),
+        "integer" => {
+            value.is_i64() || value.is_u64() || value.as_f64().is_some_and(|f| f.fract() == 0.0)
+        }
         _ => false,
     }
 }
@@ -113,12 +130,25 @@ mod tests {
     #[test]
     fn names_the_path_of_the_problem() {
         let value = json!({"lines": [{"sku": "A", "qty": 2.5, "unit": "box"}], "note": null});
-        assert_eq!(validate(&schema(), &value).unwrap_err(), "$.lines[0].qty: expected integer, got number");
+        assert_eq!(
+            validate(&schema(), &value).unwrap_err(),
+            "$.lines[0].qty: expected integer, got number"
+        );
         let value = json!({"lines": [{"sku": "A", "qty": 2, "unit": "crate"}], "note": "x"});
-        assert!(validate(&schema(), &value).unwrap_err().contains("not one of"));
+        assert!(
+            validate(&schema(), &value)
+                .unwrap_err()
+                .contains("not one of")
+        );
         let value = json!({"lines": [], "note": "x", "extra": 1});
-        assert_eq!(validate(&schema(), &value).unwrap_err(), "$: unexpected \"extra\"");
+        assert_eq!(
+            validate(&schema(), &value).unwrap_err(),
+            "$: unexpected \"extra\""
+        );
         let value = json!({"lines": []});
-        assert_eq!(validate(&schema(), &value).unwrap_err(), "$: missing \"note\"");
+        assert_eq!(
+            validate(&schema(), &value).unwrap_err(),
+            "$: missing \"note\""
+        );
     }
 }

@@ -90,12 +90,19 @@ impl Scaler {
                 *s += (x - m).powi(2) / n;
             }
         }
-        let sd = sd.into_iter().map(|v| if v > 0.0 { v.sqrt() } else { 1.0 }).collect();
+        let sd = sd
+            .into_iter()
+            .map(|v| if v > 0.0 { v.sqrt() } else { 1.0 })
+            .collect();
         Scaler { mean, sd }
     }
 
     pub fn apply(&self, row: &[f64]) -> Vec<f64> {
-        row.iter().zip(&self.mean).zip(&self.sd).map(|((x, m), s)| (x - m) / s).collect()
+        row.iter()
+            .zip(&self.mean)
+            .zip(&self.sd)
+            .map(|((x, m), s)| (x - m) / s)
+            .collect()
     }
 }
 
@@ -114,7 +121,10 @@ impl LogReg {
     pub fn fit(rows: &[Vec<f64>], labels: &[bool], epochs: usize, rate: f64, l2: f64) -> Self {
         let d = rows.first().map_or(0, Vec::len);
         let n = rows.len().max(1) as f64;
-        let mut model = LogReg { weights: vec![0.0; d], bias: 0.0 };
+        let mut model = LogReg {
+            weights: vec![0.0; d],
+            bias: 0.0,
+        };
         for _ in 0..epochs {
             let mut grad = vec![0.0; d];
             let mut grad_b = 0.0;
@@ -134,7 +144,15 @@ impl LogReg {
     }
 
     pub fn probability(&self, row: &[f64]) -> f64 {
-        sigmoid(self.bias + self.weights.iter().zip(row).map(|(w, x)| w * x).sum::<f64>())
+        sigmoid(
+            self.bias
+                + self
+                    .weights
+                    .iter()
+                    .zip(row)
+                    .map(|(w, x)| w * x)
+                    .sum::<f64>(),
+        )
     }
 
     /// Each feature's push on the log-odds for this row: the "reasons" behind a score.
@@ -165,7 +183,9 @@ impl NaiveBayes {
             let c = classes.iter().position(|x| x == class).unwrap_or(0);
             doc_counts[c] += 1.0;
             for token in tokens {
-                word_counts.entry(token.clone()).or_insert_with(|| vec![0.0; k])[c] += 1.0;
+                word_counts
+                    .entry(token.clone())
+                    .or_insert_with(|| vec![0.0; k])[c] += 1.0;
                 totals[c] += 1.0;
             }
         }
@@ -176,11 +196,20 @@ impl NaiveBayes {
         let log_likelihood = word_counts
             .into_iter()
             .map(|(w, counts)| {
-                let lp = counts.iter().zip(&totals).map(|(c, t)| ((c + 1.0) / (t + vocab)).ln()).collect();
+                let lp = counts
+                    .iter()
+                    .zip(&totals)
+                    .map(|(c, t)| ((c + 1.0) / (t + vocab)).ln())
+                    .collect();
                 (w, lp)
             })
             .collect();
-        NaiveBayes { classes, log_prior, log_likelihood, log_unknown }
+        NaiveBayes {
+            classes,
+            log_prior,
+            log_likelihood,
+            log_unknown,
+        }
     }
 
     /// Classes with probabilities, most likely first. Unknown words are ignored.
@@ -197,19 +226,31 @@ impl NaiveBayes {
         let max = scores.iter().copied().fold(f64::MIN, f64::max);
         let exp: Vec<f64> = scores.iter().map(|s| (s - max).exp()).collect();
         let total: f64 = exp.iter().sum();
-        let mut out: Vec<(String, f64)> = self.classes.iter().cloned().zip(exp.iter().map(|e| e / total)).collect();
+        let mut out: Vec<(String, f64)> = self
+            .classes
+            .iter()
+            .cloned()
+            .zip(exp.iter().map(|e| e / total))
+            .collect();
         out.sort_by(|a, b| b.1.total_cmp(&a.1));
         out
     }
 
     /// Words that most favour `class` over the others, for explanations.
     pub fn top_words(&self, class: &str, n: usize) -> Vec<String> {
-        let Some(c) = self.classes.iter().position(|x| x == class) else { return vec![] };
+        let Some(c) = self.classes.iter().position(|x| x == class) else {
+            return vec![];
+        };
         let mut words: Vec<(&String, f64)> = self
             .log_likelihood
             .iter()
             .map(|(w, lp)| {
-                let others = lp.iter().enumerate().filter(|(i, _)| *i != c).map(|(_, v)| *v).fold(f64::MIN, f64::max);
+                let others = lp
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| *i != c)
+                    .map(|(_, v)| *v)
+                    .fold(f64::MIN, f64::max);
                 (w, lp[c] - others)
             })
             .collect();
@@ -219,12 +260,25 @@ impl NaiveBayes {
 }
 
 /// k-means with k-means++ seeding. Returns (cluster of each point, centroids).
-pub fn kmeans(points: &[Vec<f64>], k: usize, iterations: usize, rng: &mut Rng) -> (Vec<usize>, Vec<Vec<f64>>) {
+pub fn kmeans(
+    points: &[Vec<f64>],
+    k: usize,
+    iterations: usize,
+    rng: &mut Rng,
+) -> (Vec<usize>, Vec<Vec<f64>>) {
     assert!(k > 0 && points.len() >= k, "need at least k points");
     let dist = |a: &[f64], b: &[f64]| a.iter().zip(b).map(|(x, y)| (x - y).powi(2)).sum::<f64>();
     let mut centroids = vec![points[rng.range(0, points.len() as i64) as usize].clone()];
     while centroids.len() < k {
-        let d: Vec<f64> = points.iter().map(|p| centroids.iter().map(|c| dist(p, c)).fold(f64::MAX, f64::min)).collect();
+        let d: Vec<f64> = points
+            .iter()
+            .map(|p| {
+                centroids
+                    .iter()
+                    .map(|c| dist(p, c))
+                    .fold(f64::MAX, f64::min)
+            })
+            .collect();
         let total: f64 = d.iter().sum();
         let mut target = rng.f64() * total;
         let mut chosen = points.len() - 1;
@@ -241,7 +295,9 @@ pub fn kmeans(points: &[Vec<f64>], k: usize, iterations: usize, rng: &mut Rng) -
     for _ in 0..iterations {
         let mut changed = false;
         for (i, p) in points.iter().enumerate() {
-            let best = (0..k).min_by(|&a, &b| dist(p, &centroids[a]).total_cmp(&dist(p, &centroids[b]))).unwrap_or(0);
+            let best = (0..k)
+                .min_by(|&a, &b| dist(p, &centroids[a]).total_cmp(&dist(p, &centroids[b])))
+                .unwrap_or(0);
             if assign[i] != best {
                 assign[i] = best;
                 changed = true;
@@ -270,7 +326,13 @@ pub fn kmeans(points: &[Vec<f64>], k: usize, iterations: usize, rng: &mut Rng) -
 
 /// Mean silhouette score in [-1, 1]: how well each point sits in its own cluster.
 pub fn silhouette(points: &[Vec<f64>], assign: &[usize], k: usize) -> f64 {
-    let dist = |a: &[f64], b: &[f64]| a.iter().zip(b).map(|(x, y)| (x - y).powi(2)).sum::<f64>().sqrt();
+    let dist = |a: &[f64], b: &[f64]| {
+        a.iter()
+            .zip(b)
+            .map(|(x, y)| (x - y).powi(2))
+            .sum::<f64>()
+            .sqrt()
+    };
     let mut total = 0.0;
     for (i, p) in points.iter().enumerate() {
         let mut sums = vec![0.0; k];
@@ -286,7 +348,10 @@ pub fn silhouette(points: &[Vec<f64>], assign: &[usize], k: usize) -> f64 {
             continue;
         }
         let a = sums[own] / counts[own] as f64;
-        let b = (0..k).filter(|&c| c != own && counts[c] > 0).map(|c| sums[c] / counts[c] as f64).fold(f64::MAX, f64::min);
+        let b = (0..k)
+            .filter(|&c| c != own && counts[c] > 0)
+            .map(|c| sums[c] / counts[c] as f64)
+            .fold(f64::MAX, f64::min);
         if b < f64::MAX {
             total += (b - a) / a.max(b);
         }
@@ -323,7 +388,11 @@ impl Confusion {
 
     pub fn f1(&self) -> f64 {
         let (p, r) = (self.precision(), self.recall());
-        if p + r == 0.0 { 0.0 } else { 2.0 * p * r / (p + r) }
+        if p + r == 0.0 {
+            0.0
+        } else {
+            2.0 * p * r / (p + r)
+        }
     }
 
     pub fn accuracy(&self) -> f64 {
@@ -364,13 +433,27 @@ pub fn auc(scores: &[f64], labels: &[bool]) -> f64 {
 
 /// Mean absolute percentage error, skipping zero actuals.
 pub fn mape(actual: &[f64], forecast: &[f64]) -> f64 {
-    let errors: Vec<f64> = actual.iter().zip(forecast).filter(|(a, _)| **a != 0.0).map(|(a, f)| ((a - f) / a).abs()).collect();
-    if errors.is_empty() { 0.0 } else { errors.iter().sum::<f64>() / errors.len() as f64 }
+    let errors: Vec<f64> = actual
+        .iter()
+        .zip(forecast)
+        .filter(|(a, _)| **a != 0.0)
+        .map(|(a, f)| ((a - f) / a).abs())
+        .collect();
+    if errors.is_empty() {
+        0.0
+    } else {
+        errors.iter().sum::<f64>() / errors.len() as f64
+    }
 }
 
 pub fn mae(actual: &[f64], forecast: &[f64]) -> f64 {
     let n = actual.len().max(1) as f64;
-    actual.iter().zip(forecast).map(|(a, f)| (a - f).abs()).sum::<f64>() / n
+    actual
+        .iter()
+        .zip(forecast)
+        .map(|(a, f)| (a - f).abs())
+        .sum::<f64>()
+        / n
 }
 
 #[cfg(test)]
@@ -380,7 +463,10 @@ mod tests {
     #[test]
     fn rng_is_repeatable() {
         let (mut a, mut b) = (Rng::new(7), Rng::new(7));
-        assert_eq!((0..5).map(|_| a.next_u64()).collect::<Vec<_>>(), (0..5).map(|_| b.next_u64()).collect::<Vec<_>>());
+        assert_eq!(
+            (0..5).map(|_| a.next_u64()).collect::<Vec<_>>(),
+            (0..5).map(|_| b.next_u64()).collect::<Vec<_>>()
+        );
         let mean = (0..10_000).map(|_| a.normal(10.0, 2.0)).sum::<f64>() / 10_000.0;
         assert!((mean - 10.0).abs() < 0.1);
     }
@@ -388,7 +474,9 @@ mod tests {
     #[test]
     fn logistic_regression_learns_a_simple_rule() {
         let mut rng = Rng::new(1);
-        let rows: Vec<Vec<f64>> = (0..400).map(|_| vec![rng.normal(0.0, 1.0), rng.normal(0.0, 1.0)]).collect();
+        let rows: Vec<Vec<f64>> = (0..400)
+            .map(|_| vec![rng.normal(0.0, 1.0), rng.normal(0.0, 1.0)])
+            .collect();
         let labels: Vec<bool> = rows.iter().map(|r| r[0] - 0.5 * r[1] > 0.0).collect();
         let model = LogReg::fit(&rows, &labels, 300, 0.5, 0.0);
         let scores: Vec<f64> = rows.iter().map(|r| model.probability(r)).collect();
@@ -405,8 +493,14 @@ mod tests {
             ex("hoàn tiền cho tôi", "refund"),
             ex("tôi muốn trả hàng hoàn tiền", "refund"),
         ]);
-        assert_eq!(model.predict(&crate::text::words("khi nao giao"))[0].0, "delivery");
-        assert_eq!(model.predict(&crate::text::words("hoan tien"))[0].0, "refund");
+        assert_eq!(
+            model.predict(&crate::text::words("khi nao giao"))[0].0,
+            "delivery"
+        );
+        assert_eq!(
+            model.predict(&crate::text::words("hoan tien"))[0].0,
+            "refund"
+        );
         assert!(model.top_words("refund", 3).contains(&"hoan".to_string()));
     }
 

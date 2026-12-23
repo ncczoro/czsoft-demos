@@ -18,7 +18,8 @@ pub struct Item {
 }
 
 pub fn request() -> Vec<Item> {
-    let raw: Value = serde_json::from_str(include_str!("../data/request.json")).expect("request.json");
+    let raw: Value =
+        serde_json::from_str(include_str!("../data/request.json")).expect("request.json");
     raw["items"]
         .as_array()
         .expect("items")
@@ -33,8 +34,18 @@ pub fn request() -> Vec<Item> {
 }
 
 pub fn quotes() -> Vec<(String, String)> {
-    let raw: Value = serde_json::from_str(include_str!("../data/quotes.json")).expect("quotes.json");
-    raw.as_array().expect("array").iter().map(|q| (q["supplier"].as_str().unwrap_or_default().to_string(), q["text"].as_str().unwrap_or_default().to_string())).collect()
+    let raw: Value =
+        serde_json::from_str(include_str!("../data/quotes.json")).expect("quotes.json");
+    raw.as_array()
+        .expect("array")
+        .iter()
+        .map(|q| {
+            (
+                q["supplier"].as_str().unwrap_or_default().to_string(),
+                q["text"].as_str().unwrap_or_default().to_string(),
+            )
+        })
+        .collect()
 }
 
 /// A quote as the model read it.
@@ -83,10 +94,10 @@ pub fn units_per_price(priced_unit: &str, request_unit: &str) -> Option<f64> {
     let words = text::words(priced_unit);
     let unit = text::fold(request_unit);
     for pair in words.windows(2) {
-        if pair[1] == unit {
-            if let Ok(n) = pair[0].parse::<f64>() {
-                return Some(n);
-            }
+        if pair[1] == unit
+            && let Ok(n) = pair[0].parse::<f64>()
+        {
+            return Some(n);
         }
     }
     words.contains(&unit).then_some(1.0)
@@ -104,11 +115,20 @@ pub fn read_quote(llm: &dyn Llm, items: &[Item], quote: &str) -> Result<Reading,
         let code = l["item"].as_str().unwrap_or_default().to_string();
         let priced_unit = l["priced_unit"].as_str().unwrap_or_default();
         if !text::contains_quote(quote, priced_unit) {
-            return Err(Error::Invalid(format!("{code}: unit \"{priced_unit}\" is not written in the quote")));
+            return Err(Error::Invalid(format!(
+                "{code}: unit \"{priced_unit}\" is not written in the quote"
+            )));
         }
-        let unit = items.iter().find(|i| i.code == code).map(|i| i.unit.as_str()).unwrap_or_default();
-        let per = units_per_price(priced_unit, unit)
-            .ok_or_else(|| Error::Invalid(format!("{code}: cannot tell how many {unit} \"{priced_unit}\" is")))?;
+        let unit = items
+            .iter()
+            .find(|i| i.code == code)
+            .map(|i| i.unit.as_str())
+            .unwrap_or_default();
+        let per = units_per_price(priced_unit, unit).ok_or_else(|| {
+            Error::Invalid(format!(
+                "{code}: cannot tell how many {unit} \"{priced_unit}\" is"
+            ))
+        })?;
         lines.push((code, l["price"].as_f64().unwrap_or(0.0), per));
     }
     let reading = Reading {
@@ -127,20 +147,30 @@ pub fn verify(reading: &Reading, quote: &str) -> Result<(), Error> {
     let present = |x: f64| written.iter().any(|w| (w - x).abs() < 0.5);
     for (code, price, per) in &reading.lines {
         if !present(*price) {
-            return Err(Error::Invalid(format!("{code}: price {price} is not written in the quote")));
+            return Err(Error::Invalid(format!(
+                "{code}: price {price} is not written in the quote"
+            )));
         }
         if *per != 1.0 && !present(*per) {
-            return Err(Error::Invalid(format!("{code}: pack size {per} is not written in the quote")));
+            return Err(Error::Invalid(format!(
+                "{code}: pack size {per} is not written in the quote"
+            )));
         }
         if *price <= 0.0 || *per <= 0.0 {
-            return Err(Error::Invalid(format!("{code}: price and pack size must be positive")));
+            return Err(Error::Invalid(format!(
+                "{code}: price and pack size must be positive"
+            )));
         }
     }
     if reading.vat_rate > 0.0 && !present(reading.vat_rate * 100.0) {
-        return Err(Error::Invalid("the VAT rate is not written in the quote".into()));
+        return Err(Error::Invalid(
+            "the VAT rate is not written in the quote".into(),
+        ));
     }
     if reading.delivery_fee > 0.0 && !present(reading.delivery_fee) {
-        return Err(Error::Invalid("the delivery fee is not written in the quote".into()));
+        return Err(Error::Invalid(
+            "the delivery fee is not written in the quote".into(),
+        ));
     }
     Ok(())
 }
@@ -163,7 +193,11 @@ pub fn normalise(items: &[Item], supplier: &str, r: &Reading) -> Comparison {
         let line = r.lines.iter().find(|(code, _, _)| code == &item.code);
         let price = line.map(|(_, price, per)| {
             let per_unit = price / per;
-            if r.vat_included { per_unit / (1.0 + r.vat_rate) } else { per_unit }
+            if r.vat_included {
+                per_unit / (1.0 + r.vat_rate)
+            } else {
+                per_unit
+            }
         });
         match price {
             Some(p) => before_vat += p * item.qty as f64,
@@ -172,12 +206,23 @@ pub fn normalise(items: &[Item], supplier: &str, r: &Reading) -> Comparison {
         unit_prices.push((item.code.clone(), price));
     }
     let total = (before_vat * (1.0 + r.vat_rate)).round() + r.delivery_fee;
-    Comparison { supplier: supplier.to_string(), unit_prices, missing, total }
+    Comparison {
+        supplier: supplier.to_string(),
+        unit_prices,
+        missing,
+        total,
+    }
 }
 
 /// Complete quotes cheapest first, then incomplete ones.
 pub fn rank(mut comparisons: Vec<Comparison>) -> Vec<Comparison> {
-    comparisons.sort_by(|a, b| a.missing.len().min(1).cmp(&b.missing.len().min(1)).then(a.total.total_cmp(&b.total)));
+    comparisons.sort_by(|a, b| {
+        a.missing
+            .len()
+            .min(1)
+            .cmp(&b.missing.len().min(1))
+            .then(a.total.total_cmp(&b.total))
+    });
     comparisons
 }
 
@@ -187,16 +232,51 @@ mod tests {
     use czai::llm::Scripted;
 
     fn reading(vat_included: bool, delivery: f64, lines: &[(&str, f64, f64)]) -> Reading {
-        Reading { vat_included, vat_rate: 0.08, delivery_fee: delivery, lines: lines.iter().map(|(c, p, n)| (c.to_string(), *p, *n)).collect() }
+        Reading {
+            vat_included,
+            vat_rate: 0.08,
+            delivery_fee: delivery,
+            lines: lines
+                .iter()
+                .map(|(c, p, n)| (c.to_string(), *p, *n))
+                .collect(),
+        }
     }
 
     #[test]
     fn puts_every_quote_on_the_same_basis() {
         let items = request();
-        let a = normalise(&items, "A", &reading(false, 0.0, &[("A4", 72_000.0, 1.0), ("PEN", 65_000.0, 1.0), ("FOLDER", 4_500.0, 1.0)]));
-        let b = normalise(&items, "B", &reading(true, 300_000.0, &[("A4", 378_000.0, 5.0), ("PEN", 70_200.0, 1.0), ("FOLDER", 4_320.0, 1.0)]));
+        let a = normalise(
+            &items,
+            "A",
+            &reading(
+                false,
+                0.0,
+                &[
+                    ("A4", 72_000.0, 1.0),
+                    ("PEN", 65_000.0, 1.0),
+                    ("FOLDER", 4_500.0, 1.0),
+                ],
+            ),
+        );
+        let b = normalise(
+            &items,
+            "B",
+            &reading(
+                true,
+                300_000.0,
+                &[
+                    ("A4", 378_000.0, 5.0),
+                    ("PEN", 70_200.0, 1.0),
+                    ("FOLDER", 4_320.0, 1.0),
+                ],
+            ),
+        );
         assert_eq!(a.total, 54_378_000.0);
-        assert!((b.unit_prices[0].1.unwrap() - 70_000.0).abs() < 1e-6, "378.000 per 5 reams incl. VAT = 70.000 per ream before VAT");
+        assert!(
+            (b.unit_prices[0].1.unwrap() - 70_000.0).abs() < 1e-6,
+            "378.000 per 5 reams incl. VAT = 70.000 per ream before VAT"
+        );
         assert_eq!(b.total, 53_436_000.0);
         let ranked = rank(vec![a, b]);
         assert_eq!(ranked[0].supplier, "B");
@@ -205,8 +285,28 @@ mod tests {
     #[test]
     fn an_incomplete_quote_never_wins_on_price() {
         let items = request();
-        let c = normalise(&items, "C", &reading(false, 200_000.0, &[("A4", 69_000.0, 1.0), ("PEN", 62_000.0, 1.0)]));
-        let a = normalise(&items, "A", &reading(false, 0.0, &[("A4", 72_000.0, 1.0), ("PEN", 65_000.0, 1.0), ("FOLDER", 4_500.0, 1.0)]));
+        let c = normalise(
+            &items,
+            "C",
+            &reading(
+                false,
+                200_000.0,
+                &[("A4", 69_000.0, 1.0), ("PEN", 62_000.0, 1.0)],
+            ),
+        );
+        let a = normalise(
+            &items,
+            "A",
+            &reading(
+                false,
+                0.0,
+                &[
+                    ("A4", 72_000.0, 1.0),
+                    ("PEN", 65_000.0, 1.0),
+                    ("FOLDER", 4_500.0, 1.0),
+                ],
+            ),
+        );
         assert_eq!(c.missing, vec!["FOLDER"]);
         assert!(c.total < a.total);
         assert_eq!(rank(vec![c, a])[0].supplier, "A");
@@ -219,20 +319,33 @@ mod tests {
         let invented = json!({"vat_included": false, "vat_rate_percent": 8, "delivery_fee": 0, "lines": [{"item": "A4", "price": 70000, "priced_unit": "ram"}]});
         let honest = json!({"vat_included": false, "vat_rate_percent": 8, "delivery_fee": 0, "lines": [{"item": "A4", "price": 72000, "priced_unit": "ram"}]});
         let llm = Scripted::new().json(invented).json(honest);
-        assert!(matches!(read_quote(&llm, &items, quote), Err(Error::Invalid(_))));
-        assert_eq!(read_quote(&llm, &items, quote).unwrap().lines[0].1, 72_000.0);
+        assert!(matches!(
+            read_quote(&llm, &items, quote),
+            Err(Error::Invalid(_))
+        ));
+        assert_eq!(
+            read_quote(&llm, &items, quote).unwrap().lines[0].1,
+            72_000.0
+        );
     }
 
     #[test]
     fn code_not_the_model_decides_pack_sizes() {
         assert_eq!(units_per_price("thùng (5 ram)", "ram"), Some(5.0));
-        assert_eq!(units_per_price("hộp 20 cây", "hộp"), Some(1.0), "20 pens is still one box");
+        assert_eq!(
+            units_per_price("hộp 20 cây", "hộp"),
+            Some(1.0),
+            "20 pens is still one box"
+        );
         assert_eq!(units_per_price("cái", "cái"), Some(1.0));
         assert_eq!(units_per_price("thùng", "ram"), None);
         let quote = &quotes()[1].1;
         let vague = json!({"vat_included": true, "vat_rate_percent": 8, "delivery_fee": 300000, "lines": [{"item": "A4", "price": 378000, "priced_unit": "thùng"}]});
         let llm = Scripted::new().json(vague);
-        assert!(read_quote(&llm, &request(), quote).is_err(), "a box without its size needs a person");
+        assert!(
+            read_quote(&llm, &request(), quote).is_err(),
+            "a box without its size needs a person"
+        );
     }
 
     #[test]

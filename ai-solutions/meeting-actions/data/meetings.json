@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Họp giao ban kinh doanh (DỮ LIỆU MẪU)",
+    "date": "2026-12-21",
+    "participants": ["Lan", "Minh", "Tuấn", "Hà"],
+    "transcript": "Lan: Chào mọi người, mình bắt đầu nhé. Doanh số tuần trước đạt 92% kế hoạch.\nMinh: Kho đang thiếu giấy A4, khách đại lý phàn nàn giao chậm.\nLan: Minh liên hệ nhà cung cấp Hoa Mai để đặt thêm 300 ram giấy, xong trước thứ Tư tuần này nhé.\nMinh: Được, em sẽ gọi họ sáng nay.\nTuấn: Báo giá cho Công ty Mẫu Sao Kim vẫn chưa gửi.\nLan: Tuấn gửi báo giá cho Sao Kim trước thứ Sáu tuần này. Nhớ áp chiết khấu 5% như đã hứa.\nHà: Em đề xuất làm khảo sát khách hàng quý này.\nLan: Ý hay, nhưng để sau Tết hãy tính. Hà tổng hợp danh sách khách đại lý cần khảo sát, cuối tháng gửi mình.\nTuấn: Còn chuyện in lại catalogue thì sao?\nLan: Chưa quyết, tuần sau bàn tiếp.\nMinh: Em sẽ cập nhật bảng tồn kho lên nhóm chung trong hôm nay.\nLan: Cảm ơn mọi người."
+  },
+  {
+    "title": "Họp dự án website mới (DỮ LIỆU MẪU)",
+    "date": "2026-12-23",
+    "participants": ["Quân", "Vy", "Sơn"],
+    "transcript": "Quân: Bản thiết kế trang chủ đã duyệt chưa?\nVy: Khách duyệt rồi, còn sửa màu nút đặt hàng.\nQuân: Vy sửa màu nút và gửi lại bản thiết kế cho khách ngày mai.\nSơn: Trang thanh toán cần thêm Zalo Pay, em chưa có tài khoản thử.\nQuân: Anh sẽ xin tài khoản thử Zalo Pay, chậm nhất thứ Hai tuần sau gửi Sơn.\nSơn: Vậy em làm tích hợp sau khi có tài khoản, dự kiến xong ngày 8/1.\nVy: Ai viết nội dung trang Giới thiệu?\nQuân: Chưa có người, để anh hỏi phòng marketing.\nSơn: Em sẽ dựng môi trường thử nghiệm trong 3 ngày.\nQuân: Ok, chốt vậy."
+  }
+]

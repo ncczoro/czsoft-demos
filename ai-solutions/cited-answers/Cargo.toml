@@ -1,0 +1,20 @@
+[package]
+name = "cited-answers"
+description = "Answers from a policy document and cites passages; quotes are checked word for word"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "cited-answers"
+path = "src/main.rs"
+test = false

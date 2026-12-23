@@ -1,7 +1,11 @@
 //! Descriptive statistics used by the anomaly and forecasting demos.
 
 pub fn mean(xs: &[f64]) -> f64 {
-    if xs.is_empty() { 0.0 } else { xs.iter().sum::<f64>() / xs.len() as f64 }
+    if xs.is_empty() {
+        0.0
+    } else {
+        xs.iter().sum::<f64>() / xs.len() as f64
+    }
 }
 
 /// Sample standard deviation.
@@ -39,7 +43,11 @@ pub fn mad(xs: &[f64]) -> f64 {
 /// How unusual `x` is against `xs`, robust to the outliers it is looking for.
 pub fn robust_z(x: f64, xs: &[f64]) -> f64 {
     let spread = mad(xs);
-    if spread == 0.0 { 0.0 } else { (x - median(xs)) / spread }
+    if spread == 0.0 {
+        0.0
+    } else {
+        (x - median(xs)) / spread
+    }
 }
 
 /// Exponentially weighted moving average.

@@ -19,10 +19,22 @@ fn main() {
                     Field::Missing => "(ask the supplier)".into(),
                     Field::Rejected(why) => format!("(for a person: {why})"),
                 };
-                vec![field.clone(), shown, if ok { "ok".into() } else { format!("expected {expected}") }]
+                vec![
+                    field.clone(),
+                    shown,
+                    if ok {
+                        "ok".into()
+                    } else {
+                        format!("expected {expected}")
+                    },
+                ]
             })
             .collect();
-        println!("Document {}\n{}\n", i + 1, cli::table(&["Field", "Value", "Check"], &rows));
+        println!(
+            "Document {}\n{}\n",
+            i + 1,
+            cli::table(&["Field", "Value", "Check"], &rows)
+        );
         if !args.flag("--eval") {
             break;
         }
