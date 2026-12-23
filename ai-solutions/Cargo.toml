@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = [
+  "czai",
+  "form-extractor",
+  "quotation-compare",
+  "bank-reconciliation",
+  "po-invoice-match",
+  "chat-order-taker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+rust-version = "1.88"
+
+[workspace.dependencies]
+czai = { path = "czai" }
+serde_json = "1"
+ureq = { version = "3.6", features = ["json"] }
+regex = "1.13"
+unicode-normalization = "0.1.26"
+rusqlite = { version = "0.44", features = ["bundled"] }
+
+# Small, fast debug builds: the demos are about behaviour, not debugging symbols.
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

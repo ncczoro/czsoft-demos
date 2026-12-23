@@ -1,0 +1,14 @@
+[
+  {
+    "text": "Kính gửi phòng mua hàng,\nCông ty TNHH Mẫu Hoàng Gia (DỮ LIỆU MẪU) gửi thông tin đăng ký nhà cung cấp như sau. Mã số thuế: 0000000011. Địa chỉ: Số 12 đường Mẫu Số 3, phường Bến Thành, TP. Hồ Chí Minh. Người đại diện theo pháp luật: ông Trần Văn Mẫu, Giám đốc. Điện thoại 0901 000 111, email ketoan@hoanggia.example. Tài khoản số 0000 1111 2222 tại Ngân hàng Mẫu Á Châu.\nTrân trọng.",
+    "truth": {"company_name": "Công ty TNHH Mẫu Hoàng Gia", "tax_code": "0000000011", "address": "Số 12 đường Mẫu Số 3, phường Bến Thành, TP. Hồ Chí Minh", "representative": "Trần Văn Mẫu", "phone": "0901000111", "email": "ketoan@hoanggia.example", "bank_account": "000011112222", "bank_name": "Ngân hàng Mẫu Á Châu"}
+  },
+  {
+    "text": "cty CP Mau Thien Phuc (DU LIEU MAU) gui thong tin: MST 0000000012-001 (chi nhánh Lâm Đồng). dia chi: 45 Mẫu Lộ, xã Mẫu Sơn, tỉnh Lâm Đồng. LH chị Lê Thị Mẫu (đại diện) 0912.000.222 ; mail: info@thienphuc.example. Số tài khoản sẽ gửi sau.",
+    "truth": {"company_name": "cty CP Mau Thien Phuc", "tax_code": "0000000012-001", "address": "45 Mẫu Lộ, xã Mẫu Sơn, tỉnh Lâm Đồng", "representative": "Lê Thị Mẫu", "phone": "0912000222", "email": "info@thienphuc.example", "bank_account": "", "bank_name": ""}
+  },
+  {
+    "text": "Công ty TNHH Mẫu Minh Long (DỮ LIỆU MẪU). MST: 000000013. Trụ sở: 8 Mẫu Đạo, phường Hải Châu, TP. Đà Nẵng. Giám đốc: bà Phạm Thị Mẫu. ĐT: +84 236 000 3333. Email: lienhe@minhlong.example. STK 1234567890 - Ngân hàng Mẫu Công Thương.",
+    "truth": {"company_name": "Công ty TNHH Mẫu Minh Long", "tax_code": "", "address": "8 Mẫu Đạo, phường Hải Châu, TP. Đà Nẵng", "representative": "Phạm Thị Mẫu", "phone": "+842360003333", "email": "lienhe@minhlong.example", "bank_account": "1234567890", "bank_name": "Ngân hàng Mẫu Công Thương"}
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Clean match, invoice uses the supplier's own names",
+    "po": {"number": "PO-2026-118", "supplier": "Công ty Mẫu Văn Phòng Phẩm An Bình (DỮ LIỆU MẪU)", "lines": [
+      {"code": "VPP-A4", "description": "Giấy A4 70gsm, ram 500 tờ", "qty": 50, "price": 72000},
+      {"code": "VPP-BUT", "description": "Bút bi xanh 0.5mm, hộp 20 cây", "qty": 10, "price": 65000},
+      {"code": "VPP-KEP", "description": "Kẹp giấy 32mm, hộp 100 cái", "qty": 20, "price": 12000}
+    ]},
+    "receipt": {"lines": [{"code": "VPP-A4", "qty": 50}, {"code": "VPP-BUT", "qty": 10}, {"code": "VPP-KEP", "qty": 20}]},
+    "invoice": {"number": "HD-00451", "vat_rate": 0.08, "total": 4849200, "lines": [
+      {"code": "", "description": "Giay in A4 70 - ram 500", "qty": 50, "price": 72000},
+      {"code": "VPP-BUT", "description": "But bi 0.5 xanh (hop 20)", "qty": 10, "price": 65000},
+      {"code": "", "description": "Ghim kẹp tài liệu 32 ly", "qty": 20, "price": 12000}
+    ]}
+  },
+  {
+    "name": "Short delivery: billed for more than arrived",
+    "po": {"number": "PO-2026-121", "supplier": "Công ty Mẫu Thực Phẩm Bình Minh (DỮ LIỆU MẪU)", "lines": [
+      {"code": "TP-GAO", "description": "Gạo thơm, bao 25kg", "qty": 40, "price": 520000},
+      {"code": "TP-DAU", "description": "Dầu ăn, can 5 lít", "qty": 30, "price": 230000}
+    ]},
+    "receipt": {"lines": [{"code": "TP-GAO", "qty": 36}, {"code": "TP-DAU", "qty": 30}]},
+    "invoice": {"number": "HD-01207", "vat_rate": 0.05, "total": 29085000, "lines": [
+      {"code": "TP-GAO", "description": "Gạo thơm bao 25kg", "qty": 40, "price": 520000},
+      {"code": "TP-DAU", "description": "Dầu ăn can 5L", "qty": 30, "price": 230000}
+    ]}
+  },
+  {
+    "name": "Price change and a line nobody ordered",
+    "po": {"number": "PO-2026-130", "supplier": "Công ty Mẫu Thiết Bị Điện Sao Mai (DỮ LIỆU MẪU)", "lines": [
+      {"code": "DT-BONG", "description": "Bóng đèn LED 9W, đui E27", "qty": 100, "price": 35000},
+      {"code": "DT-O", "description": "Ổ cắm 3 lỗ có dây 3m", "qty": 25, "price": 89000}
+    ]},
+    "receipt": {"lines": [{"code": "DT-BONG", "qty": 100}, {"code": "DT-O", "qty": 25}]},
+    "invoice": {"number": "HD-00988", "vat_rate": 0.08, "total": 6723000, "lines": [
+      {"code": "", "description": "Đèn LED bulb 9W E27 ánh sáng trắng", "qty": 100, "price": 38500},
+      {"code": "DT-O", "description": "Ổ cắm điện 3 lỗ dây 3m", "qty": 25, "price": 89000},
+      {"code": "", "description": "Phí vận chuyển", "qty": 1, "price": 150000}
+    ]}
+  }
+]
