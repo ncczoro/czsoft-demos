@@ -13,7 +13,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "check": "tsc",
-    "test": "node --test \"src/**/*.test.ts\" \"test/*.test.ts\"",
+    "test": "node --test --test-timeout=60000 \"src/**/*.test.ts\" \"test/*.test.ts\"",
     "measure": "node scripts/measure.ts",
     "smoke": "node scripts/smoke.ts",
     "posters": "node scripts/posters.ts",

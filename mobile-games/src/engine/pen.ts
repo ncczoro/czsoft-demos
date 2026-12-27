@@ -167,6 +167,16 @@ export class Pen {
     this.poly(path, color)
   }
 
+  /** Light that fades to nothing at `r`. The colour must be `#rrggbb`. */
+  glow(x: number, y: number, r: number, color: string): void {
+    const { c } = this
+    const light = c.createRadialGradient(x, y, 0, x, y, r)
+    light.addColorStop(0, color)
+    light.addColorStop(1, `${color}00`)
+    c.fillStyle = light
+    c.fillRect(x - r, y - r, r * 2, r * 2)
+  }
+
   heart(x: number, y: number, r: number, color: string): void {
     this.shape(color, (c) => {
       c.moveTo(x, y + r * 0.9)
