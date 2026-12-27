@@ -21,7 +21,7 @@ For any five dice the computer works out exactly which to keep, over every throw
 
 ## What the tests show
 
-- Playing by these sums scores 234 points on average; keeping random dice in six turns out of ten scores 148. A decision takes 3.5 ms on a laptop.
+- Playing by these sums scores 234 points on average; keeping random dice in six turns out of ten scores 148. A decision takes less than 5 ms on a laptop.
 
 ## In a full version
 

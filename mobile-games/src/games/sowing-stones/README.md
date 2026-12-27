@@ -20,7 +20,7 @@ The rules are those of tournaments, including the parts that most versions leave
 
 ## What the tests show
 
-- The hard computer took 100% of the points in 20 games against the easy one, and its slowest move took 47 ms on a laptop.
+- The hard computer took 100% of the points in 20 games against the easy one, and no move took it longer than 50 ms on a laptop.
 - No seed is ever lost, and every game ends.
 
 ## In a full version

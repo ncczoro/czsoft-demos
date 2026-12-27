@@ -238,8 +238,8 @@ export default define({
               p.frame(x, BAR + 4, w, 100, card.kind ? GLOW[card.kind] : '#ffffff', 2, 14)
               if (card.kind) lampAt(p, card.kind, x + 26, BAR + 38, 1, 0.95)
               else p.disc(x + 26, BAR + 32, 11, HUES[1]!)
-              p.text(card.label, x + 46, BAR + 26, 16, '#ffffff', { align: 'left', max: w - 52 })
-              p.text(card.note, x + 46, BAR + 46, 12.5, '#cfe0d8', { align: 'left', weight: 500, max: w - 50 })
+              p.text(card.label, x + 43, BAR + 26, 16, '#ffffff', { align: 'left', max: w - 47 })
+              p.text(card.note, x + 43, BAR + 46, 12.5, '#cfe0d8', { align: 'left', weight: 500, max: w - 46 })
               if (card.cost) {
                 p.circle(x + w / 2 - 19, BAR + 82, 7, '#ffd34d')
                 p.text(card.cost < 0 ? `+${-card.cost}` : card.cost, x + w / 2 - 7, BAR + 82, 17, '#ffe9a8', { align: 'left' })

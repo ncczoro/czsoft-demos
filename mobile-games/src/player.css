@@ -126,15 +126,19 @@
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   padding: 16px;
   overflow: auto;
   background: rgb(6 9 15 / 0.62);
 }
+/* On a small screen, or with large letters, the lines scroll and the buttons stay in view. */
 .czg-card {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
   width: min(100%, 320px);
+  max-height: 100%;
   padding: 24px;
   border: 1px solid var(--czg-line);
   border-radius: 20px;
@@ -150,7 +154,10 @@
 }
 .czg-lines {
   display: grid;
+  flex: 0 1 auto;
   gap: 6px;
+  min-height: 3em;
+  overflow: auto;
   color: #c9d0da;
   font-size: 16px;
 }
@@ -162,6 +169,7 @@
 }
 .czg-buttons {
   display: grid;
+  flex: none;
   gap: 8px;
 }
 .czg-button {
@@ -248,6 +256,19 @@
 }
 .czg-levels .czg-icon {
   border-color: var(--czg-line);
+}
+
+@media (max-height: 540px) {
+  .czg-card {
+    gap: 12px;
+    padding: 16px 18px;
+  }
+  .czg-card h2 {
+    font-size: 22px;
+  }
+  .czg-lines {
+    font-size: 15px;
+  }
 }
 
 /* A phone on its side: the bar moves to the left so the stage keeps its height. */

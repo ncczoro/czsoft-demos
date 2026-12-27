@@ -1,10 +1,12 @@
 /**
  * Plays every game in a real Chrome at phone size, in both languages: starts it, taps, drags and types,
  * pauses, resumes, turns the phone, closes. Fails on any error, an empty stage, a panel that does not fit,
- * and on words that run off the stage or are too small to read.
+ * and on words that run off the stage or are too small to read. Then once more with wide letters, because every
+ * system brings its own font.
  *   npm run build && npm run smoke            all games
  *   npm run smoke -- sudoku klondike          only these
  */
+import { availableParallelism } from 'node:os'
 import { Rng } from '../src/engine/rng.ts'
 import { PHONE, sleep, type Page, type Screen } from './chrome.ts'
 import { IDS, serve, share } from './site.ts'
@@ -18,9 +20,16 @@ const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' ', '
 
 /** Smallest letters on a common phone, in CSS pixels. */
 const SMALLEST = 11
+/** Among the widest letters a phone or computer may show. */
+const WIDE = 'Verdana, "DejaVu Sans", sans-serif'
 /** Notes every text that is drawn outside the stage or too small. Runs in the page, before the game. */
 const READ = `(() => {
   window.unread = new Set()
+  if (new URLSearchParams(location.search).has('wide')) {
+    const font = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font')
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', { ...font, set(v) { font.set.call(this, v.replace(/px .*/, 'px ${WIDE}')) } })
+    addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: '.czg.czg { font-family: ${WIDE} }' })))
+  }
   const fill = CanvasRenderingContext2D.prototype.fillText
   CanvasRenderingContext2D.prototype.fillText = function (text, x, y, max) {
     const wide = Math.min(this.measureText(text).width, max || Infinity)
@@ -38,10 +47,12 @@ const READ = `(() => {
 
 const server = await serve()
 const from = performance.now()
-const results = await share(jobs, Number(process.env.BROWSERS ?? 5), async ({ id, lang }, browser) => {
+const results = await share(jobs, Number(process.env.BROWSERS ?? availableParallelism()), async ({ id, lang }, browser) => {
   const page = await browser.page(PHONE)
   try {
     await play(page, id, lang)
+    await page.screen(PHONE)
+    await play(page, id, lang, true)
     return page.errors.length ? `${id} (${lang}): ${page.errors[0]}` : ''
   } catch (error) {
     return `${id} (${lang}): ${(error as Error).message}${page.errors.length ? `\n  ${page.errors[0]}` : ''}`
@@ -55,17 +66,17 @@ for (const line of failed) console.error(`✖ ${line}`)
 console.log(`${jobs.length - failed.length} of ${jobs.length} runs passed (${ids.length} games, two languages) in ${((performance.now() - from) / 1000).toFixed(0)} s`)
 process.exitCode = failed.length ? 1 : 0
 
-async function play(page: Page, id: string, lang: string): Promise<void> {
+async function play(page: Page, id: string, lang: string, wide = false): Promise<void> {
   const rng = new Rng(id.length * 7 + lang.length)
-  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: READ })
-  await page.goto(`${server.url}play.html?g=${id}&lang=${lang}&seed=5`)
+  if (!wide) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: READ })
+  await page.goto(`${server.url}play.html?g=${id}&lang=${lang}&seed=5${wide ? '&wide' : ''}`)
   await page.until('window.mounted && document.querySelector(".czg-button.main")')
   // The opening panel must fit the smallest phone, with its button in view.
   for (const screen of [SMALL, PHONE]) {
     await page.screen(screen)
     await sleep(40)
     const button = await box(page, '.czg-button.main')
-    if (button.y < 0 || button.y + button.h > screen.height || button.x < 0 || button.x + button.w > screen.width) throw new Error(`the start button is outside a ${screen.width} × ${screen.height} screen`)
+    if (button.y < 0 || button.y + button.h > screen.height || button.x < 0 || button.x + button.w > screen.width) throw new Error(`the start button is outside a ${screen.width} × ${screen.height} screen${wide ? ' (wide letters)' : ''}`)
     if (button.h < 44) throw new Error(`the start button is ${button.h} px high`)
   }
   await press(page, '.czg-button.main')
@@ -95,7 +106,8 @@ async function play(page: Page, id: string, lang: string): Promise<void> {
   })()`)
   if (colours < 6) throw new Error(`the stage shows only ${colours} colours`)
   const unread = await page.eval<string[]>('[...unread]')
-  if (unread.length) throw new Error(unread.join('; '))
+  if (unread.length) throw new Error(`${unread.join('; ')}${wide ? ' (wide letters)' : ''}`)
+  if (wide) return
   // Some games are over by now; the others pause and go on.
   if (await page.eval('!document.querySelector(".czg-panel")')) {
     await page.eval('document.querySelector(".czg canvas").focus()')

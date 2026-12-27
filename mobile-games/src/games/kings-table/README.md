@@ -21,7 +21,7 @@ This is brandubh, the small Irish form of the Norse king's table, on seven by se
 
 ## What the tests show
 
-- The hard computer took 94% of the points in 16 games against the easy one, and its slowest move took 37 ms on a laptop.
+- The hard computer took 94% of the points in 16 games against the easy one, and no move took it longer than 50 ms on a laptop.
 - Between equal computers the king won 11 of 14 games, so the defender has the easier side.
 
 ## In a full version

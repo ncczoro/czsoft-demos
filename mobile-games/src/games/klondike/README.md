@@ -22,7 +22,7 @@ Dealing at random leaves some games that nobody can win. Here a solver plays eac
 ## What the tests show
 
 - All 60 deals in the tests were won: each solution was played out under the real rules.
-- The slowest deal took 136 ms on a laptop, solving included.
+- No deal took longer than 0.2 seconds on a laptop, solving included.
 
 ## In a full version
 

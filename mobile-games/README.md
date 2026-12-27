@@ -71,10 +71,11 @@ Make `src/games/<id>/` with `rules.ts`, `rules.test.ts` (with a `fact(...)` line
 Apple M2, Node 24, Chrome, 28 December 2026 (`npm run measure`; every number is in
 [`measurements.json`](measurements.json)).
 
-- **Download**: 10.9 to 17.4 KB per game with the engine and styles, gzipped.
-- **Work per frame**: at most 2.8 ms on the main thread (95th percentile) with the processor slowed four times. A frame
-  at 60 per second has 16.7 ms. The graphics chip's part is not included.
-- **Smoke test**: 100 of 100 runs pass, fifty games in two languages, at 320 × 480, 740 × 340 and 1280 × 800.
+- **Download**: 11 to 17.5 KB per game with the engine and styles, gzipped.
+- **Work per frame**: under 3 ms on the main thread (95th percentile) with the processor slowed four times. A frame at
+  60 per second has 16.7 ms. The graphics chip's part is not included.
+- **Smoke test**: 100 of 100 runs pass: fifty games in two languages, at 320 × 480, 740 × 340 and 1280 × 800, with the
+  system's letters and with wide ones.
 
 ## Not included
 

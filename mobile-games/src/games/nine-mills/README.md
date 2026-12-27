@@ -21,7 +21,7 @@ A game has three parts with rules of their own: placing, moving, and jumping onc
 
 ## What the tests show
 
-- The hard computer took 100% of the points in 12 games against the easy one, and its slowest move took 33 ms on a laptop.
+- The hard computer took 100% of the points in 12 games against the easy one, and no move took it longer than 50 ms on a laptop.
 - Games always end, and pieces never appear from nowhere.
 
 ## In a full version

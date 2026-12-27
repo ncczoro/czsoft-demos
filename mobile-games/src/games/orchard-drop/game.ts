@@ -132,9 +132,9 @@ export default define({
           drawFruit(p, s.now, x, LINE - 60, 0)
         }
         for (const f of s.fruit) drawFruit(p, f.kind, f.x, f.y, f.turn, f.age < 8 ? 0.8 + f.age * 0.025 : 1)
-        p.rect(292, 8, 60, 66, 'rgb(20 45 30 / 0.55)', 14)
-        p.text(t.next, 322, 21, 12, '#ffffff', { weight: 600, max: 52 })
-        drawFruit(p, s.next, 322, 50, 0, 14 / RADII[s.next]!)
+        p.rect(280, 8, 72, 66, 'rgb(20 45 30 / 0.55)', 14)
+        p.text(t.next, 316, 21, 12, '#ffffff', { weight: 600, max: 66 })
+        drawFruit(p, s.next, 316, 50, 0, 14 / RADII[s.next]!)
         if (near) p.fade(near * 0.25, () => p.rect(0, 0, W, H, '#d8344c'))
       },
     }

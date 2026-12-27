@@ -19,7 +19,7 @@ The board is taller than it is wide, so the squares are large enough for a thumb
 
 ## What the tests show
 
-- The hard computer took 93% of the points in 14 games against the easy one, and its slowest move took 22 ms on a laptop.
+- The hard computer took 93% of the points in 14 games against the easy one, and no move took it longer than 50 ms on a laptop.
 - It finishes a row of four when it can and always stops one.
 
 ## In a full version
