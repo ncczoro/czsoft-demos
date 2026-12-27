@@ -2,9 +2,9 @@
 
 <img src="../../../posters/en/flag-quiz.webp" width="270" alt="Flag Quiz on a phone screen">
 
-Whose flag is it? The one that looks most like it is among the answers, so you learn the difference. Sixty seconds, or no clock.
+Whose flag is it? Most questions also offer the flag it is easily mixed up with, so you learn the difference. Sixty seconds, or no clock.
 
-Đây là cờ nước nào? Lá cờ giống nó nhất luôn nằm trong các đáp án, để bạn học được chỗ khác nhau. Chơi 60 giây, hoặc không tính giờ.
+Đây là cờ nước nào? Phần lớn câu hỏi có cả lá cờ dễ nhầm với đáp án, để bạn học được chỗ khác nhau. Chơi 60 giây, hoặc không tính giờ.
 
 Play it with `npm run dev` in `mobile-games`, then open
 `http://localhost:5173/play.html?g=flag-quiz` (add `&lang=vi` for Vietnamese).
