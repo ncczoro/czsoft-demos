@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+  background: #0b0f17;
+  color: #e9edf3;
+  font: 17px/1.6 system-ui, sans-serif;
+}
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+a {
+  color: #2bd42b;
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+li a {
+  display: grid;
+  min-height: 3.5rem;
+  place-items: center;
+  border: 1px solid #ffffff2e;
+  border-radius: 12px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}

@@ -1,0 +1,271 @@
+/* The player around every game. Always dark, like the games; colours are the CZsoft night palette. */
+.czg {
+  --czg-ink: #e9edf3;
+  --czg-muted: #a6aebb;
+  --czg-accent: #2bd42b;
+  --czg-accent-ink: #031203;
+  --czg-line: rgb(255 255 255 / 0.18);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--czg-stage, #0b111b);
+  color: var(--czg-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+.czg *,
+.czg *::before,
+.czg *::after {
+  box-sizing: border-box;
+}
+
+.czg-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px max(6px, env(safe-area-inset-right)) 4px max(6px, env(safe-area-inset-left));
+  background: #0b0f17;
+}
+.czg-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--czg-ink);
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.czg-icon:hover:not(:disabled) {
+  border-color: var(--czg-line);
+}
+.czg-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.czg-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.czg-hud {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+}
+.czg-hud div {
+  min-width: 0;
+  text-align: center;
+}
+.czg-hud dt {
+  overflow: hidden;
+  color: var(--czg-muted);
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.czg-hud dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.czg-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+}
+.czg-stage canvas {
+  display: block;
+  touch-action: none;
+}
+.czg-stage canvas:focus-visible {
+  outline: none;
+}
+.czg.keys .czg-stage canvas:focus {
+  outline: 2px solid var(--czg-accent);
+  outline-offset: -2px;
+}
+.czg-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.czg-panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: auto;
+  background: rgb(6 9 15 / 0.62);
+}
+.czg-card {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 320px);
+  padding: 24px;
+  border: 1px solid var(--czg-line);
+  border-radius: 20px;
+  background: #0f1520;
+  text-align: center;
+}
+.czg-card h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.czg-lines {
+  display: grid;
+  gap: 6px;
+  color: #c9d0da;
+  font-size: 16px;
+}
+.czg-lines:empty {
+  display: none;
+}
+.czg-lines p {
+  margin: 0;
+}
+.czg-buttons {
+  display: grid;
+  gap: 8px;
+}
+.czg-button {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 1px solid var(--czg-line);
+  border-radius: 12px;
+  background: none;
+  color: var(--czg-ink);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.czg-button:hover {
+  border-color: var(--czg-muted);
+}
+.czg-button.main {
+  border-color: transparent;
+  background: var(--czg-accent);
+  color: var(--czg-accent-ink);
+}
+.czg-button.main:hover {
+  background: #4ee04e;
+}
+.czg :focus-visible {
+  outline: 3px solid var(--czg-accent);
+  outline-offset: 2px;
+}
+.czg-options {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--czg-line);
+  border-radius: 12px;
+}
+.czg-options label {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.czg-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.czg-options span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  color: #c9d0da;
+  font-size: 15px;
+  line-height: 1.15;
+}
+.czg-options input:checked + span {
+  background: rgb(43 212 43 / 0.16);
+  box-shadow: inset 0 0 0 1.5px var(--czg-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.czg-options input:focus-visible + span {
+  outline: 3px solid var(--czg-accent);
+  outline-offset: 2px;
+}
+.czg-levels {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.czg-levels output {
+  min-width: 7em;
+  font-size: 18px;
+  font-weight: 600;
+}
+.czg-levels .czg-icon {
+  border-color: var(--czg-line);
+}
+
+/* A phone on its side: the bar moves to the left so the stage keeps its height. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .czg {
+    flex-direction: row;
+  }
+  .czg-bar {
+    flex-direction: column;
+    width: 72px;
+    padding: 6px 4px 6px max(4px, env(safe-area-inset-left));
+  }
+  .czg-hud {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .czg-card {
+    padding: 14px 20px;
+    gap: 10px;
+  }
+}
