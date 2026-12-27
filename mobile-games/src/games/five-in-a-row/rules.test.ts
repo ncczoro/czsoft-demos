@@ -4,6 +4,7 @@ import { Rng } from '../../engine/rng.ts'
 import { match } from '../../shared/match.ts'
 import { think } from '../../shared/search.ts'
 import { COLS, LINES, ROWS, rules, set as board, start } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('there are 188 runs of five on a 9 by 11 board', () => {
   assert.equal(LINES.length, 5 * 11 + 9 * 7 + 5 * 7 * 2)
@@ -41,6 +42,6 @@ test('the computer finishes a four and stops one', () => {
 
 test('hard beats easy', () => {
   const { points, slowest } = match(rules, start, 2600, 12, 14, 0.25)
-  console.log(`hard against easy: ${(points * 100).toFixed(0)}% of the points, slowest move ${slowest.toFixed(0)} ms`)
+  fact(`hard against easy: ${(points * 100).toFixed(0)}% of the points, slowest move ${slowest.toFixed(0)} ms`)
   assert.ok(points >= 0.8, `${points}`)
 })

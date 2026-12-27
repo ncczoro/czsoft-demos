@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { around } from '../../engine/grid.ts'
 import { clashes, done, make, solve, STAR } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('levels 1 to 40 have exactly one answer', () => {
   for (let level = 1; level <= 40; level++) {
@@ -11,6 +12,7 @@ test('levels 1 to 40 have exactly one answer', () => {
     p.answer.forEach((x, y) => (marks[y * p.n + x] = STAR))
     assert.ok(done(p, marks))
   }
+  fact(`40 levels from ${make(1).n} × ${make(1).n} to ${make(40).n} × ${make(40).n}, each with exactly one answer`)
 })
 
 test('every room is one connected piece with one star', () => {

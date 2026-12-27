@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { check, daily, known, LENGTH, plain } from './rules.ts'
 import { WORDS } from './words.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('a letter is marked no more often than the word has it', () => {
   assert.deepEqual(check('APPLE', 'PAPER'), [1, 1, 2, 1, 0])
@@ -16,6 +17,7 @@ test('every answer has five letters A to Z once accents and spaces are taken awa
     assert.equal(new Set(typed).size, typed.length)
   }
   assert.equal(plain('đá quý'), 'DAQUY')
+  fact(`${WORDS.en.length} English and ${WORDS.vi.length} Vietnamese answers`)
 })
 
 test('the daily word does not repeat until the whole list has been used', () => {

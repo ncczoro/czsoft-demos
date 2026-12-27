@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { CHANCE, choose, HOME, moves, pass, play, start, throwDice, winner, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 type Mind = (s: State, rng: Rng) => number
 function game(seed: number, minds: [Mind, Mind]): { winner: 0 | 1; throws: number } {
@@ -42,7 +43,7 @@ test('every game ends, and hard beats easy although luck has its say', () => {
     throws += g.throws
     if (g.winner === (first ? 0 : 1)) won++
   }
-  console.log(`hard won ${won} of 200, ${Math.round(throws / 200)} throws a game`)
+  fact(`hard won ${won} of 200, ${Math.round(throws / 200)} throws a game`)
   assert.ok(won >= 130, `${won}`)
 })
 

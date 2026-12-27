@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { build, call, canBuild, COLS, LIGHTS, power, range, ROWS, sell, start, step, TOP, upgrade, upgradeCost, WAVES, type Light, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 const covered = (s: State, cell: number, kind: Light, level = 1) =>
   s.path.filter((p) => Math.hypot((p % COLS) - (cell % COLS), Math.floor(p / COLS) - Math.floor(cell / COLS)) <= range({ kind, level })).length
@@ -59,7 +60,7 @@ test('each way is a line of neighbours inside the map that never crosses itself'
 test('levels 1 to 9 can be won by sensible building, and none of them without it', () => {
   const built = Array.from({ length: 9 }, (_, i) => play(i + 1, shop))
   const idle = Array.from({ length: 9 }, (_, i) => play(i + 1, () => {}))
-  console.log(`lives left with lamps: ${built.map((s) => s.lives)}; waves reached without: ${idle.map((s) => s.wave)}`)
+  fact(`lives left with lamps: ${built.map((s) => s.lives)}; waves reached without: ${idle.map((s) => s.wave)}`)
   assert.ok(built.every((s) => s.lives > 0), `${built.map((s) => s.lives)}`)
   assert.ok(built.some((s) => s.lives < 10), 'and it is not a walk in the park')
   assert.ok(idle.every((s) => s.lives === 0 && s.wave <= 3))

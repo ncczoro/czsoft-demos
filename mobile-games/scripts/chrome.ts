@@ -27,6 +27,8 @@ export const PHONE: Screen = { width: 390, height: 720, scale: 2, mobile: true }
 type Message = Record<string, any>
 
 export class Page {
+  /** Closes the tab. */
+  close: () => Promise<void> = async () => {}
   /** Exceptions and console errors since the last `goto`. */
   errors: string[] = []
   private socket: WebSocket
@@ -38,17 +40,18 @@ export class Page {
   constructor(socket: WebSocket, session: string) {
     this.socket = socket
     this.session = session
-    socket.addEventListener('message', (event) => {
-      const m = JSON.parse(String(event.data)) as Message
-      if (m.id && this.waiting.has(m.id)) {
-        this.waiting.get(m.id)!(m)
-        this.waiting.delete(m.id)
-      } else if (m.sessionId === session) {
-        if (m.method === 'Runtime.exceptionThrown') this.errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text)
-        if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') this.errors.push(m.params.args.map((a: Message) => a.value ?? a.description).join(' '))
-        for (const listen of this.listeners) listen(m)
-      }
-    })
+  }
+
+  /** Takes a message meant for this page. */
+  receive(m: Message): void {
+    if (m.id) {
+      this.waiting.get(m.id)?.(m)
+      this.waiting.delete(m.id)
+      return
+    }
+    if (m.method === 'Runtime.exceptionThrown') this.errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text)
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') this.errors.push(m.params.args.map((a: Message) => a.value ?? a.description).join(' '))
+    for (const listen of this.listeners) listen(m)
   }
 
   /** Sends a command. It fails after `ms` without an answer, so a stuck page cannot hang a script. */
@@ -168,19 +171,20 @@ export async function launch(): Promise<Browser> {
     socket.addEventListener('open', resolve)
     socket.addEventListener('error', reject)
   })
-  // Ids of browser-level commands are negative so they never clash with a page's.
-  let next = -1
+  const pages = new Map<string, Page>()
+  const waiting = new Map<number, (m: Message) => void>()
+  let next = 1
+  // One listener for everything: a message belongs to a page, or answers a command to the browser itself.
+  socket.addEventListener('message', (event) => {
+    const m = JSON.parse(String(event.data)) as Message
+    if (m.sessionId) return pages.get(m.sessionId)?.receive(m)
+    waiting.get(m.id)?.(m)
+    waiting.delete(m.id)
+  })
   const send = (method: string, params: Message) =>
     new Promise<Message>((resolve, reject) => {
-      const id = next--
-      const listen = (event: MessageEvent) => {
-        const m = JSON.parse(String(event.data)) as Message
-        if (m.id !== id) return
-        socket.removeEventListener('message', listen)
-        if (m.error) reject(new Error(m.error.message))
-        else resolve(m.result)
-      }
-      socket.addEventListener('message', listen)
+      const id = next++
+      waiting.set(id, (m) => (m.error ? reject(new Error(m.error.message)) : resolve(m.result)))
       socket.send(JSON.stringify({ id, method, params }))
     })
 
@@ -189,6 +193,11 @@ export async function launch(): Promise<Browser> {
       const { targetId } = await send('Target.createTarget', { url: 'about:blank' })
       const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })
       const page = new Page(socket, sessionId)
+      pages.set(sessionId, page)
+      page.close = async () => {
+        await send('Target.closeTarget', { targetId })
+        pages.delete(sessionId)
+      }
       await page.send('Page.enable')
       await page.send('Runtime.enable')
       await page.screen(screen)
@@ -196,8 +205,11 @@ export async function launch(): Promise<Browser> {
     },
     async close() {
       const gone = new Promise((resolve) => chrome.once('exit', resolve))
+      socket.close()
       chrome.kill()
       await gone
+      // Helper processes of Chrome may outlive it and hold this pipe open; Node would wait for them.
+      chrome.stderr!.destroy()
       rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
     },
   }

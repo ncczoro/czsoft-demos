@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { bestBox, BONUS, BOXES, over, plan, points, roll, start, total, write, type Box } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('each box counts what it should', () => {
   const cases: [number[], Box, number][] = [
@@ -52,7 +53,7 @@ test('the computer plays well: 220 points and more on average, less when it slip
   const good = mean(0, 40)
   const each = (performance.now() - from) / 40 / 26
   const weak = mean(0.6, 40)
-  console.log(`mean score ${good.toFixed(0)}, slipping ${weak.toFixed(0)}, ${each.toFixed(1)} ms a decision`)
+  fact(`mean score ${good.toFixed(0)}, slipping ${weak.toFixed(0)}, ${each.toFixed(1)} ms a decision`)
   assert.ok(good > 215, `${good}`)
   assert.ok(weak < good - 20)
 })

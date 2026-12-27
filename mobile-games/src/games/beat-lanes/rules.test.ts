@@ -3,6 +3,7 @@ import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { accuracy, over, press, start, step, WINDOWS, type State } from './rules.ts'
 import { read, SONGS } from './songs.ts'
+import { fact } from '../../shared/fact.ts'
 
 function play(s: State, fingers: (s: State) => number[]): State {
   while (!over(s)) {
@@ -38,13 +39,13 @@ test('two thumbs can keep up: never more than six notes in a second, songs last 
     let most = 0
     for (const n of notes) most = Math.max(most, notes.filter((m) => m.time >= n.time && m.time < n.time + 1).length)
     const lanes = [0, 1, 2, 3].map((l) => notes.filter((n) => n.lane === l).length)
-    lines.push(`${song.en}: ${notes.length} notes, ${length.toFixed(0)} s, at most ${most} a second, lanes ${lanes}`)
+    lines.push(`${song.en} ${notes.length} notes in ${length.toFixed(0)} s, at most ${most} a second`)
     assert.ok(most <= 6, `${song.en}: ${most}`)
     assert.ok(length > 20 && length < 42, `${song.en}: ${length}`)
     assert.ok(Math.min(...lanes) >= notes.length * 0.1, `${song.en}: ${lanes}`)
     notes.forEach((n, i) => i && n.lane === notes[i - 1]!.lane && assert.equal(n.midi, notes[i - 1]!.midi))
   }
-  console.log(lines.join('\n'))
+  fact(lines.join('; '))
 })
 
 test('the nearer to the beat, the better the mark', () => {

@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { launch, left, start, step, width } from './rules.ts'
+import { fact, span } from '../../shared/fact.ts'
 
 test('levels 1 to 12 can be cleared by keeping the paddle under the ball: the ball never gets stuck', () => {
+  const seconds: number[] = []
   for (let level = 1; level <= 12; level++) {
     const rng = new Rng(level)
     const s = start(level)
@@ -18,7 +20,9 @@ test('levels 1 to 12 can be cleared by keeping the paddle under the ball: the ba
       steps++
     }
     assert.equal(left(s), 0, `level ${level}: ${left(s)} left after ${Math.round(steps / 60)} s, ${s.lives} lives`)
+    seconds.push(Math.round(steps / 60))
   }
+  fact(`12 levels cleared without losing a ball, in ${span(seconds)} s each`)
 })
 
 test('a ball that is missed costs a life and waits on the paddle again', () => {

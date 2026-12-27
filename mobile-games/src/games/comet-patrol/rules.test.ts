@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { RADIUS, start, steer, step, wave, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Looks two thirds of a second ahead and goes to the safest place within reach, under a target if it can. */
 function fly(s: State): void {
@@ -41,7 +42,7 @@ function flight(seed: number, pilot: (s: State) => void): State {
 test('a pilot who dodges gets past the first big one; one who stays put does not', () => {
   const moved = Array.from({ length: 10 }, (_, i) => flight(i + 1, fly).wave)
   const still = Array.from({ length: 10 }, (_, i) => flight(i + 1, () => {}).wave)
-  console.log(`waves reached: moving ${moved}; still ${still}`)
+  fact(`waves reached: moving ${moved}; still ${still}`)
   assert.ok(moved.filter((w) => w > 4).length >= 7, `${moved}`)
   assert.ok(still.every((w) => w <= 5), `${still}`)
 })

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { aim, B, EASY, HARD, L, MALLET, MID, mind, PUCK, R, start, step, T, think, winner, type Skill } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 function play(seed: number, skills: [Skill, Skill]): { side: 0 | 1 | null; seconds: number; score: [number, number] } {
   const rng = new Rng(seed)
@@ -24,7 +25,7 @@ test('the hard computer beats the easy one, from either end', () => {
     if (g.side === strong) won++
     seconds += g.seconds
   }
-  console.log(`hard won ${won} of 20, a match takes ${(seconds / 20).toFixed(0)} s`)
+  fact(`hard won ${won} of 20, a match takes ${(seconds / 20).toFixed(0)} s`)
   assert.ok(won >= 17, `${won}`)
   assert.ok(seconds / 20 < 180)
 })

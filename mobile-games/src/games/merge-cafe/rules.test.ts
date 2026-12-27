@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { brew, drop, hope, serve, start, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('two of a kind merge, different items swap, and the top rank does not merge', () => {
   const s = start(1)
@@ -57,6 +58,7 @@ test('every day can be finished: the beans always cover the orders, even without
       assert.ok(s.board.filter(Boolean).length < 25)
     }
   }
+  fact('1,000 days worked (days 1 to 40, 25 times each), every guest served')
 })
 
 test('the day ends early only when no order can be filled any more', () => {

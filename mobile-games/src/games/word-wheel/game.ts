@@ -88,16 +88,17 @@ export default define({
 
     /** The board: words in one or two columns, each piece in its own box. */
     const split = s.words.length > 5 ? Math.ceil(s.words.length / 2) : s.words.length
-    const boxW = lang === 'en' ? 25 : 66
+    const boxW = lang === 'en' ? 24 : 66
+    const apart = boxW + 2
     const tile = (w: number, i: number): [number, number] => {
       const col = Math.floor(w / split)
       const row = w % split
       const step = Math.min(44, 262 / split)
-      const left = s.words.length > split ? 20 + col * 172 : (W - (s.words[w]!.length * (boxW + 3) - 3)) / 2
-      return [left + i * (boxW + 3) + boxW / 2, 46 + row * step + step / 2]
+      const left = s.words.length > split ? 19 + col * 168 : (W - (s.words[w]!.length * apart - 2)) / 2
+      return [left + i * apart + boxW / 2, 46 + row * step + step / 2]
     }
     const buttons = new Buttons()
-      .add(word(lang, 'hint'), 14, 582, 92, () => {
+      .add(word(lang, 'hint'), 10, 588, 80, () => {
         // Shows the first hidden piece of the next word.
         const w = s.found.indexOf(false)
         const seen = shown.get(w) ?? 0

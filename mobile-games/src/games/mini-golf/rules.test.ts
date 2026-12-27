@@ -3,6 +3,7 @@ import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { HOLES } from './holes.ts'
 import { BALL, hole, holed, inPond, LIMIT, next, powerFor, reach, shoot, start, step, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 const within = (x: number, y: number, shape: readonly number[]): boolean => {
   let odd = false
@@ -66,7 +67,7 @@ function solve(n: number): number | null {
 
 test('each of the nine holes can be finished within par', () => {
   const best = HOLES.map((_, n) => solve(n))
-  console.log(`strokes found: ${best.join(' ')}, par: ${HOLES.map((h) => h.par).join(' ')}`)
+  fact(`strokes found: ${best.join(' ')}, par: ${HOLES.map((h) => h.par).join(' ')}`)
   best.forEach((strokes, n) => assert.ok(strokes !== null, `hole ${n + 1}`))
 })
 

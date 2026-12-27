@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { ask, levelOf } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Works the question out from its text alone, the way a player would. */
 function solve(text: string): number {
@@ -26,6 +27,7 @@ test('20,000 questions: the answer is right, whole, and there exactly once among
     assert.equal(q.choices[q.at], q.answer)
     assert.ok(q.choices.every((n) => n >= 0))
   }
+  fact('20,000 questions worked out again from their text; every answer right and offered once')
 })
 
 test('numbers grow with the player, and the same question never comes twice in a row', () => {

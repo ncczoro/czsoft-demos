@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { done, GIVEN, make, sees, solve, write } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('every puzzle has exactly one solution at every difficulty', () => {
+  const shown: string[] = []
   for (let difficulty = 0; difficulty < 3; difficulty++) {
     for (let seed = 1; seed <= 12; seed++) {
       const s = make(difficulty, new Rng(seed))
@@ -14,7 +16,9 @@ test('every puzzle has exactly one solution at every difficulty', () => {
       assert.deepEqual(found[0], s.answer)
       for (let a = 0; a < 81; a++) for (let b = 0; b < a; b++) if (sees(a, b)) assert.notEqual(s.answer[a], s.answer[b])
     }
+    shown.push(String(GIVEN[difficulty]))
   }
+  fact(`36 puzzles with about ${shown.join(', ')} digits given, each with exactly one solution`)
 })
 
 test('the solver finds more than one solution when there is one, and none for a broken grid', () => {

@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { start, stationsAt, step, toggle, wayTo, where } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('every train can be brought home on levels 1 to 40, with at most three taps a second', () => {
+  let trains = 0
   for (let level = 1; level <= 40; level++) {
     const rng = new Rng(level)
     const s = start(level, rng)
@@ -27,7 +29,9 @@ test('every train can be brought home on levels 1 to 40, with at most three taps
     }
     assert.equal(s.wrong, 0, `level ${level}`)
     assert.equal(s.home, s.total)
+    trains += s.home
   }
+  fact(`all ${trains} trains of levels 1 to 40 brought home with at most three taps a second`)
 })
 
 test('leaving the switches alone loses', () => {

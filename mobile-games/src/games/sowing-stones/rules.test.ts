@@ -3,6 +3,7 @@ import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { match } from '../../shared/match.ts'
 import { rules, sow, start, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 const board = (houses: number[], turn: 0 | 1 = 0): State => ({ houses, store: [0, 0], turn, quiet: 0 })
 
@@ -41,6 +42,6 @@ test('taking everything is not allowed, and a side with nothing must be fed', ()
 
 test('hard beats easy', () => {
   const { points, slowest } = match(rules, start, 9000, 60, 20, 0.25)
-  console.log(`hard against easy: ${points * 100}% of the points, slowest move ${slowest.toFixed(0)} ms`)
+  fact(`hard against easy: ${points * 100}% of the points, slowest move ${slowest.toFixed(0)} ms`)
   assert.ok(points >= 0.8, `${points}`)
 })

@@ -2,10 +2,12 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PICTURES } from './pictures.ts'
 import { clue, column, deduce, done, N, row, solve, target } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('clues count the filled runs of a line', () => {
   assert.deepEqual(clue([1, 1, 0, 1, 0, 0, 1, 1, 1, 0]), [2, 1, 3])
   assert.deepEqual(clue(Array(10).fill(0)), [0])
+  fact(`${PICTURES.length} pictures, each solved line by line without a guess`)
 })
 
 test('a run longer than half the line fixes its middle', () => {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { DRIFT, GRAVITY, grow, JUMP, start, step, STEP_UP, type Cloud, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('every step up can be made from anywhere on the screen, by the numbers', () => {
   const rise = JUMP ** 2 / (2 * GRAVITY)
@@ -48,6 +49,7 @@ test('a climber who picks the next cloud goes 2000 m up on every one of 12 ways'
     }
     assert.equal(s.over, false, `way ${seed} at ${Math.round(s.top)}`)
   }
+  fact('12 ways climbed to 2000 m without a fall')
 })
 
 test('a thin cloud holds once', () => {

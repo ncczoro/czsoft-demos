@@ -4,6 +4,7 @@ import { Pen } from '../../engine/index.ts'
 import { Rng } from '../../engine/rng.ts'
 import { FLAGS, type Flag } from './flags.ts'
 import { ask } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Draws a flag on a recorder and returns the calls as text. */
 function trace(flag: Flag): string {
@@ -22,6 +23,7 @@ test('names are unique, look-alikes exist, and no two flags are drawn the same',
   assert.equal(new Set(FLAGS.map(trace)).size, FLAGS.length)
   for (const f of FLAGS) if (f.like) assert.ok(FLAGS.some((o) => o.en === f.like), `${f.en} → ${f.like}`)
   assert.ok(FLAGS.length >= 50)
+  fact(`${FLAGS.length} flags drawn in code; ${FLAGS.filter((f) => f.like).length} of them always meet their look-alike`)
 })
 
 test('every question has four different flags and contains the look-alike', () => {

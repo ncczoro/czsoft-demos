@@ -1,4 +1,4 @@
-import { approach, Buttons, Carry, define, H, HUES, Rng, W, word, type Pen } from '../../engine/index.ts'
+import { approach, Buttons, Carry, clamp, define, H, HUES, Rng, W, word, type Pen } from '../../engine/index.ts'
 import { buy, canJoin, fight, levelOf, LINE, LIVES, nextRound, PRICE, reroll, rival, ROUNDS, sell, shift, start, type Animal, type Fighter, type Frame, type Kind } from './rules.ts'
 
 const SLOT = 66
@@ -361,7 +361,7 @@ export default define({
         for (let i = 0; i < 3; i++) p.disc(W / 2 - 40 + i * 13, 502, 8, { face: '#ffd34d', edge: '#b97a10', light: '#fff1b8' })
         p.text(`= 1 ${lang === 'vi' ? 'con vật' : 'animal'}`, W / 2 + 6, 502, 15, '#1f3d33', { align: 'left' })
         buttons.draw(p)
-        if (carry.dragging) beast(p, animal(carry.from)!, carry.x, carry.y - 10, 1.12)
+        if (carry.dragging) beast(p, animal(carry.from)!, clamp(carry.x, 34, W - 34), carry.y - 10, 1.12)
       },
     }
   },

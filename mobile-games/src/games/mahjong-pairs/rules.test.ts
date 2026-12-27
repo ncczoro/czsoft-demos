@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { deal, isFree, layout, left, pairs, start, take } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('every board can be cleared: 300 deals are played out in their own order', () => {
   for (let seed = 1; seed <= 300; seed++) {
@@ -40,6 +41,7 @@ test('a new deal in the middle of a game can be cleared too', () => {
     }
   }
   assert.ok(again > 5)
+  fact(`300 of 300 deals cleared; ${again} new deals in the middle of a game cleared too`)
 })
 
 test('a tile between two others, or under one, is not free', () => {

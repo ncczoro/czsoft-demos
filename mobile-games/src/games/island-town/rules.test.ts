@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { best, build, canBuild, DECK, done, HAND, SIZE, start, worth, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 function finish(s: State, choose: (s: State) => { i: number; cell: number }): number {
   let built = 0
@@ -26,6 +27,7 @@ test('the target can be reached on 300 islands; placing at random reaches it alm
     if (finish(r, (x) => ({ i: rng.int(x.hand.length), cell: rng.pick(x.land.flatMap((_, c) => (canBuild(x, c) ? [c] : []))) })) >= r.target) lucky++
   }
   assert.ok(lucky <= 3, `${lucky} of 300`)
+  fact(`the best place each time reached the target on 300 of 300 islands, random places on ${lucky}`)
 })
 
 test('an island is one piece of land', () => {

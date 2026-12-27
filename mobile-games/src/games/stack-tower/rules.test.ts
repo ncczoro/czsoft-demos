@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { drop, FIRST, start, step } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('what hangs over is cut off, exactly', () => {
   const s = start()
@@ -27,6 +28,7 @@ test('a miss ends the game, a near-perfect drop costs nothing', () => {
 
 test('the floor stays on screen, and never gets wider without three perfect drops in a row', () => {
   const rng = new Rng(8)
+  let floors = 0
   for (let run = 0; run < 200; run++) {
     const s = start()
     while (!s.over && s.score < 80) {
@@ -38,5 +40,7 @@ test('the floor stays on screen, and never gets wider without three perfect drop
       const d = drop(s, rng)
       if (d && !d.grew) assert.ok(s.w <= before)
     }
+    floors += s.score
   }
+  fact(`200 towers built with random taps: ${(floors / 200).toFixed(1)} floors on average`)
 })

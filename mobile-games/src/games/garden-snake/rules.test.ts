@@ -3,6 +3,7 @@ import test from 'node:test'
 import type { Dir } from '../../engine/index.ts'
 import { Rng } from '../../engine/rng.ts'
 import { ahead, COLS, ROWS, start, step, turn, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 const DIRS: Dir[] = ['up', 'right', 'down', 'left']
 
@@ -25,6 +26,7 @@ function steer(s: State): void {
 }
 
 test('a careful player grows past 40 cells, and food never lands on the caterpillar', () => {
+  const lengths: number[] = []
   for (const open of [false, true]) {
     const rng = new Rng(5)
     const s = start(open, rng)
@@ -35,7 +37,9 @@ test('a careful player grows past 40 cells, and food never lands on the caterpil
       assert.equal(new Set(s.body).size, s.body.length)
     }
     assert.ok(s.body.length >= 40, `${s.body.length} cells`)
+    lengths.push(s.body.length)
   }
+  fact(`a player who takes the shortest free way grows to ${lengths.join(' and ')} cells, with a fence and without`)
 })
 
 test('it cannot turn back into itself, and two quick turns both count', () => {

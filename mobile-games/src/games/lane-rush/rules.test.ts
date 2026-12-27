@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { LANES, start, steer, step } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('there is always a way through: a rider who follows the open lane goes 100,000 units on every road', () => {
   for (let seed = 1; seed <= 8; seed++) {
@@ -16,6 +17,7 @@ test('there is always a way through: a rider who follows the open lane goes 100,
     assert.equal(s.over, false, `road ${seed} at ${Math.round(s.far)}`)
     assert.ok(s.coins > 50)
   }
+  fact('8 roads of 100,000 units ridden to the end without a crash')
 })
 
 test('no row is closed, and the open lane moves by one at most', () => {

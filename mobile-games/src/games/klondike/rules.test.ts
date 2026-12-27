@@ -3,6 +3,7 @@ import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { best, deal, draw, find, move, start, won, type State } from './rules.ts'
 import { solve } from './solve.ts'
+import { fact } from '../../shared/fact.ts'
 
 const all = (s: State) => [...s.stock, ...s.waste, ...s.cols.flat(), ...s.home.flatMap((n, suit) => Array.from({ length: n }, (_, r) => suit * 13 + r))]
 
@@ -23,7 +24,7 @@ test('every game that is dealt can be won: the solution is played out under the 
     }
     assert.ok(won(s), `deal ${seed}`)
   }
-  console.log(`slowest deal ${slowest.toFixed(0)} ms`)
+  fact(`slowest deal ${slowest.toFixed(0)} ms`)
   assert.ok(slowest < 1500)
 })
 

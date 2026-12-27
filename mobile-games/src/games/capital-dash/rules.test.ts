@@ -3,12 +3,14 @@ import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { PLACES, type Place } from './places.ts'
 import { ask } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('no country, capital or trap city appears twice, and no trap is a capital', () => {
   for (const key of ['en', 'vi', 'capital', 'capitalVi'] as const) assert.equal(new Set(PLACES.map((p) => p[key])).size, PLACES.length, key)
   const capitals = new Set(PLACES.flatMap((p) => [p.capital, p.capitalVi]))
   for (const p of PLACES) assert.ok(!capitals.has(p.trap!), p.trap)
   assert.ok(PLACES.length >= 80)
+  fact(`${PLACES.length} countries and capitals, each with a well-known city that is not the capital`)
 })
 
 test('every question has four different answers, one of them right', () => {

@@ -2,13 +2,16 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { blocker, make, path, send } from './rules.ts'
+import { fact, span } from '../../shared/fact.ts'
 
 test('levels 1 to 40 can be cleared in any order that never bumps', () => {
   const rng = new Rng(9)
+  const sizes: number[] = []
   for (let level = 1; level <= 40; level++) {
     const s = make(level)
     const total = s.arrows.length
     assert.ok(total >= 4)
+    sizes.push(total)
     while (s.arrows.some((a) => !a.gone)) {
       const free = s.arrows.filter((a) => !a.gone && !blocker(s, a))
       assert.ok(free.length > 0, `level ${level} is stuck`)
@@ -16,6 +19,7 @@ test('levels 1 to 40 can be cleared in any order that never bumps', () => {
     }
     assert.equal(s.hearts, 3)
   }
+  fact(`40 levels of ${span(sizes)} arrows cleared, taking any free arrow, without a bump`)
 })
 
 test('arrows are unbroken, never overlap, and most of the board is covered', () => {

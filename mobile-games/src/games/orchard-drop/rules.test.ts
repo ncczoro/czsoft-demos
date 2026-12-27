@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { add, drop, FLOOR, LEFT, RADII, RIGHT, start, step, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 const run = (s: State, steps: number) => {
   for (let i = 0; i < steps; i++) step(s)
@@ -60,4 +61,5 @@ test('a careless player reaches the line sooner or later', () => {
     drops++
   }
   assert.ok(s.over && drops > 25, `${drops} drops`)
+  fact(`dropping fruit without looking lasts ${drops} drops`)
 })

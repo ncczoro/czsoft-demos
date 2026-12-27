@@ -3,6 +3,7 @@ import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { PATTERNS } from './patterns.ts'
 import { cover, flip, SIZES, start, won, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('there are enough patterns, each with its own name in both languages', () => {
   assert.ok(PATTERNS.length >= Math.max(...SIZES.map(({ cols, rows }) => (cols * rows) / 2)))
@@ -28,6 +29,7 @@ function remember(s: State): number {
 }
 
 test('every board has each pattern twice, and a perfect memory needs about 1.6 turns a pair', () => {
+  const means: string[] = []
   SIZES.forEach(({ cols, rows }, size) => {
     let turns = 0
     for (let seed = 1; seed <= 200; seed++) {
@@ -38,7 +40,9 @@ test('every board has each pattern twice, and a perfect memory needs about 1.6 t
     }
     const mean = turns / 200 / ((cols * rows) / 2)
     assert.ok(mean > 1.35 && mean < 1.75, `${mean}`)
+    means.push(mean.toFixed(2))
   })
+  fact(`a perfect memory needs ${means.join(', ')} turns a pair on the three sizes`)
 })
 
 test('a third card cannot be opened, and the same card cannot be a pair with itself', () => {

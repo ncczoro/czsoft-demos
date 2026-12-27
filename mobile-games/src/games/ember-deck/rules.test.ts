@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { card, choose, endTurn, FIRST, intent, play, playable, ROAD, start, type CardId, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Blocks what is coming, else hits; knows nothing of the future. */
 function turn(s: State, rng: Rng): void {
@@ -38,7 +39,7 @@ test('a simple player wins some runs; without new cards almost none', () => {
   const runs = Array.from({ length: 200 }, (_, i) => run(i + 1, true))
   const bare = Array.from({ length: 200 }, (_, i) => run(i + 1, false))
   const won = (list: State[]) => list.filter((s) => s.phase === 'won').length
-  console.log(`won ${won(runs)} of 200, mean fight ${(runs.reduce((a, s) => a + s.fight + 1, 0) / 200).toFixed(1)}; without new cards ${won(bare)}`)
+  fact(`won ${won(runs)} of 200, mean fight ${(runs.reduce((a, s) => a + s.fight + 1, 0) / 200).toFixed(1)}; without new cards ${won(bare)}`)
   assert.ok(won(runs) >= 40 && won(runs) <= 150, `${won(runs)}`)
   assert.ok(won(bare) < won(runs) / 3)
 })

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { awake, COLS, distances, enter, FLOORS, KINDS, next, start, STEPS, towards, turn, type State, type Step } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('on 3000 floors, everything on the floor can be reached and nobody waits in the first room', () => {
   const rng = new Rng(7)
@@ -53,7 +54,7 @@ test('a simple hero wins some of the time: hard, but fair', () => {
     if (s.over === 'won') won++
     reached.push(s.floor)
   }
-  console.log(`won ${won} of 200; mean floor ${(reached.reduce((a, b) => a + b) / 200).toFixed(1)}`)
+  fact(`won ${won} of 200; mean floor ${(reached.reduce((a, b) => a + b) / 200).toFixed(1)}`)
   assert.ok(won >= 50 && won <= 150, `${won} of 200`)
 })
 

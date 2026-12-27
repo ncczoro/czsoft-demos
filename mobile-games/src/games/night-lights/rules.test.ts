@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { make, press, solve } from './rules.ts'
+import { fact, span } from '../../shared/fact.ts'
 
 test('levels 1 to 60: the answer found puts out every light in par presses', () => {
+  const pars: number[] = []
   for (let level = 1; level <= 60; level++) {
     const s = make(level)
     assert.ok(s.lights !== 0)
@@ -10,7 +12,9 @@ test('levels 1 to 60: the answer found puts out every light in par presses', () 
     for (let cell = 0; cell < s.cols * s.rows; cell++) if ((answer >> cell) & 1) press(s, cell)
     assert.equal(s.lights, 0, `level ${level}`)
     assert.equal(s.presses, s.par)
+    pars.push(s.par)
   }
+  fact(`60 levels go dark in ${span(pars)} presses, and no way is shorter`)
 })
 
 test('par is the fewest: on 3 × 3 and 4 × 3 houses, trying every set of presses finds nothing shorter', () => {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { between, COLS, line, make, pick, ROWS, spell } from './rules.ts'
 import { THEMES } from './themes.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('both languages have the same number of themes, with eight words that fit the board', () => {
   assert.equal(THEMES.en.length, THEMES.vi.length)
@@ -30,6 +31,7 @@ test('every word lies on the board exactly once and can be picked, on levels 1 t
       assert.ok(s.words.every((w) => w.found))
     }
   }
+  fact(`${THEMES.en.length} themes in each language; every word found on 56 boards, from either end`)
 })
 
 test('a crooked slide snaps to a straight line that stays on the board', () => {

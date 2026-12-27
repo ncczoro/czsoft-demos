@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { clear, collect, COLS, fall, mix, runs, SIZE, start, swap, swaps, type Board, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Makes a swap and lets every cascade finish. Returns the number of cascades. */
 function play(s: State, [a, b]: [number, number], rng: Rng): number {
@@ -47,6 +48,7 @@ test('after every cascade the board is full, has no run left and always has a mo
 })
 
 test('levels can be won: a player who only looks one move ahead wins most tries at every level up to 20', () => {
+  const wins: number[] = []
   for (let level = 1; level <= 20; level++) {
     let won = 0
     for (let n = 0; n < 12; n++) {
@@ -64,5 +66,7 @@ test('levels can be won: a player who only looks one move ahead wins most tries 
       if (s.goals.every((g) => !g.left)) won++
     }
     assert.ok(won >= 6, `level ${level}: ${won} of 12`)
+    wins.push(won)
   }
+  fact(`looking one move ahead won ${wins.reduce((a, b) => a + b, 0)} of 240 tries at levels 1 to 20, ${Math.min(...wins)} of 12 at the hardest`)
 })

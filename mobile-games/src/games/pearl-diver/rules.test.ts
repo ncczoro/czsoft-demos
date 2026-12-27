@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { AIR, FLOOR, pace, start, step, SURFACE, worthAt, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Dives for the shells between two depths, and turns back when the air is just enough times `margin`. */
 function day(seed: number, margin: number, from: number, to: number): State {
@@ -32,7 +33,7 @@ test('deeper pays, but only for those who turn back in time', () => {
   const shallow = mean(1.35, 0, 700)
   const deep = mean(1.35, 700, FLOOR)
   const greedy = mean(0.3, 700, FLOOR)
-  console.log(`mean pearls banked: shallow ${shallow.toFixed(0)}, deep ${deep.toFixed(0)}, never turning back ${greedy.toFixed(0)}`)
+  fact(`mean pearls banked: shallow ${shallow.toFixed(0)}, deep ${deep.toFixed(0)}, never turning back ${greedy.toFixed(0)}`)
   assert.ok(deep > shallow * 1.2)
   assert.ok(greedy < shallow / 2)
 })

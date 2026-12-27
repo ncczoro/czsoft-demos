@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { buy, canJoin, fight, fresh, levelOf, nextRound, PRICE, rival, sell, shopWell, start, type Animal, type Line } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('a sensible shopper gets through ten rounds some of the time; one who never shops does not', () => {
   const run = (seed: number, shops: boolean) => {
@@ -15,7 +16,7 @@ test('a sensible shopper gets through ten rounds some of the time; one who never
   }
   const runs = Array.from({ length: 200 }, (_, i) => run(i + 1, true))
   const won = runs.filter((r) => r.end === 'won').length
-  console.log(`${won} of 200 runs finished; ${(runs.reduce((a, r) => a + r.won, 0) / 200).toFixed(1)} fights won on average`)
+  fact(`${won} of 200 runs finished; ${(runs.reduce((a, r) => a + r.won, 0) / 200).toFixed(1)} fights won on average`)
   assert.ok(won >= 60 && won <= 170, `${won}`)
   assert.equal(run(1, false).end, 'lost')
 })

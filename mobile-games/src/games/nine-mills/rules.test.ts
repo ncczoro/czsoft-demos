@@ -3,6 +3,7 @@ import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { match } from '../../shared/match.ts'
 import { flies, inMill, MILLS, NEXT, place, rules, start, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('the board has 24 points, 32 lines and 16 rows of three', () => {
   assert.equal(new Set(NEXT.map((_, i) => `${place(i).x},${place(i).y}`)).size, 24)
@@ -54,6 +55,6 @@ test('with three left a side may jump; with two it has lost; without a move too'
 
 test('hard beats easy', () => {
   const { points, slowest } = match(rules, start, 6000, 40, 12, 0.3)
-  console.log(`hard against easy: ${(points * 100).toFixed(0)}% of the points, slowest move ${slowest.toFixed(0)} ms`)
+  fact(`hard against easy: ${(points * 100).toFixed(0)}% of the points, slowest move ${slowest.toFixed(0)} ms`)
   assert.ok(points >= 0.75, `${points}`)
 })

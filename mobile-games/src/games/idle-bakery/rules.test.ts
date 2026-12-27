@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { AWAY, buy, comeBack, cost, HELPERS, makes, moveOn, newStars, rate, restore, start, STEPS, tap, work, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Taps three times a second and buys whatever pays for itself soonest. Returns the seconds it took. */
 function until(s: State, goal: (s: State) => boolean, taps = 3): number {
@@ -23,7 +24,7 @@ test('the pace is right: a first helper in seconds, the first new bakery within 
   const s = start(0)
   const first = until(s, (x) => x.own.oven > 0)
   const star = until(s, (x) => newStars(x) >= 2)
-  console.log(`first oven after ${first} s, two stars after ${Math.round(star / 60)} min`)
+  fact(`first oven after ${first} s, two stars after ${Math.round(star / 60)} min`)
   assert.ok(first <= 10)
   assert.ok(star > 5 * 60 && star < 60 * 60, `${star}`)
   assert.equal(moveOn(s), true)

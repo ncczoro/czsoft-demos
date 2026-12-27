@@ -228,7 +228,7 @@ export default define({
         for (const side of [0, 1] as const) {
           const x = side ? W - 34 : 34
           const active = s.turn === side && winner(s) === null
-          p.text(name(side), x, 34, 14, active ? '#ffffff' : '#d6b490', { max: 60 })
+          p.text(name(side), side ? W - 10 : 10, 34, 14, active ? '#ffffff' : '#d6b490', { align: side ? 'right' : 'left', max: 74 })
           p.text(`${done(side)}/${PIECES}`, x, 264, 15, '#ffe9a8')
           for (let i = 0; i < PIECES; i++) p.ring(x, 232 - i * 27, 11, 'rgb(255 255 255 / 0.16)', 2)
         }

@@ -4,6 +4,7 @@ import { Rng } from '../../engine/rng.ts'
 import { match } from '../../shared/match.ts'
 import { think } from '../../shared/search.ts'
 import { captures, reach, rules, start, THRONE, type Piece, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 const board = (rows: string, turn: 0 | 1): State => {
   const at = [...rows.replace(/\s/g, '')].map((c) => ({ '.': 0, a: 1, g: 2, K: 3 })[c] as Piece)
@@ -56,7 +57,7 @@ test('games end, hard beats easy, and neither side is hopeless', () => {
     }
     sides[w]!++
   }
-  console.log(`hard against easy: ${(points * 100).toFixed(0)}% of the points, slowest move ${slowest.toFixed(0)} ms; equal players: king ${sides[0]}, attackers ${sides[1]}, drawn ${sides[2]}`)
+  fact(`hard against easy: ${(points * 100).toFixed(0)}% of the points, slowest move ${slowest.toFixed(0)} ms; equal players: king ${sides[0]}, attackers ${sides[1]}, drawn ${sides[2]}`)
   assert.ok(points >= 0.75, `${points}`)
   assert.ok(sides[0]! > 1 && sides[1]! > 1)
 })

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { DAWN, MOST, POWERS, start, step, take, type Power, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Walks away from whatever is close and towards gems when it is calm. */
 function walk(s: State): [number, number] {
@@ -38,7 +39,7 @@ test('a keeper who walks can reach the dawn; one who stands still cannot', () =>
   const walked = Array.from({ length: 12 }, (_, i) => night(i + 1, walk))
   const stood = Array.from({ length: 6 }, (_, i) => night(i + 1, () => [0, 0]))
   const won = walked.filter((s) => s.time >= DAWN).length
-  console.log(`walked: ${won}/12 reached dawn, times ${walked.map((s) => Math.round(s.time))}, levels ${walked.map((s) => s.level)}; stood ${stood.map((s) => Math.round(s.time))}`)
+  fact(`walked: ${won}/12 reached dawn, times ${walked.map((s) => Math.round(s.time))}, levels ${walked.map((s) => s.level)}; stood ${stood.map((s) => Math.round(s.time))}`)
   assert.ok(won >= 5 && won <= 11, `${won} of 12`)
   assert.equal(stood.filter((s) => s.time >= DAWN).length, 0)
 })

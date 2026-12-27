@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { LEVELS } from './levels.ts'
 import { free, load, move, reach, read, solve } from './rules.ts'
+import { fact, span } from '../../shared/fact.ts'
 
 test('every level is solved again from scratch: the way out exists and is exactly as long as stated', () => {
   assert.equal(LEVELS.length, 60)
@@ -17,6 +18,7 @@ test('every level is solved again from scratch: the way out exists and is exactl
     }
     assert.ok(free(cars))
   })
+  fact(`60 levels solved again from scratch, the shortest way out is ${span(LEVELS.map(([par]) => par))} moves`)
 })
 
 test('levels never get easier', () => {

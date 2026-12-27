@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { EASY, flight, goals, HARD, keeper, kicker, KICKS, outcome, record, start, winner, ZONES, zoneAt, type Skill, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Shots at zones chosen by `choose`, kicked near the right moment. */
 function scored(skill: Skill, choose: (n: number, rng: Rng) => number, rng: Rng): number {
@@ -25,7 +26,7 @@ test('the keeper learns: mixing corners scores more than always the same one', (
   for (const [name, skill] of [['easy', EASY], ['hard', HARD]] as const) {
     const mixed = scored(skill, () => rng.pick(corners), rng)
     const same = scored(skill, () => 3, rng)
-    console.log(`${name}: mixed corners ${(mixed * 100).toFixed(0)}%, always one corner ${(same * 100).toFixed(0)}%`)
+    fact(`${name}: mixed corners ${(mixed * 100).toFixed(0)}%, always one corner ${(same * 100).toFixed(0)}%`)
     assert.ok(mixed > same + (skill === HARD ? 0.15 : 0.05), `${mixed} ${same}`)
     assert.ok(mixed > 0.6 && mixed < 0.95)
   }
@@ -69,7 +70,7 @@ test('a careful player wins more than half against easy, and less against hard',
     return n / 600
   }
   const [easy, hard] = [won(EASY), won(HARD)]
-  console.log(`matches won: easy ${(easy * 100).toFixed(0)}%, hard ${(hard * 100).toFixed(0)}%`)
+  fact(`matches won: easy ${(easy * 100).toFixed(0)}%, hard ${(hard * 100).toFixed(0)}%`)
   assert.ok(easy > 0.55 && easy < 0.9, `${easy}`)
   assert.ok(hard > 0.25 && hard < easy, `${hard}`)
 })

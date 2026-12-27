@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { after, deal, fits, N, place, placeable, start, stuck, type Piece, type State } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 /** Plays the move that clears the most, then keeps the board tidy: a stand-in for a careful player. */
 export function greedy(s: State): [index: number, x: number, y: number] | null {
@@ -67,6 +68,7 @@ test('every hand dealt in 60 games can be placed in full', () => {
     }
   }
   assert.ok(hands > 500)
+  fact(`${hands} hands dealt in 60 games; every one could be placed in full`)
 })
 
 test('a crowded board still gets a hand that fits', () => {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Rng } from '../../engine/rng.ts'
 import { KITE_X, lift, start, step } from './rules.ts'
+import { fact } from '../../shared/fact.ts'
 
 test('every gate can be passed: a simple pilot flies through 150 of them on each of 12 courses', () => {
   for (let seed = 1; seed <= 12; seed++) {
@@ -16,6 +17,7 @@ test('every gate can be passed: a simple pilot flies through 150 of them on each
     }
     assert.equal(s.score, 150, `course ${seed}`)
   }
+  fact('12 courses of 150 gates flown without a crash, by one simple rule')
 })
 
 test('without a tap the kite waits; with one it falls to the ground in the end', () => {
