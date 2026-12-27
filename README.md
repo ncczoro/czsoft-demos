@@ -18,6 +18,7 @@ with its own README, tests and dependencies.
 | [loyalty-app](loyalty-app) | A member card app: a QR code that changes every 30 seconds, points by tier that expire oldest first, rewards (Expo) | Ready |
 | [delivery-app](delivery-app) | A driver's route app: a short stop order on a map, signature and cash on delivery, works offline (Expo) | Ready |
 | [ai-solutions](ai-solutions) | 50 AI demos in Rust for Vietnamese businesses: documents, search, customer service, forecasting, finance, HR, agents, AI safety and the Vietnamese language | Ready |
+| [mobile-games](mobile-games) | 50 small games for phones in TypeScript, each under 20 KB with its engine: puzzles, logic, words, arcade, action, strategy, old board games, cards, sport and rhythm | Ready |
 
 ## Rules for every demo
 
@@ -38,3 +39,6 @@ README, kiểm thử và thư viện riêng. Chỉ dùng dữ liệu tổng hợ
 mã số thuế có dạng `000000000x`.
 
 Thư mục [ai-solutions](ai-solutions) có 50 dự án mẫu về AI viết bằng Rust, mỗi dự án có README riêng.
+
+Thư mục [mobile-games](mobile-games) có 50 trò chơi nhỏ cho điện thoại, bằng tiếng Việt và tiếng Anh, mỗi trò có
+README riêng.

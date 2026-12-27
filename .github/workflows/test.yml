@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        demo: [einvoice-reader, policy-assistant, vietqr-pay, qr-menu, booking, product-search, support-agent, contract-review, receipt-reader, field-app, loyalty-app, delivery-app]
+        demo: [einvoice-reader, policy-assistant, vietqr-pay, qr-menu, booking, product-search, support-agent, contract-review, receipt-reader, field-app, loyalty-app, delivery-app, mobile-games]
     defaults:
       run:
         working-directory: ${{ matrix.demo }}
@@ -31,6 +31,9 @@ jobs:
       # Web demos built with Vite also build their static site.
       - if: hashFiles(format('{0}/vite.config.ts', matrix.demo)) != ''
         run: npm run build
+      # The games are also played in Chrome, which the runner has, at phone size and in both languages.
+      - if: matrix.demo == 'mobile-games'
+        run: npm run smoke
       # Expo apps build their iOS, Android and web bundles.
       - if: hashFiles(format('{0}/app.json', matrix.demo)) != ''
         run: npm run export

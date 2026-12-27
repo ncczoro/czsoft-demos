@@ -1,0 +1,27 @@
+{
+  "name": "mobile-games",
+  "version": "1.0.0",
+  "description": "Fifty small mobile games in TypeScript and Canvas 2D, each under 30 KB with its engine. A CZsoft demo.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "check": "tsc",
+    "test": "node --test --test-timeout=60000 \"src/**/*.test.ts\" \"test/*.test.ts\"",
+    "measure": "node scripts/measure.ts",
+    "smoke": "node scripts/smoke.ts",
+    "posters": "node scripts/posters.ts",
+    "export": "node scripts/export.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5"
+  }
+}

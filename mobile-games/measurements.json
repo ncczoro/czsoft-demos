@@ -1,0 +1,362 @@
+{
+  "about": {
+    "date": "2026-12-27",
+    "machine": "Apple M2, darwin 24.5.0, Node v24.24.0",
+    "slower": 4
+  },
+  "games": {
+    "air-hockey": {
+      "kb": 12.3,
+      "frame": 1.3,
+      "facts": [
+        "hard won 20 of 20, a match takes 120 s"
+      ]
+    },
+    "arrow-away": {
+      "kb": 12.4,
+      "frame": 1.2,
+      "facts": [
+        "40 levels of 9 to 32 arrows cleared, taking any free arrow, without a bump"
+      ]
+    },
+    "beat-lanes": {
+      "kb": 12.3,
+      "frame": 1.3,
+      "facts": [
+        "Twinkle, Twinkle, Little Star 42 notes in 26 s, at most 2 a second; Frère Jacques 64 notes in 33 s, at most 4 a second; Ode to Joy 62 notes in 30 s, at most 4 a second; Sakura, Sakura 50 notes in 33 s, at most 3 a second; Greensleeves 70 notes in 34 s, at most 3 a second"
+      ]
+    },
+    "block-garden": {
+      "kb": 11.9,
+      "frame": 0.9,
+      "facts": [
+        "1462 hands dealt in 60 games; every one could be placed in full"
+      ]
+    },
+    "boarding-call": {
+      "kb": 13.4,
+      "frame": 1.6,
+      "facts": [
+        "40 levels with 12 to 48 people, all of them brought aboard"
+      ]
+    },
+    "brick-light": {
+      "kb": 11.7,
+      "frame": 1.1,
+      "facts": [
+        "12 levels cleared without losing a ball, in 32 to 240 s each"
+      ]
+    },
+    "capital-dash": {
+      "kb": 13.5,
+      "frame": 1.2,
+      "facts": [
+        "87 countries and capitals, each with a well-known city that is not the capital"
+      ]
+    },
+    "cloud-climber": {
+      "kb": 11.6,
+      "frame": 1.1,
+      "facts": [
+        "12 ways climbed to 2000 m without a fall"
+      ]
+    },
+    "colour-pour": {
+      "kb": 12.4,
+      "frame": 0.8,
+      "facts": [
+        "60 levels solved, in 10 to 30 pours"
+      ]
+    },
+    "comet-patrol": {
+      "kb": 12.9,
+      "frame": 1.1,
+      "facts": [
+        "waves reached: moving 18,18,19,17,19,19,18,19,17,19; still 4,2,4,3,2,3,3,3,3,4"
+      ]
+    },
+    "dungeon-steps": {
+      "kb": 14.6,
+      "frame": 1.1,
+      "facts": [
+        "won 135 of 200; mean floor 8.8"
+      ]
+    },
+    "ember-deck": {
+      "kb": 17.5,
+      "frame": 2.2,
+      "facts": [
+        "won 49 of 200, mean fight 8.9; without new cards 4"
+      ]
+    },
+    "five-in-a-row": {
+      "kb": 12.8,
+      "frame": 1,
+      "facts": [
+        "hard against easy: 93% of the points, slowest move 31 ms"
+      ]
+    },
+    "flag-quiz": {
+      "kb": 13.7,
+      "frame": 1.1,
+      "facts": [
+        "58 flags drawn in code; 52 of them always meet their look-alike"
+      ]
+    },
+    "garden-pipes": {
+      "kb": 11.8,
+      "frame": 1.2,
+      "facts": [
+        "40 levels solved in exactly par, 20 to 120 turns"
+      ]
+    },
+    "garden-snake": {
+      "kb": 11.1,
+      "frame": 0.8,
+      "facts": [
+        "a player who takes the shortest free way grows to 45 and 45 cells, with a fence and without"
+      ]
+    },
+    "gem-cascade": {
+      "kb": 13.4,
+      "frame": 2.1,
+      "facts": [
+        "looking one move ahead won 207 of 240 tries at levels 1 to 20, 6 of 12 at the hardest"
+      ]
+    },
+    "idle-bakery": {
+      "kb": 12.9,
+      "frame": 1.6,
+      "facts": [
+        "first oven after 5 s, two stars after 22 min"
+      ]
+    },
+    "island-town": {
+      "kb": 13.4,
+      "frame": 1.8,
+      "facts": [
+        "the best place each time reached the target on 300 of 300 islands, random places on 0"
+      ]
+    },
+    "kings-table": {
+      "kb": 13.9,
+      "frame": 1.1,
+      "facts": [
+        "hard against easy: 94% of the points, slowest move 26 ms; equal players: king 11, attackers 3, drawn 0"
+      ]
+    },
+    "klondike": {
+      "kb": 14.1,
+      "frame": 1.5,
+      "facts": [
+        "slowest deal 117 ms"
+      ]
+    },
+    "lane-rush": {
+      "kb": 11.2,
+      "frame": 1.2,
+      "facts": [
+        "8 roads of 100,000 units ridden to the end without a crash"
+      ]
+    },
+    "lantern-line": {
+      "kb": 14.8,
+      "frame": 1.4,
+      "facts": [
+        "lives left with lamps: 10,10,10,5,5,5,5,5,5; waves reached without: 2,2,2,2,2,2,2,2,2"
+      ]
+    },
+    "let-me-out": {
+      "kb": 13.8,
+      "frame": 1.1,
+      "facts": [
+        "60 levels solved again from scratch, the shortest way out is 3 to 27 moves"
+      ]
+    },
+    "letter-hunt": {
+      "kb": 13.7,
+      "frame": 1.1,
+      "facts": [
+        "14 themes in each language; every word found on 56 boards, from either end"
+      ]
+    },
+    "mahjong-pairs": {
+      "kb": 13.3,
+      "frame": 2.5,
+      "facts": [
+        "300 of 300 deals cleared; 28 new deals in the middle of a game cleared too"
+      ]
+    },
+    "math-sprint": {
+      "kb": 12.1,
+      "frame": 1.3,
+      "facts": [
+        "20,000 questions worked out again from their text; every answer right and offered once"
+      ]
+    },
+    "merge-cafe": {
+      "kb": 14.4,
+      "frame": 1.1,
+      "facts": [
+        "1,000 days worked (days 1 to 40, 25 times each), every guest served"
+      ]
+    },
+    "mini-golf": {
+      "kb": 14.2,
+      "frame": 0.9,
+      "facts": [
+        "strokes found: 1 1 1 2 1 2 1 2 2, par: 2 2 2 3 3 3 3 3 4"
+      ]
+    },
+    "night-lights": {
+      "kb": 12.3,
+      "frame": 1,
+      "facts": [
+        "60 levels go dark in 3 to 12 presses, and no way is shorter"
+      ]
+    },
+    "nine-mills": {
+      "kb": 13.5,
+      "frame": 0.5,
+      "facts": [
+        "hard against easy: 100% of the points, slowest move 37 ms"
+      ]
+    },
+    "orchard-drop": {
+      "kb": 11.8,
+      "frame": 0.8,
+      "facts": [
+        "dropping fruit without looking lasts 28 drops"
+      ]
+    },
+    "pattern-pairs": {
+      "kb": 13.3,
+      "frame": 1.5,
+      "facts": [
+        "a perfect memory needs 1.53, 1.55, 1.57 turns a pair on the three sizes"
+      ]
+    },
+    "pearl-diver": {
+      "kb": 12.5,
+      "frame": 1,
+      "facts": [
+        "mean pearls banked: shallow 439, deep 609, never turning back 101"
+      ]
+    },
+    "penalty-kick": {
+      "kb": 12.9,
+      "frame": 0.8,
+      "facts": [
+        "easy: mixed corners 83%, always one corner 70%",
+        "hard: mixed corners 79%, always one corner 54%",
+        "matches won: easy 85%, hard 61%"
+      ]
+    },
+    "picture-grid": {
+      "kb": 13.4,
+      "frame": 1.1,
+      "facts": [
+        "24 pictures, each solved line by line without a guess"
+      ]
+    },
+    "pocket-squad": {
+      "kb": 15.9,
+      "frame": 0.9,
+      "facts": [
+        "129 of 200 runs finished; 4.9 fights won on average"
+      ]
+    },
+    "quiet-cats": {
+      "kb": 13.1,
+      "frame": 1.3,
+      "facts": [
+        "120 boards opened to the end by certain moves alone"
+      ]
+    },
+    "royal-ur": {
+      "kb": 13.2,
+      "frame": 1,
+      "facts": [
+        "hard won 194 of 200, 153 throws a game"
+      ]
+    },
+    "signal-box": {
+      "kb": 11.9,
+      "frame": 0.5,
+      "facts": [
+        "all 1140 trains of levels 1 to 40 brought home with at most three taps a second"
+      ]
+    },
+    "six-guesses": {
+      "kb": 12.7,
+      "frame": 0.9,
+      "facts": [
+        "215 English and 107 Vietnamese answers"
+      ]
+    },
+    "sky-hopper": {
+      "kb": 11,
+      "frame": 0.8,
+      "facts": [
+        "12 courses of 150 gates flown without a crash, by one simple rule"
+      ]
+    },
+    "sowing-stones": {
+      "kb": 12.8,
+      "frame": 0.8,
+      "facts": [
+        "hard against easy: 100% of the points, slowest move 13 ms"
+      ]
+    },
+    "stack-tower": {
+      "kb": 11,
+      "frame": 1,
+      "facts": [
+        "200 towers built with random taps: 2.6 floors on average"
+      ]
+    },
+    "star-keeper": {
+      "kb": 14,
+      "frame": 0.9,
+      "facts": [
+        "walked: 9/12 reached dawn, times 180,180,147,180,180,180,180,180,180,151,180,87, levels 5,12,10,5,5,6,15,7,14,10,6,9; stood 26,26,26,26,26,26"
+      ]
+    },
+    "star-rooms": {
+      "kb": 12.3,
+      "frame": 0.6,
+      "facts": [
+        "40 levels from 5 × 5 to 9 × 9, each with exactly one answer"
+      ]
+    },
+    "sudoku": {
+      "kb": 12.6,
+      "frame": 1,
+      "facts": [
+        "36 puzzles with about 42, 34, 27 digits given, each with exactly one solution"
+      ]
+    },
+    "tile-trio": {
+      "kb": 13.1,
+      "frame": 1,
+      "facts": [
+        "40 tables of 24 to 84 tiles cleared without filling the tray"
+      ]
+    },
+    "word-wheel": {
+      "kb": 15.7,
+      "frame": 0.5,
+      "facts": [
+        "English: 16 wheels, 128 words and 1216 bonus words",
+        "Vietnamese: 16 wheels, 96 words and 68 bonus words"
+      ]
+    },
+    "yacht-dice": {
+      "kb": 14,
+      "frame": 1.2,
+      "facts": [
+        "mean score 234, slipping 148, 3.2 ms a decision"
+      ]
+    }
+  }
+}
