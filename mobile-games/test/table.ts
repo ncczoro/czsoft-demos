@@ -1,17 +1,32 @@
 /** Plays a game without a browser: a fake canvas that checks what is drawn on it, and a clock the test moves. */
 import { Fx, Pen, Rng, Sfx, type Ctx, type GameDef, type Lang, type Result } from '../src/engine/index.ts'
 
-/** Accepts every canvas call; a number that is not finite is a bug in the drawing code. */
+/** Which arguments are radii: a browser throws when one is negative. */
+const RADII: Record<string, number[]> = { arc: [2], ellipse: [2, 3], roundRect: [4], createRadialGradient: [2, 5], arcTo: [4] }
+const COLOR = /^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(rgb|hsl)a?\([\d\s.,%/]+\)|[a-z]+)$/i
+
+/** Takes every canvas call and is as strict as a browser, and stricter: it also refuses what a browser would draw wrongly in silence. */
 function canvas(): CanvasRenderingContext2D {
   const check = (name: string, args: unknown[]) => {
-    for (const arg of args) if (typeof arg === 'number' && !Number.isFinite(arg)) throw new Error(`${name}(${args.join(', ')})`)
+    const fail = (why: string) => {
+      throw new Error(`${why}: ${name}(${args.join(', ')})`)
+    }
+    for (const arg of args) if (typeof arg === 'number' && !Number.isFinite(arg)) fail('not a number')
+    for (const i of RADII[name] ?? []) if ((args[i] as number) < 0) fail('negative radius')
+    if (name === 'fillText' && /undefined|NaN|null|\{\w+\}/.test(String(args[0]))) fail('a hole in the text')
+    if ((name === 'fillStyle' || name === 'strokeStyle') && typeof args[0] === 'string' && !COLOR.test(args[0])) fail('no such colour')
+  }
+  const gradient = {
+    addColorStop(at: number, color: string) {
+      if (!(at >= 0 && at <= 1) || !COLOR.test(color)) throw new Error(`addColorStop(${at}, ${color})`)
+    },
   }
   const values: Record<string, unknown> = { globalAlpha: 1 }
   return new Proxy(values, {
     get(_, name: string) {
       if (name in values) return values[name]
       if (name === 'measureText') return (text: string) => ({ width: text.length * 9 })
-      if (name === 'createLinearGradient' || name === 'createRadialGradient') return (...args: unknown[]) => (check(name, args), { addColorStop: () => {} })
+      if (name === 'createLinearGradient' || name === 'createRadialGradient') return (...args: unknown[]) => (check(name, args), gradient)
       return (...args: unknown[]) => check(name, args)
     },
     set(_, name: string, value) {

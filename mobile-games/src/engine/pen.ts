@@ -61,6 +61,8 @@ export class Pen {
       c.scale(this.k, this.k)
       draw(new Pen(c, this.k))
       this.layers.set(key, layer)
+      // A full-stage layer is several megabytes on a phone: keep the newest few.
+      if (this.layers.size > 4) this.layers.delete(this.layers.keys().next().value!)
     }
     this.c.drawImage(layer, 0, 0, W, H)
   }
@@ -78,7 +80,7 @@ export class Pen {
     c.fillStyle = color
     if (r > 0) {
       c.beginPath()
-      c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2))
+      c.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2)))
       c.fill()
     } else c.fillRect(x, y, w, h)
   }
