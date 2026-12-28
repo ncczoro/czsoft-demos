@@ -7,9 +7,16 @@
 use crate::llm::Error;
 use serde_json::{Value, json};
 use std::collections::HashMap;
+use std::io::ErrorKind;
 use std::time::Duration;
 
 pub const DEFAULT_EMBED_MODEL: &str = "bge-m3";
+
+/// What to print when no Ollama answers or the embedding model is not installed.
+pub const SETUP_HELP: &str = "This demo needs an embedding model on this computer: install Ollama
+(https://ollama.com), start it, and run `ollama pull bge-m3` (about 1.2 GB).
+Claude has no embeddings endpoint, so a key does not help here.
+The tests (`cargo test`) need no model.";
 
 /// Turns texts into vectors of unit length, so a dot product is the cosine similarity.
 pub trait Embedder {
@@ -50,12 +57,23 @@ impl Embedder for OllamaEmbed {
             .agent
             .post(&format!("{}/api/embed", self.host))
             .send_json(json!({"model": self.model, "input": texts}))
-            .map_err(|e| Error::Network(e.to_string()))?;
+            .map_err(|e| match &e {
+                ureq::Error::Io(io) if io.kind() == ErrorKind::ConnectionRefused => {
+                    Error::NoModel(format!("{SETUP_HELP}\n(Nothing answers at {}.)", self.host))
+                }
+                _ => Error::Network(e.to_string()),
+            })?;
         let status = response.status().as_u16();
         let body = response
             .body_mut()
             .read_to_string()
             .map_err(|e| Error::Network(e.to_string()))?;
+        if status == 404 {
+            return Err(Error::NoModel(format!(
+                "{SETUP_HELP}\n(Ollama answers, but has no model {}.)",
+                self.model
+            )));
+        }
         if status != 200 {
             return Err(Error::Http(status, body.chars().take(160).collect()));
         }
@@ -153,6 +171,17 @@ mod tests {
         assert!((dot(&v[0], &v[2]) - 1.0).abs() < 1e-12);
         assert!(dot(&v[0], &v[1]).abs() < 1e-12);
         assert!(table.embed(&["c"]).is_err());
+    }
+
+    #[test]
+    fn says_how_to_get_a_model_when_nothing_answers() {
+        let nobody = OllamaEmbed {
+            host: "http://127.0.0.1:1".into(),
+            ..OllamaEmbed::from_env()
+        };
+        let e = nobody.embed(&["a"]).unwrap_err();
+        assert!(matches!(e, Error::NoModel(_)), "{e}");
+        assert!(e.to_string().contains("ollama pull bge-m3"));
     }
 
     #[test]

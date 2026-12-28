@@ -65,8 +65,12 @@ pub fn model_or_exit() -> Box<dyn Llm> {
     }
 }
 
-/// Print an error from a model call and exit with code 1.
+/// Print an error from a model call and exit with code 1, or with 2 and the help if there is no model.
 pub fn fail(e: Error) -> ! {
+    if let Error::NoModel(help) = &e {
+        eprintln!("{help}");
+        std::process::exit(2);
+    }
     eprintln!("Error: {e}");
     std::process::exit(1);
 }
