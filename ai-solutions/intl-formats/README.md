@@ -22,7 +22,7 @@ much in Berlin. Most libraries pick one reading and say nothing.
 ```sh
 cargo run --release -p intl-formats                                       # fifteen texts
 cargo run --release -p intl-formats -- "3.4.2026" "1.234 €" --country DE  # your own
-cargo run --release -p intl-formats -- --check babel.tsv                  # country, kind, text and truth, separated by tabs
+cargo run --release -p intl-formats -- --check babel.tsv                  # country, kind, text and truth; prepare.py makes the file
 cargo test -p intl-formats                                                # tests: no model, no network
 ```
 

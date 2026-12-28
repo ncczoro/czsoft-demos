@@ -21,11 +21,11 @@ corner, such as women over fifty.
 ## Run it
 
 ```sh
-cargo run --release -p bias-audit                   # four groups of invented applicants
-cargo run --release -p bias-audit -- decisions.csv  # your own: group,chosen,deserved
-cargo run --release -p bias-audit -- --eval         # 8,000 invented employers
-cargo run --release -p bias-audit -- --json         # tables and results for another program to check
-cargo test -p bias-audit                            # tests: no model, no network
+cargo run --release -p bias-audit                                            # four groups of invented applicants
+cargo run --release -p bias-audit -- decisions.csv                           # your own: group,chosen,deserved
+cargo run --release -p bias-audit -- --eval                                  # 8,000 invented employers
+cargo run --release -p bias-audit -- --json | python3 bias-audit/compare.py  # 300 tables worked out by fairlearn and SciPy as well
+cargo test -p bias-audit                                                     # tests: no model, no network
 ```
 
 ## Measured

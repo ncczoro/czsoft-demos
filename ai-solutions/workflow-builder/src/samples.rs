@@ -277,9 +277,9 @@ pub const UNSEEN: [Sample; 10] = [
         &[("task", "Jonas")],
     ),
     s(
-        "Forms that mention a refund go to refunds@fjord.example.",
-        |e| e.name == "form_sent" && e.get("message").contains("refund"),
-        &[("email", "refunds@fjord.example")],
+        "Whoever asks about our bicycles in the contact form gets an e-mail that we answer within a day.",
+        |e| e.name == "form_sent" && e.get("message").contains("bicycles"),
+        &[("email", "{email}")],
     ),
     s(
         "When somebody orders for up to 10 euros, ask Mia to check whether it was a test.",

@@ -32,7 +32,7 @@ cargo test -p model-router                                              # tests:
 On 28 December 2026 with the answers published by [RouteLLM](https://github.com/lm-sys/RouteLLM): 14,042 questions
 from 57 exam subjects (MMLU) and 1,319 word problems (GSM8K), marked for Mixtral 8x7B and GPT-4. One half served to
 choose the three settings of the learner, the numbers come from the other half. The large model is taken as twenty times as
-expensive.
+expensive. `prepare.py` makes both halves from the published files.
 
 Subjects the router has seen (learned from 3,841 questions, tested on 3,840 others):
 

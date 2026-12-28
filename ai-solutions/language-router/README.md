@@ -41,9 +41,10 @@ the program were chosen on its development part.
 | First 5 words  | 93.3%             | 88.8%    | 84.7% | 98.6%           | 97.6%                |
 | First 3 words  | 85.8%             | 78.9%    | 69.8% | 97.8%           | 95.5%                |
 
-whatlang 0.18 was limited to the same languages. When whatlang calls itself reliable it is right 99.9% of the time, but
-for five words it does so for only half of them. Most mix-ups are between Danish and Norwegian, Croatian and Slovene,
-Czech and Slovak. The sentences are not copied into this repository; the profiles are counts of letter sequences.
+whatlang 0.18 was limited to the same languages (`compare.rs`). When whatlang calls itself reliable it is right 99.9%
+of the time, but for five words it does so for only half of them. Most mix-ups are between Danish and Norwegian,
+Croatian and Slovene, Czech and Slovak. The sentences are not copied into this repository; the profiles are counts of
+letter sequences.
 
 ## Limits
 

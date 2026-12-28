@@ -23,6 +23,7 @@ answer is a consultant's spreadsheet that nobody can repeat.
 cargo run --release -p energy-baseline                          # an invented school with new windows
 cargo run --release -p energy-baseline -- before.csv after.csv  # your own: outside,kwh,open per day
 cargo run --release -p energy-baseline -- --eval                # 1,500 invented buildings
+cargo run --release -p energy-baseline -- --check comstock.csv  # 100 public buildings; prepare.py makes the file
 cargo test -p energy-baseline                                   # tests: no model, no network
 ```
 

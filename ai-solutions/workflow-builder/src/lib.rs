@@ -82,6 +82,7 @@ pub const EVENTS: [EventType; 5] = [
 
 pub const TEAM: [&str; 4] = ["Mia", "Omar", "Lena", "Jonas"];
 const ACTIONS: [&str; 3] = ["email", "chat", "task"];
+const COMPARING: [&str; 4] = ["above", "below", "at least", "at most"];
 const OPS: [&str; 7] = [
     "is", "is not", "above", "below", "at least", "at most", "contains",
 ];
@@ -269,9 +270,14 @@ fn comparison(request: &str, n: f64) -> Option<&'static str> {
 /// What the words of the request already say is not left to the model: the comparison next to a number,
 /// and the kind of action, which follows from the receiver.
 fn settle(w: &mut Workflow, request: &str) {
+    let event = EVENTS.iter().find(|e| e.name == w.event);
     for c in &mut w.conditions {
+        let text = event.is_some_and(|e| e.fields.contains(&(c.field.as_str(), Kind::Text)));
         if let Some(op) = amount(&c.value).and_then(|n| comparison(request, n)) {
             c.op = op.into();
+        } else if text && COMPARING.contains(&c.op.as_str()) && !negated(request) {
+            // Nothing is above "Norway".
+            c.op = "contains".into();
         }
     }
     for a in &mut w.actions {
@@ -283,6 +289,44 @@ fn settle(w: &mut Workflow, request: &str) {
             a.kind = "task".into();
         }
     }
+}
+
+fn starts(w: &Workflow, trial: &[Event]) -> bool {
+    trial.iter().any(|e| !run(w, e).is_empty())
+}
+
+/// An automation that never starts is often one step from the right one: a limit at the edge of what happens
+/// ("above 5 stars"), or a word looked for in the wrong field. Takes that step if there is exactly one.
+fn repair(w: &Workflow, request: &str, trial: &[Event]) -> Option<Workflow> {
+    let event = EVENTS.iter().find(|e| e.name == w.event)?;
+    let mut found = Vec::new();
+    for (i, c) in w.conditions.iter().enumerate() {
+        let steps: Vec<Condition> = match amount(&c.value) {
+            Some(n) if comparison(request, n).is_none() => vec![Condition {
+                op: "is".into(),
+                ..c.clone()
+            }],
+            Some(_) => vec![],
+            None => event
+                .fields
+                .iter()
+                .filter(|(f, k)| *k == Kind::Text && *f != c.field)
+                .map(|(f, _)| Condition {
+                    field: f.to_string(),
+                    op: "contains".into(),
+                    value: c.value.clone(),
+                })
+                .collect(),
+        };
+        for s in steps {
+            let mut x = w.clone();
+            x.conditions[i] = s;
+            if starts(&x, trial) && problems(&x, request).is_empty() {
+                found.push(x);
+            }
+        }
+    }
+    (found.len() == 1).then(|| found.remove(0))
 }
 
 /// Why an automation would not have started: the values its fields really had, and where a word does stand.
@@ -352,7 +396,7 @@ pub fn problems(w: &Workflow, request: &str) -> Vec<String> {
             ));
             continue;
         };
-        let comparing = ["above", "below", "at least", "at most"].contains(&c.op.as_str());
+        let comparing = COMPARING.contains(&c.op.as_str());
         match kind {
             Kind::Number => match amount(&c.value) {
                 None => out.push(format!("{} must be compared with a number, not \"{}\"", c.field, c.value)),
@@ -645,12 +689,20 @@ pub fn build(llm: &dyn Llm, request: &str, trial: &[Event]) -> Result<Built, Err
         };
         settle(&mut w, request);
         let mut wrong = problems(&w, request);
-        if wrong.is_empty() && !trial.is_empty() && trial.iter().all(|e| run(&w, e).is_empty()) {
+        if wrong.is_empty() && !trial.is_empty() && !starts(&w, trial) {
+            let better = repair(&w, request, trial);
             wrong.push(format!(
                 "it would have started for none of the last {} events: {}",
                 trial.len(),
                 hint(&w, trial)
             ));
+            if better.is_some() {
+                mistakes.push(wrong);
+                return Ok(Built {
+                    workflow: better,
+                    mistakes,
+                });
+            }
         }
         if wrong.is_empty() {
             return Ok(Built {
@@ -891,26 +943,48 @@ mod tests {
     }
 
     #[test]
-    fn what_never_starts_is_sent_back() {
-        let v = |op: &str| {
-            form(
-                "review_posted",
-                ["stars", op, "5"],
-                [
-                    ["email", "{email}", "Thank you, {customer}"],
-                    ["none", "", ""],
-                ],
-            )
-        };
-        let llm = Scripted::new().json(v("above")).json(v("is"));
+    fn code_takes_the_one_step_that_is_missing() {
+        let mail = [
+            ["email", "{email}", "Thank you, {customer}"],
+            ["none", "", ""],
+        ];
+        let v = form("review_posted", ["stars", "above", "5"], mail);
         let b = build(
-            &llm,
+            &Scripted::new().json(v),
             "Thank everyone by e-mail who gives us 5 stars.",
             &events(),
         )
         .unwrap();
         assert!(b.mistakes[0][0].contains("stars was between 1 and 5"));
         assert_eq!(b.workflow.unwrap().conditions[0].op, "is");
+        let chat = [["chat", "#shop", "{name} wants a refund"], ["none", "", ""]];
+        let v = form("form_sent", ["topic", "contains", "refund"], chat);
+        let b = build(
+            &Scripted::new().json(v),
+            "Forms with 'refund': tell #shop.",
+            &events(),
+        )
+        .unwrap();
+        assert_eq!(b.workflow.unwrap().conditions[0].field, "message");
+    }
+
+    #[test]
+    fn what_never_starts_is_sent_back() {
+        let v = |n: &str| {
+            form(
+                "order_paid",
+                ["total", "above", n],
+                [["chat", "#vip", "Order {order} is paid"], ["none", "", ""]],
+            )
+        };
+        let llm = Scripted::new()
+            .json(v("5000"))
+            .json(v("5000"))
+            .json(v("5000"));
+        let b = build(&llm, "Orders above 5000 euros: #vip", &events()).unwrap();
+        assert!(
+            b.workflow.is_none() && b.mistakes[2][0].contains("total was between 9.5 and 1500")
+        );
     }
 
     #[test]

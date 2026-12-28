@@ -28,6 +28,7 @@ cargo run --release -p meeting-scheduler                                        
 cargo run --release -p meeting-scheduler -- "45 minutes next week for Ana, Priya and Kenji, not on Friday"  # your own request
 cargo run --release -p meeting-scheduler -- --eval                                                          # is the request read correctly?
 cargo run --release -p meeting-scheduler -- --fair                                                          # 300 teams, 20 weekly meetings; no model
+cargo run --release -p meeting-scheduler -- --json | python3 meeting-scheduler/compare.py                   # five years of clock changes against the time zone database
 cargo test -p meeting-scheduler                                                                             # tests: no model, no network
 ```
 

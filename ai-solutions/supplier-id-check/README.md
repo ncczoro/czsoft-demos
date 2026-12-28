@@ -28,10 +28,11 @@ checks the numbers and holds the payment when the bank details are new.
 ## Run it
 
 ```sh
-cargo run --release -p supplier-id-check                                        # no model needed
-cargo run --release -p supplier-id-check -- iban "GB82 WEST 1234 5698 7654 32"  # check one number
-cargo run --release -p supplier-id-check -- --eval                              # how many typing mistakes each check catches
-cargo test -p supplier-id-check                                                 # tests: no model, no network
+cargo run --release -p supplier-id-check                                                           # no model needed
+cargo run --release -p supplier-id-check -- iban "GB82 WEST 1234 5698 7654 32"                     # check one number
+cargo run --release -p supplier-id-check -- --eval                                                 # how many typing mistakes each check catches
+cargo run --release -p supplier-id-check -- --samples 5000 | python3 supplier-id-check/compare.py  # 100,000 numbers judged by python-stdnum as well
+cargo test -p supplier-id-check                                                                    # tests: no model, no network
 ```
 
 ## Measured

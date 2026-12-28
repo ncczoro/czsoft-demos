@@ -21,10 +21,10 @@ and every week: teams get an alarm every other week, and soon nobody reads them.
 ## Run it
 
 ```sh
-cargo run --release -p model-drift            # twelve weeks of invented loan requests
-cargo run --release -p model-drift -- --eval  # false alarms and delays, 25 seconds
-cargo run --release -p model-drift -- --json  # pairs of samples for another program to check
-cargo test -p model-drift                     # tests: no model, no network
+cargo run --release -p model-drift                                             # twelve weeks of invented loan requests
+cargo run --release -p model-drift -- --eval                                   # false alarms and delays, 25 seconds
+cargo run --release -p model-drift -- --json | python3 model-drift/compare.py  # 300 pairs of samples against SciPy
+cargo test -p model-drift                                                      # tests: no model, no network
 ```
 
 ## Measured

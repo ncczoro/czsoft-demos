@@ -22,10 +22,11 @@ start of the shift, at six in the morning, after comparing thirteen digits by ey
 ## Run it
 
 ```sh
-cargo run --release -p label-check              # four labels, two of them wrong
-cargo run --release -p label-check -- --draw .  # writes six sample labels as pictures
-cargo run --release -p label-check -- --eval    # 24 labels, half of them with one mistake
-cargo test -p label-check                       # tests: no model, no network
+cargo run --release -p label-check                                                     # four labels, two of them wrong
+cargo run --release -p label-check -- --draw .                                         # writes six sample labels as pictures
+cargo run --release -p label-check -- --eval                                           # 24 labels, half of them with one mistake
+cargo run --release -p label-check -- --stripes 1000 | python3 label-check/compare.py  # 1,000 bar codes against python-barcode; no model
+cargo test -p label-check                                                              # tests: no model, no network
 ```
 
 Model setup: [the workspace README](../README.md#models).

@@ -23,7 +23,7 @@ letters on white. They come back with every release, because nobody checks befor
 ```sh
 cargo run --release -p accessibility-audit                                                    # a page with 13 barriers
 cargo run --release -p accessibility-audit -- dist/index.html dist/about/index.html --strict  # your own pages, in a build
-cargo run --release -p accessibility-audit -- --act pages                                     # test pages of the W3C, saved as rule_id_expected.html
+cargo run --release -p accessibility-audit -- --act pages                                     # test pages of the W3C; prepare.py lists them for curl
 cargo test -p accessibility-audit                                                             # tests: no model, no network
 ```
 

@@ -20,11 +20,11 @@ promise "AI" for this seldom say what they saved compared with doing nothing.
 ## Run it
 
 ```sh
-cargo run --release -p battery-scheduler              # one day, hour by hour
-cargo run --release -p battery-scheduler -- --seed 3  # another day
-cargo run --release -p battery-scheduler -- --eval    # a year against the usual settings
-cargo run --release -p battery-scheduler -- --json    # 200 days and plans for another program to check
-cargo test -p battery-scheduler                       # tests: no model, no network
+cargo run --release -p battery-scheduler                                                   # one day, hour by hour
+cargo run --release -p battery-scheduler -- --seed 3                                       # another day
+cargo run --release -p battery-scheduler -- --eval                                         # a year against the usual settings
+cargo run --release -p battery-scheduler -- --json | python3 battery-scheduler/compare.py  # 200 days against the lowest cost possible (SciPy)
+cargo test -p battery-scheduler                                                            # tests: no model, no network
 ```
 
 ## Measured

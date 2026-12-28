@@ -1,6 +1,6 @@
 [package]
 name = "carbon-estimator"
-description = "x"
+description = "Estimates the CO2 behind a list of purchases with every step on paper."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

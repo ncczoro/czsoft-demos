@@ -94,7 +94,7 @@ fn eval(llm: &dyn Llm, n: usize, seed: u64) {
 
 fn main() {
     let args = Args::parse();
-    // For a check against another program: number, stripes.
+    // For a check against another program: number, stripes. Each code is read back first.
     if let Some(n) = args
         .value("--stripes")
         .and_then(|n| n.parse::<usize>().ok())
@@ -103,7 +103,13 @@ fn main() {
         for _ in 0..n {
             let twelve: String = (0..12).map(|_| rng.range(0, 10).to_string()).collect();
             let ean = format!("{twelve}{}", bars::check_digit(&twelve));
-            println!("{ean} {}", bars::stripes(&ean));
+            let stripes = bars::stripes(&ean);
+            let row: Vec<u8> = format!("0000{stripes}0000")
+                .chars()
+                .flat_map(|c| [if c == '1' { 20 } else { 240 }; 2])
+                .collect();
+            assert_eq!(bars::read_row(&row).as_ref(), Some(&ean), "read back");
+            println!("{ean} {stripes}");
         }
         return;
     }

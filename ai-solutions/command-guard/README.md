@@ -24,7 +24,7 @@ in the agent's hands. Lists of forbidden words catch rm -rf / and miss the same 
 cargo run --release -p command-guard                                     # nine lines with their verdicts
 cargo run --release -p command-guard -- 'git reset --hard && make test'  # your own
 cargo run --release -p command-guard -- --eval                           # all 126 sample lines
-cargo run --release -p command-guard -- --compare verdicts.jsonl         # lines judged elsewhere: {"line": "...", "blocked": true}
+cargo run --release -p command-guard -- --compare verdicts.jsonl         # 7,011 lines judged by another project; prepare.py makes the file
 cargo test -p command-guard                                              # tests: no model, no network
 ```
 

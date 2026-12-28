@@ -1,6 +1,6 @@
 [package]
 name = "workflow-builder"
-description = "x"
+description = "Turns a request in plain words into an automation that is checked and tried before it is switched on."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

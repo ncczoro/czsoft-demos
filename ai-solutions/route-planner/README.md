@@ -40,10 +40,10 @@ per problem. The best plans known were collected over decades by many research g
 | ------------------------------------------------ | ----------------------------------------------- |
 | As few vans as the best plan known               | 34 of 56, on average 0.36% longer (worst 3.28%) |
 | of which exactly the best distance known         | 21, among them all 17 with clustered customers  |
-| One van more than the best plan known            | 22, driving 3 to 8% less                        |
+| One van more than the best plan known            | 22, driving 5.5% less on average (0.2 to 13.7%) |
 
 The problem files come from [ed-lam/bpc-vrptw](https://github.com/ed-lam/bpc-vrptw/tree/master/instances/solomon), the
-best values from SINTEF's table. They are not copied into this repository.
+best values from SINTEF's table; `compare.py` sets them beside the plans. Neither is copied into this repository.
 
 **Generated days**, average of six, against sending each van to the nearest customer it can reach in time:
 
@@ -55,8 +55,8 @@ best values from SINTEF's table. They are not copied into this repository.
 
 ## Limits
 
-- In 22 of the 56 public problems it needs one van more than the best plan known, though it then drives 3 to 8%
-  less.
+- In 22 of the 56 public problems it needs one van more than the best plan known, though it then drives 5.5%
+  less on average.
 - Driving times are straight lines at a fixed speed. A real project takes them from a road network such as OSRM.
 - One depot, equal vans and no driver breaks. Larger fleets with many rules are better served by VROOM or
   Timefold.

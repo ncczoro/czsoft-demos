@@ -27,11 +27,11 @@ words.
 ## Run it
 
 ```sh
-cargo run --release -p einvoice-check                       # no model needed
-cargo run --release -p einvoice-check -- invoice.xml        # check your own file
-cargo run --release -p einvoice-check -- --eval             # 1,000 correct and 1,400 broken invoices
-cargo run --release -p einvoice-check -- --official tests/  # the official unit tests, see the README
-cargo test -p einvoice-check                                # tests: no model, no network
+cargo run --release -p einvoice-check                                 # no model needed
+cargo run --release -p einvoice-check -- invoice.xml                  # check your own file
+cargo run --release -p einvoice-check -- --eval                       # 1,000 correct and 1,400 broken invoices
+cargo run --release -p einvoice-check -- --official Invoice-unit-UBL  # the official unit tests, see the README
+cargo test -p einvoice-check                                          # tests: no model, no network
 ```
 
 ## Measured

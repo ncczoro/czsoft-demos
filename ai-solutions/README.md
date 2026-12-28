@@ -27,6 +27,8 @@ Shown on the CZsoft site at [czsoft.fyi/en/ai-solutions](https://czsoft.fyi/en/a
    network.
 6. **Numbers are measured** by a command in the demo's folder, with the date and the model. Results on samples written
    after a prompt was finished are reported apart from those used while writing it.
+   Where another program judged the same data, the script that compares the two (`compare.py`) or prepares the public
+   files (`prepare.py`) is in the folder too. Only these scripts need Python.
 
 ## Run them
 
@@ -269,5 +271,6 @@ và hoá đơn, trả lời từ tài liệu có trích nguồn, dự báo, ki�
 hàng, thử tấn công trợ lý chat, tìm đúng trang trợ giúp bằng bất cứ thứ tiếng nào. Năm mươi dự án đầu xuất phát từ công
 việc ở Việt Nam, hiểu tiếng Việt và lịch nghỉ Tết; từ số 51 trở đi dành cho doanh nghiệp ở mọi nước. Mô hình đề xuất, mã
 nguồn quyết định: mọi con số, số tiền và ngày tháng được kiểm tra bằng mã. 55 dự án không cần mô hình nào. Các dự án
-còn lại chạy với Claude hoặc mô hình tại máy qua Ollama. Kiểm thử (`cargo test --workspace`) không cần mạng. Không dùng
-dữ liệu khách hàng.
+còn lại chạy với Claude hoặc mô hình tại máy qua Ollama. Kiểm thử (`cargo test --workspace`) không cần mạng. Con số nào
+cũng đo bằng lệnh trong thư mục của dự án; chỗ nào đối chiếu với một chương trình khác thì có sẵn script `compare.py`.
+Không dùng dữ liệu khách hàng.
