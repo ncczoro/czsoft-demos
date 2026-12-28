@@ -1,0 +1,19 @@
+[package]
+name = "agent-spending-guard"
+description = "Lets a software agent pay only within a mandate its owner signed, order by order."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "agent-spending-guard"
+path = "src/main.rs"
+test = false

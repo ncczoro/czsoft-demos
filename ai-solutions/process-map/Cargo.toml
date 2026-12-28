@@ -1,0 +1,19 @@
+[package]
+name = "process-map"
+description = "Draws how work really flows from an event log, and finds waits, rework and cases that skip a required step."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "process-map"
+path = "src/main.rs"
+test = false

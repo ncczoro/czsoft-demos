@@ -1,0 +1,19 @@
+[package]
+name = "language-router"
+description = "Recognises 35 languages in short messages and sends each one to the desk that speaks it."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "language-router"
+path = "src/main.rs"
+test = false

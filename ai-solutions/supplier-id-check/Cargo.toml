@@ -1,0 +1,19 @@
+[package]
+name = "supplier-id-check"
+description = "Checks bank, tax, company and product numbers from 17 countries and holds payments when bank details change."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "supplier-id-check"
+path = "src/main.rs"
+test = false

@@ -1,0 +1,19 @@
+[package]
+name = "campaign-uplift"
+description = "Ranks customers by how much an offer changes their behaviour, learned from a randomised test campaign."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "campaign-uplift"
+path = "src/main.rs"
+test = false

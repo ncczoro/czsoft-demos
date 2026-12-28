@@ -1,0 +1,19 @@
+[package]
+name = "synthetic-data"
+description = "Makes a table that behaves like the real one and holds none of its people, and measures both."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "synthetic-data"
+path = "src/main.rs"
+test = false

@@ -1,0 +1,20 @@
+[package]
+name = "questionnaire-answers"
+description = "Fills in security questionnaires from approved answers only and sends the rest to the person who owns the subject."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "questionnaire-answers"
+path = "src/main.rs"
+test = false

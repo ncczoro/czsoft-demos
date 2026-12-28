@@ -1,0 +1,19 @@
+[package]
+name = "einvoice-check"
+description = "Checks electronic invoices (UBL) against the arithmetic and identity rules of EN 16931 and Peppol, and says what to fix."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "einvoice-check"
+path = "src/main.rs"
+test = false

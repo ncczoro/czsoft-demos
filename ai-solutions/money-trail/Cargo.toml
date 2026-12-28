@@ -1,0 +1,19 @@
+[package]
+name = "money-trail"
+description = "Finds split cash, circles and pass-through accounts in a network of transfers and shows every step."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "money-trail"
+path = "src/main.rs"
+test = false

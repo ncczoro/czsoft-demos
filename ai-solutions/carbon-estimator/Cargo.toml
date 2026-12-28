@@ -1,0 +1,20 @@
+[package]
+name = "carbon-estimator"
+description = "Estimates the CO2 behind a list of purchases with every step on paper."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "carbon-estimator"
+path = "src/main.rs"
+test = false

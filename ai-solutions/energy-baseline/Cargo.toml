@@ -1,0 +1,19 @@
+[package]
+name = "energy-baseline"
+description = "Works out what a building would have used in this weather, and so what a measure has really saved."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "energy-baseline"
+path = "src/main.rs"
+test = false

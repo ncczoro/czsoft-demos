@@ -1,0 +1,20 @@
+[package]
+name = "meeting-scheduler"
+description = "Reads a request for a meeting, finds a time across time zones and shares the early mornings fairly."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "meeting-scheduler"
+path = "src/main.rs"
+test = false

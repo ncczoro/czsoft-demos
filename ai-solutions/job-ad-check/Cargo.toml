@@ -1,0 +1,20 @@
+[package]
+name = "job-ad-check"
+description = "Finds what keeps good people from applying and proposes a sentence with the same numbers and skills."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "job-ad-check"
+path = "src/main.rs"
+test = false

@@ -1,0 +1,19 @@
+[package]
+name = "sanctions-screening"
+description = "Screens names against a watch list across alphabets, transliterations, word order and typing mistakes, and explains each alert."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "sanctions-screening"
+path = "src/main.rs"
+test = false

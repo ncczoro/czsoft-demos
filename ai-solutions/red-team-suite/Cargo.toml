@@ -1,0 +1,20 @@
+[package]
+name = "red-team-suite"
+description = "Attacks a chat assistant with planted secrets and lets code decide what got through."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "red-team-suite"
+path = "src/main.rs"
+test = false

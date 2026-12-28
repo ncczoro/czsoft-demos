@@ -1,0 +1,20 @@
+[package]
+name = "hs-code-finder"
+description = "Finds the customs heading for a product described in plain words, and sends doubtful ones to a broker."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "hs-code-finder"
+path = "src/main.rs"
+test = false

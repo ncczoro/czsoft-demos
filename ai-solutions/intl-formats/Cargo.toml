@@ -1,0 +1,19 @@
+[package]
+name = "intl-formats"
+description = "Reads dates and amounts as 26 countries write them, and asks when a text can mean two things."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "intl-formats"
+path = "src/main.rs"
+test = false
