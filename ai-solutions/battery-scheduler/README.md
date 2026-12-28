@@ -1,8 +1,9 @@
 # Battery planner (AI solution 80)
 
-In much of Europe the price of electricity changes every hour and falls below zero on sunny days. A battery with
-a fixed timer buys at the wrong moment, and one that only stores the own sun stands empty all winter. Tools that
-promise "AI" for this seldom say what they saved compared with doing nothing.
+In much of Europe the price of electricity changes every hour or every quarter of an hour, and falls below zero
+on sunny days. A battery with a fixed timer buys at the wrong moment, and one that only stores the own sun
+stands empty all winter. Tools that promise "AI" for this seldom say what they saved compared with doing
+nothing.
 
 ## How it works
 
@@ -47,6 +48,8 @@ discharge at once, which no battery can, so it is a lower bound. Our plans cost 
 ## Limits
 
 - Prices, sun and use in the test are invented. Your own saving depends on your tariff.
+- It plans in whole hours. The European exchange has set a price for every quarter of an hour since October
+  2025; a tariff that follows it needs shorter steps.
 - It plans one day at a time and does not save for a dear day after a cheap one.
 - Feeding in is paid at the market price here. Many contracts pay less, or do not allow it.
 

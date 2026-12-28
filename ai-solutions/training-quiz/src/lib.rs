@@ -26,7 +26,9 @@ pub enum Fault {
     NoProof,
     /// A number in the right answer is not in the proof.
     Number,
-    /// Two options say the same, or there are fewer than four.
+    /// The rule starts above or below the number, the answer names the number itself.
+    Edge,
+    /// Two options say the same, or one says nothing by itself.
     Options,
     /// The right answer is much longer than the others, or stands in the question.
     GivesItselfAway,
@@ -41,12 +43,41 @@ impl fmt::Display for Fault {
         f.write_str(match self {
             Fault::NoProof => "the quoted proof is not in the document",
             Fault::Number => "a number is not in the proof",
-            Fault::Options => "the options are not four different ones",
+            Fault::Edge => "the rule says more or less than this number, the answer does not",
+            Fault::Options => "the options are not four different answers",
             Fault::GivesItselfAway => "the right answer gives itself away",
             Fault::Unclear => "with the document at hand, another answer was chosen",
             Fault::Guessable => "anybody can answer it without the document",
         })
     }
+}
+
+/// "For more than 5 litres, call the shift leader": then "5 litres" is the wrong answer, although the number
+/// is right. "Nobody stays longer than 25 minutes" is different: 25 minutes are allowed.
+fn at_the_edge(q: &Question) -> bool {
+    const EDGE: [&str; 6] = ["than", "over", "above", "under", "below", "exceeds"];
+    const LIMIT: [&str; 6] = ["most", "least", "maximum", "minimum", "limit", "longest"];
+    const NO: [&str; 4] = ["nobody", "not", "never", "no"];
+    let words = |s: &str| -> Vec<String> {
+        let bare = |w: &str| w.trim_matches(|c: char| !c.is_alphanumeric()).to_string();
+        fold(s).split_whitespace().map(bare).collect()
+    };
+    let any = |text: &[String], list: &[&str]| text.iter().any(|w| list.contains(&w.as_str()));
+    if [&q.right, &q.text]
+        .map(|s| words(s))
+        .iter()
+        .any(|w| any(w, &EDGE) || any(w, &LIMIT))
+    {
+        return false;
+    }
+    let numbers = numbers_in(&q.right);
+    let mut sentences = q.proof.split(". ").flat_map(|s| s.split("; ")).map(words);
+    sentences.any(|s| {
+        !any(&s, &NO)
+            && s.windows(2).any(|w| {
+                any(&w[..1], &EDGE) && numbers_in(&w[1]).iter().any(|n| numbers.contains(n))
+            })
+    })
 }
 
 /// Faults that need no model.
@@ -58,13 +89,18 @@ pub fn faults(q: &Question, document: &str) -> Option<Fault> {
     if numbers_in(&q.right).iter().any(|n| !proven.contains(n)) {
         return Some(Fault::Number);
     }
+    if at_the_edge(q) {
+        return Some(Fault::Edge);
+    }
     let all: Vec<&String> = q.wrong.iter().chain([&q.right]).collect();
     let same = |a: &str, b: &str| {
         fold(a) == fold(b)
             || (numbers_in(a) == numbers_in(b) && similarity(&fold(a), &fold(b)) > 0.92)
     };
+    // The order is shuffled later: "all of the above" would lose its sense.
+    let empty = |a: &str| matches!(a, "" | "A" | "B" | "C" | "D") || fold(a).contains("the above");
     if all.len() != 4
-        || all.iter().any(|a| a.trim().is_empty())
+        || all.iter().any(|a| empty(a))
         || (0..4).any(|i| (0..i).any(|j| same(all[i], all[j])))
     {
         return Some(Fault::Options);
@@ -237,6 +273,42 @@ pub const DOCUMENT: [(&str, &str); 8] = [
     ),
 ];
 
+/// Invented rules of an invented hotel, not used while building the program.
+pub const UNSEEN: [(&str, &str); 8] = [
+    (
+        "Keys",
+        "The spare key for every room hangs in the grey cabinet behind the reception, sorted by floor. Whoever takes one writes the time and the room into the green book and brings it back within 20 minutes. A guest without a key shows a passport, or names the date of arrival and the home address.",
+    ),
+    (
+        "Rooms",
+        "A room is cleaned from the window to the door, the bathroom last. Found things go to the reception in a bag with the room number and the date, and are kept for 90 days. Medicine that was left behind is not kept but taken to the pharmacy on Mill Street on Fridays.",
+    ),
+    (
+        "Breakfast",
+        "Breakfast is served from 6:45 to 10:15, on Sundays until 11:00. Hot dishes are measured every hour and thrown away if they are colder than 63 degrees. Guests with an allergy get the red folder with the recipes, not an answer from memory.",
+    ),
+    (
+        "Complaints",
+        "Whoever hears a complaint first keeps it until it is solved, even if another department has to do the work. Up to 50 euros may be given back without asking; above that the duty manager decides. No complaint is answered by text message.",
+    ),
+    (
+        "Night",
+        "After 23:00 the front door is locked and the night porter opens it. The porter walks round the house at 1:00 and at 4:00, starting in the cellar. If the bell rings during a round, the call goes to the phone on the porter's belt.",
+    ),
+    (
+        "Pool",
+        "The water of the pool is tested at 7:00 and at 15:00, and the result is written on the board next to the shower. Children under 12 swim only with an adult. In a thunderstorm the pool is closed until 30 minutes after the last thunder.",
+    ),
+    (
+        "Laundry",
+        "White towels are washed at 90 degrees, coloured ones at 60. Sheets with a hole go to the sewing room in the blue sack and are cut into cleaning cloths. The dryers are emptied of fluff after every second load.",
+    ),
+    (
+        "Power cut",
+        "In a power cut the lifts stop at the next floor and open. Two people walk up the stairs with lamps from the box under the bar and knock at every door. Candles are not lit. The generator feeds only the cold store and the emergency lights, for about 6 hours.",
+    ),
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -283,10 +355,44 @@ mod tests {
         );
         assert_eq!(bad(&|q| q.right = "5 km/h".into()), Some(Fault::Number));
         assert_eq!(bad(&|q| q.wrong[0] = "4 KM/H".into()), Some(Fault::Options));
+        assert_eq!(bad(&|q| q.wrong[1] = "B".into()), Some(Fault::Options));
+        assert_eq!(
+            bad(&|q| q.wrong[2] = "None of the above".into()),
+            Some(Fault::Options)
+        );
         assert_eq!(
             bad(&|q| q.text = "May it drive 4 km/h in aisle 12?".into()),
             Some(Fault::GivesItselfAway)
         );
+    }
+
+    #[test]
+    fn a_number_at_the_edge_of_a_rule_is_no_answer() {
+        let fault = |section: usize, text: &str, right: &str, proof: &str| {
+            let q = Question {
+                section,
+                text: text.into(),
+                right: right.into(),
+                wrong: ["1 of it", "2 of it", "3 of it"].map(String::from).to_vec(),
+                proof: proof.into(),
+            };
+            faults(&q, DOCUMENT[section].1)
+        };
+        let oil = "For more than 5 litres, call the shift leader before anything else";
+        let ask = "What amount of oil requires a call to the shift leader?";
+        assert_eq!(fault(3, ask, "5 litres", oil), Some(Fault::Edge));
+        assert_eq!(fault(3, ask, "more than 5 litres", oil), None);
+        let ask = "From more than how many litres on is the shift leader called?";
+        assert_eq!(fault(3, ask, "5 litres", oil), None);
+        // A limit that must not be passed is an answer itself.
+        let cold = "Nobody stays in the cold room for longer than 25 minutes at a time.";
+        let ask = "How long may somebody stay in the cold room?";
+        assert_eq!(fault(2, ask, "25 minutes", cold), None);
+        let ask = "What is the least amount that needs the shift leader?";
+        assert_eq!(fault(3, ask, "5 litres", oil), None);
+        let lift = "Parcels over 18 kg are lifted by two people";
+        let ask = "How heavy is a parcel that two people lift?";
+        assert_eq!(fault(5, ask, "18 kg", lift), Some(Fault::Edge));
     }
 
     #[test]

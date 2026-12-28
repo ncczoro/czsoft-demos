@@ -34,11 +34,11 @@ Model setup: [the workspace README](../README.md#models).
 ## Measured
 
 On 28 December 2026 with qwen3:4b-instruct on a laptop. "To a person" means that the program names no class but asks
-somebody to decide.
+somebody to decide. The model on its own gave a reason first and then the class.
 
 | Systems                          | Right    | To a person | Wrong | Model asked for the class: right | Wrong |
 | -------------------------------- | -------- | ----------- | ----- | -------------------------------- | ----- |
-| used while writing the questions | 13 of 14 | 1           | 0     | 8 of 14                          | 6     |
+| used while writing the questions | 13 of 14 | 1           | 0     | 7 of 14                          | 7     |
 | written after they were finished | 4 of 10  | 6           | 0     | 6 of 10                          | 4     |
 
 On new descriptions this small model is unsure more often than not, and then the program says so instead of guessing. The

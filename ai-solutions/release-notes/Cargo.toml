@@ -1,6 +1,6 @@
 [package]
 name = "release-notes"
-description = "x"
+description = "Turns merged changes into release notes customers can read, without losing or inventing one."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

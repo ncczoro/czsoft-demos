@@ -1,6 +1,6 @@
 [package]
 name = "pr-reviewer"
-description = "x"
+description = "Reviews a code change with six small questions and shows only remarks that survive a second look."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
