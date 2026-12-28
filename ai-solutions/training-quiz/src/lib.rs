@@ -30,6 +30,8 @@ pub enum Fault {
     Edge,
     /// Two options say the same, or one says nothing by itself.
     Options,
+    /// A second option is right as well.
+    TwoRight,
     /// The right answer is much longer than the others, or stands in the question.
     GivesItselfAway,
     /// With the document at hand, another option was chosen.
@@ -45,6 +47,7 @@ impl fmt::Display for Fault {
             Fault::Number => "a number is not in the proof",
             Fault::Edge => "the rule says more or less than this number, the answer does not",
             Fault::Options => "the options are not four different answers",
+            Fault::TwoRight => "another option is right as well",
             Fault::GivesItselfAway => "the right answer gives itself away",
             Fault::Unclear => "with the document at hand, another answer was chosen",
             Fault::Guessable => "anybody can answer it without the document",
@@ -52,31 +55,55 @@ impl fmt::Display for Fault {
     }
 }
 
+/// Words that put a rule above or below a number.
+const EDGE: [&str; 6] = ["than", "over", "above", "under", "below", "exceeds"];
+
+fn words(s: &str) -> Vec<String> {
+    let bare = |w: &str| w.trim_matches(|c: char| !c.is_alphanumeric()).to_string();
+    fold(s).split_whitespace().map(bare).collect()
+}
+
+fn any(text: &[String], list: &[&str]) -> bool {
+    text.iter().any(|w| list.contains(&w.as_str()))
+}
+
+/// The numbers behind "more than", "under" and the like.
+fn edges(text: &[String]) -> Vec<f64> {
+    text.windows(2)
+        .filter(|w| any(&w[..1], &EDGE))
+        .flat_map(|w| numbers_in(&w[1]))
+        .collect()
+}
+
 /// "For more than 5 litres, call the shift leader": then "5 litres" is the wrong answer, although the number
 /// is right. "Nobody stays longer than 25 minutes" is different: 25 minutes are allowed.
 fn at_the_edge(q: &Question) -> bool {
-    const EDGE: [&str; 6] = ["than", "over", "above", "under", "below", "exceeds"];
     const LIMIT: [&str; 6] = ["most", "least", "maximum", "minimum", "limit", "longest"];
     const NO: [&str; 4] = ["nobody", "not", "never", "no"];
-    let words = |s: &str| -> Vec<String> {
-        let bare = |w: &str| w.trim_matches(|c: char| !c.is_alphanumeric()).to_string();
-        fold(s).split_whitespace().map(bare).collect()
-    };
-    let any = |text: &[String], list: &[&str]| text.iter().any(|w| list.contains(&w.as_str()));
-    if [&q.right, &q.text]
-        .map(|s| words(s))
-        .iter()
-        .any(|w| any(w, &EDGE) || any(w, &LIMIT))
-    {
+    let says_so = |s: &str| any(&words(s), &EDGE) || any(&words(s), &LIMIT);
+    if says_so(&q.right) || says_so(&q.text) {
         return false;
     }
     let numbers = numbers_in(&q.right);
     let mut sentences = q.proof.split(". ").flat_map(|s| s.split("; ")).map(words);
-    sentences.any(|s| {
-        !any(&s, &NO)
-            && s.windows(2).any(|w| {
-                any(&w[..1], &EDGE) && numbers_in(&w[1]).iter().any(|n| numbers.contains(n))
-            })
+    sentences.any(|s| !any(&s, &NO) && edges(&s).iter().any(|n| numbers.contains(n)))
+}
+
+/// If "more than 5 litres" is right, "10 litres" is right as well.
+fn two_right(q: &Question) -> bool {
+    const LESS: [&str; 8] = [
+        "less", "fewer", "under", "below", "lower", "colder", "shorter", "earlier",
+    ];
+    let right = words(&q.right);
+    let Some(&edge) = edges(&right).first() else {
+        return false;
+    };
+    let less = any(&right, &LESS);
+    q.wrong.iter().any(|option| {
+        !any(&words(option), &EDGE)
+            && numbers_in(option)
+                .iter()
+                .any(|n| if less { *n < edge } else { *n > edge })
     })
 }
 
@@ -104,6 +131,9 @@ pub fn faults(q: &Question, document: &str) -> Option<Fault> {
         || (0..4).any(|i| (0..i).any(|j| same(all[i], all[j])))
     {
         return Some(Fault::Options);
+    }
+    if two_right(q) {
+        return Some(Fault::TwoRight);
     }
     let longest = q.wrong.iter().map(|w| w.chars().count()).max().unwrap_or(0);
     let right = q.right.chars().count();
@@ -393,6 +423,34 @@ mod tests {
         let lift = "Parcels over 18 kg are lifted by two people";
         let ask = "How heavy is a parcel that two people lift?";
         assert_eq!(fault(5, ask, "18 kg", lift), Some(Fault::Edge));
+    }
+
+    #[test]
+    fn a_larger_number_is_right_as_well_when_more_than_is_asked() {
+        let fault = |right: &str, wrong: [&str; 3], proof: &str, document: &str| {
+            let q = Question {
+                section: 0,
+                text: "When is it done?".into(),
+                right: right.into(),
+                wrong: wrong.map(String::from).to_vec(),
+                proof: proof.into(),
+            };
+            faults(&q, document)
+        };
+        let oil = "For more than 5 litres, call the shift leader before anything else";
+        let more = |wrong| fault("more than 5 litres", wrong, oil, DOCUMENT[3].1);
+        assert_eq!(
+            more(["3 litres", "10 litres", "2 litres"]),
+            Some(Fault::TwoRight)
+        );
+        assert_eq!(more(["3 litres", "more than 10 litres", "2 litres"]), None);
+        let food = "Hot dishes are measured every hour and thrown away if they are colder than 63 degrees.";
+        let colder = |wrong| fault("colder than 63 degrees", wrong, food, UNSEEN[2].1);
+        assert_eq!(
+            colder(["50 degrees", "70 degrees", "80 degrees"]),
+            Some(Fault::TwoRight)
+        );
+        assert_eq!(colder(["65 degrees", "70 degrees", "80 degrees"]), None);
     }
 
     #[test]
