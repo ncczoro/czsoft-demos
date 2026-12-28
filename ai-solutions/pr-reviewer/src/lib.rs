@@ -168,6 +168,15 @@ fn first_look(llm: &dyn Llm, b: &Block, question: &str) -> Result<Option<Finding
     }))
 }
 
+/// A long answer is cut off at its limit. The part that matters may be the last one, so it stays and shows
+/// that something is missing.
+fn marked(text: &str) -> String {
+    if text.ends_with(['.', '!', '?']) {
+        return text.to_string();
+    }
+    format!("{} …", text.trim_end_matches([',', ';', ':', ' ']))
+}
+
 /// "This check avoids a crash" is true, and praise. Only a remark that says something goes wrong is a finding.
 fn objects(llm: &dyn Llm, remark: &str) -> Result<bool, Error> {
     let schema = json!({
@@ -240,7 +249,8 @@ pub fn review(llm: &dyn Llm, diff: &str) -> Result<Review, Error> {
                 continue;
             };
             if objects(llm, &f.text)? && second_look(llm, &b, &f)? {
-                out.findings.push(f);
+                let text = marked(&f.text);
+                out.findings.push(Finding { text, ..f });
                 break;
             }
             out.withdrawn += 1;
@@ -331,6 +341,18 @@ mod tests {
                 "cart.py",
                 vec![(11, "for i in items[1:]:"), (13, "print(sum)")]
             )
+        );
+    }
+
+    #[test]
+    fn a_remark_that_was_cut_off_says_so() {
+        assert_eq!(
+            marked("It divides by the length. If the list is empty, this crashes or,"),
+            "It divides by the length. If the list is empty, this crashes or …"
+        );
+        assert_eq!(
+            marked("Two sentences. Both whole."),
+            "Two sentences. Both whole."
         );
     }
 
