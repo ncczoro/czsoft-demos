@@ -1,0 +1,20 @@
+[package]
+name = "model-drift"
+description = "Notices when the data going into a model no longer looks like the data it learned from."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "model-drift"
+path = "src/main.rs"
+test = false

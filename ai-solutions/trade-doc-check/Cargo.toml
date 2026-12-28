@@ -1,0 +1,20 @@
+[package]
+name = "trade-doc-check"
+description = "Compares the invoice, packing list and bill of lading of a shipment and points out what does not agree."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "trade-doc-check"
+path = "src/main.rs"
+test = false

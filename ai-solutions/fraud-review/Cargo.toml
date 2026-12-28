@@ -1,0 +1,19 @@
+[package]
+name = "fraud-review"
+description = "Ranks card payments for review by how likely they are fraud, with reasons, on a published simulator."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "fraud-review"
+path = "src/main.rs"
+test = false

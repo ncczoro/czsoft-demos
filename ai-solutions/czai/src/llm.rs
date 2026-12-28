@@ -1,8 +1,10 @@
 //! Language and vision models behind one small interface.
 //!
-//! - [`Claude`]: the Claude Messages API over HTTP (there is no official Rust SDK). API version
-//!   `2026-10-21`, model `claude-opus-5-5` unless `CZAI_MODEL` says otherwise, structured outputs
-//!   through `output_config.format`, strict tools, and server-side refusal fallbacks.
+//! - [`Claude`]: the Claude Messages API over HTTP. API version `2026-10-21`, model
+//!   `claude-opus-5-5` unless `CZAI_MODEL` says otherwise, structured outputs through
+//!   `output_config.format`, strict tools, and server-side refusal fallbacks. The official Rust SDK
+//!   (`anthropic` on crates.io) is in beta and async only; one small blocking client keeps every
+//!   request in plain sight here.
 //! - [`Ollama`]: a local model, so data that must stay in the office can.
 //! - [`Scripted`]: canned answers for tests. No network, no key.
 //!
@@ -244,6 +246,9 @@ pub fn ask_json(llm: &dyn Llm, system: &str, user: &str, schema: &Value) -> Resu
 /// Like [`ask_json`] for a request built by the caller (for example with an image).
 pub fn json_from(llm: &dyn Llm, request: &Request, schema: &Value) -> Result<Value, Error> {
     let response = llm.complete(request)?;
+    if std::env::var_os("CZAI_TRACE").is_some() {
+        eprintln!("{}", response.text());
+    }
     if response.stop == Stop::MaxTokens {
         return Err(Error::Invalid("the answer was cut off (max_tokens)".into()));
     }
@@ -378,10 +383,12 @@ impl Claude {
     fn uses_fallbacks(&self) -> bool {
         matches!(
             self.model.as_str(),
-            "claude-opus-5-5"
+            "claude-opus-5-6"
+                | "claude-opus-5-5"
                 | "claude-opus-5"
                 | "claude-fable-5-2"
                 | "claude-fable-5-1"
+                | "claude-sonnet-5-6"
                 | "claude-sonnet-5-5"
         )
     }
@@ -463,6 +470,12 @@ pub fn parse_claude(value: &Value) -> Result<Response, Error> {
             .or(details["category"].as_str())
             .unwrap_or("no details");
         return Err(Error::Refused(why.to_string()));
+    }
+    // Newer models stop this way when the output never matched the schema: use none of it.
+    if stop_reason == "schema_enforcement_failed" {
+        return Err(Error::Invalid(
+            "the answer never matched the schema (schema_enforcement_failed)".into(),
+        ));
     }
     let content = value["content"]
         .as_array()
@@ -600,7 +613,12 @@ impl Ollama {
             "model": model,
             "messages": messages,
             "stream": false,
-            "options": {"temperature": 0, "num_ctx": 16384},
+            // A small model can repeat itself without end; no demo needs longer answers than this.
+            "options": {
+                "temperature": 0,
+                "num_ctx": 16384,
+                "num_predict": request.max_tokens.min(if request.schema.is_some() { 1500 } else { 3000 })
+            },
         });
         if let Some(schema) = &request.schema {
             body["format"] = schema.clone();
@@ -618,14 +636,13 @@ impl Ollama {
     }
 }
 
-impl Llm for Ollama {
-    fn complete(&self, request: &Request) -> Result<Response, Error> {
-        let body = self.body(request);
+impl Ollama {
+    fn send(&self, body: &Value) -> Result<Response, Error> {
         let url = format!("{}/api/chat", self.host);
         let mut response = self
             .agent
             .post(&url)
-            .send_json(&body)
+            .send_json(body)
             .map_err(|e| Error::Network(e.to_string()))?;
         let status = response.status().as_u16();
         let text = response
@@ -638,6 +655,21 @@ impl Llm for Ollama {
         let value: Value =
             serde_json::from_str(&text).map_err(|e| Error::BadResponse(e.to_string()))?;
         Ok(parse_ollama(&value))
+    }
+}
+
+impl Llm for Ollama {
+    fn complete(&self, request: &Request) -> Result<Response, Error> {
+        let mut body = self.body(request);
+        let response = self.send(&body)?;
+        if response.stop != Stop::MaxTokens {
+            return Ok(response);
+        }
+        // Stuck in a loop: the same settings would loop again, a little chance gets it out.
+        body["options"]["temperature"] = json!(0.4);
+        body["options"]["repeat_penalty"] = json!(1.2);
+        body["options"]["seed"] = json!(1);
+        self.send(&body)
     }
 
     fn label(&self) -> String {
@@ -879,6 +911,12 @@ mod tests {
         let value =
             json!({"stop_reason": "refusal", "stop_details": {"category": "cyber"}, "content": []});
         assert!(matches!(parse_claude(&value), Err(Error::Refused(_))));
+    }
+
+    #[test]
+    fn output_that_never_matched_the_schema_is_not_used() {
+        let value = json!({"stop_reason": "schema_enforcement_failed", "content": [{"type": "text", "text": "{\"a\": "}]});
+        assert!(matches!(parse_claude(&value), Err(Error::Invalid(_))));
     }
 
     #[test]

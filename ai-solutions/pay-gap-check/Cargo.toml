@@ -1,0 +1,19 @@
+[package]
+name = "pay-gap-check"
+description = "Checks pay gaps between women and men per category of work, with allowed reasons, uncertainty and the cost of closing them."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "pay-gap-check"
+path = "src/main.rs"
+test = false

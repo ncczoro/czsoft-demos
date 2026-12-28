@@ -1,0 +1,19 @@
+[package]
+name = "contact-centre-staffing"
+description = "Forecasts contacts per half hour, works out how many people keep the promised waiting time and covers them with shifts."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "contact-centre-staffing"
+path = "src/main.rs"
+test = false

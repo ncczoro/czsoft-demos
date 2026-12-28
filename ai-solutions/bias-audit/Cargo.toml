@@ -1,0 +1,20 @@
+[package]
+name = "bias-audit"
+description = "Checks whether an automatic decision treats groups of people differently, and whether chance explains it."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "bias-audit"
+path = "src/main.rs"
+test = false

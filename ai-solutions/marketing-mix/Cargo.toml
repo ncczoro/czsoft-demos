@@ -1,0 +1,19 @@
+[package]
+name = "marketing-mix"
+description = "Estimates what each advertising channel brings in from weekly spend and sales, with carry-over, saturation and uncertainty."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "marketing-mix"
+path = "src/main.rs"
+test = false

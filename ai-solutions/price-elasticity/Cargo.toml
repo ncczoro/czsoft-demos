@@ -1,0 +1,19 @@
+[package]
+name = "price-elasticity"
+description = "Estimates how demand reacts to price from past sales and suggests prices only where the gain survives the uncertainty."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "price-elasticity"
+path = "src/main.rs"
+test = false

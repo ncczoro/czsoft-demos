@@ -73,6 +73,60 @@ pub fn linear_fit(xs: &[f64], ys: &[f64]) -> (f64, f64) {
     (my - b * mx, b)
 }
 
+/// The share of a standard normal distribution below `z` (error under 1e-7).
+pub fn normal_cdf(z: f64) -> f64 {
+    let x = z.abs() / std::f64::consts::SQRT_2;
+    let t = 1.0 / (1.0 + 0.5 * x);
+    let poly = [
+        -1.265_512_23,
+        1.000_023_68,
+        0.374_091_96,
+        0.096_784_18,
+        -0.186_288_06,
+        0.278_868_07,
+        -1.135_203_98,
+        1.488_515_87,
+        -0.822_152_23,
+        0.170_872_77,
+    ];
+    let series = poly.iter().rev().fold(0.0, |acc, c| acc * t + c);
+    let tail = t * (series - x * x).exp() / 2.0;
+    if z >= 0.0 { 1.0 - tail } else { tail }
+}
+
+/// The value that a share `p` of a standard normal distribution lies below.
+pub fn normal_quantile(p: f64) -> f64 {
+    let (mut low, mut high) = (-9.0, 9.0);
+    for _ in 0..60 {
+        let mid = f64::midpoint(low, high);
+        if normal_cdf(mid) < p {
+            low = mid;
+        } else {
+            high = mid;
+        }
+    }
+    f64::midpoint(low, high)
+}
+
+/// The chance of a value at least this far from zero, in either direction.
+pub fn two_sided_p(z: f64) -> f64 {
+    2.0 * normal_cdf(-z.abs())
+}
+
+/// The chance that a chi-squared variable with `k` degrees of freedom is above `x`
+/// (Wilson and Hilferty's approximation; exact for one degree).
+pub fn chi_squared_p(x: f64, k: usize) -> f64 {
+    if x <= 0.0 {
+        return 1.0;
+    }
+    if k == 1 {
+        return two_sided_p(x.sqrt());
+    }
+    let k = k as f64;
+    let spread = 2.0 / (9.0 * k);
+    normal_cdf(-((x / k).cbrt() - (1.0 - spread)) / spread.sqrt())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -98,5 +152,22 @@ mod tests {
         let (a, b) = linear_fit(&[1.0, 2.0, 3.0], &[3.0, 5.0, 7.0]);
         assert!((a - 1.0).abs() < 1e-9 && (b - 2.0).abs() < 1e-9);
         assert_eq!(ewma(&[10.0, 20.0], 0.5), vec![10.0, 15.0]);
+    }
+
+    #[test]
+    fn normal_and_chi_squared_match_the_tables() {
+        for (z, p) in [
+            (0.0, 0.5),
+            (1.0, 0.841_345),
+            (1.96, 0.975_002),
+            (-2.575_829, 0.005),
+        ] {
+            assert!((normal_cdf(z) - p).abs() < 1e-5, "{z}");
+        }
+        assert!((normal_quantile(0.975) - 1.959_964).abs() < 1e-4);
+        assert!((two_sided_p(1.644_854) - 0.1).abs() < 1e-5);
+        assert!((chi_squared_p(3.841_459, 1) - 0.05).abs() < 1e-5);
+        assert!((chi_squared_p(18.307, 10) - 0.05).abs() < 2e-3);
+        assert_eq!(chi_squared_p(0.0, 3), 1.0);
     }
 }

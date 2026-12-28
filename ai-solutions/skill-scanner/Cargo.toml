@@ -1,0 +1,20 @@
+[package]
+name = "skill-scanner"
+description = "Reads an agent skill before it is installed and points at the lines that would turn the agent against its user."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+regex.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "skill-scanner"
+path = "src/main.rs"
+test = false

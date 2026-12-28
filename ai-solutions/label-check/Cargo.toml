@@ -1,0 +1,20 @@
+[package]
+name = "label-check"
+description = "Compares a printed product label with the production order before the line starts."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "label-check"
+path = "src/main.rs"
+test = false

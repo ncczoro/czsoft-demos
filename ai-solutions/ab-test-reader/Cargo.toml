@@ -1,0 +1,19 @@
+[package]
+name = "ab-test-reader"
+description = "Reads A/B tests safely, with a split check, whole weeks and a sequential test that may be looked at every day."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "ab-test-reader"
+path = "src/main.rs"
+test = false

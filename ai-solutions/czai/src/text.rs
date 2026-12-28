@@ -168,13 +168,29 @@ pub fn format_vnd(amount: i64) -> String {
     format!("{} đ", group_thousands(amount))
 }
 
-/// "1.250.000".
+/// "1.250.000", as written in Vietnam and much of Europe.
 pub fn group_thousands(n: i64) -> String {
+    group(n, '.')
+}
+
+/// "1,250,000", as written in English.
+pub fn commas(n: i64) -> String {
+    group(n, ',')
+}
+
+/// "1,250.00" from an amount in cents.
+pub fn cents(n: i64) -> String {
+    let sign = if n < 0 { "-" } else { "" };
+    let n = n.abs();
+    format!("{sign}{}.{:02}", commas(n / 100), n % 100)
+}
+
+fn group(n: i64, separator: char) -> String {
     let digits = n.unsigned_abs().to_string();
     let mut out = String::new();
     for (i, c) in digits.chars().enumerate() {
         if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push('.');
+            out.push(separator);
         }
         out.push(c);
     }
@@ -223,6 +239,11 @@ mod tests {
         );
         assert_eq!(format_vnd(1_250_000), "1.250.000 đ");
         assert_eq!(group_thousands(-950), "-950");
+        assert_eq!(commas(1_250_000), "1,250,000");
+        assert_eq!(
+            (cents(125_005), cents(-7)),
+            ("1,250.05".into(), "-0.07".into())
+        );
     }
 
     #[test]

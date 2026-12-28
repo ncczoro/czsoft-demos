@@ -1,0 +1,19 @@
+[package]
+name = "accessibility-audit"
+description = "Checks HTML pages for accessibility barriers a program can decide for certain, compared with the W3C's own test cases."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "accessibility-audit"
+path = "src/main.rs"
+test = false

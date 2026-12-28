@@ -456,6 +456,95 @@ pub fn mae(actual: &[f64], forecast: &[f64]) -> f64 {
         / n
 }
 
+/// Ordinary least squares with standard errors. Give an all-ones column for the intercept.
+#[derive(Clone, Debug)]
+pub struct Ols {
+    pub coefficients: Vec<f64>,
+    pub errors: Vec<f64>,
+    /// Standard deviation of what the model does not explain.
+    pub residual: f64,
+    pub r2: f64,
+}
+
+impl Ols {
+    /// `None` when there are too few rows, or when a column is a combination of others.
+    pub fn fit(rows: &[Vec<f64>], y: &[f64]) -> Option<Self> {
+        let (n, k) = (rows.len(), rows.first()?.len());
+        if n <= k {
+            return None;
+        }
+        let mut a = vec![vec![0.0; k]; k];
+        let mut b = vec![0.0; k];
+        for (row, y) in rows.iter().zip(y) {
+            for i in 0..k {
+                b[i] += row[i] * y;
+                for j in 0..k {
+                    a[i][j] += row[i] * row[j];
+                }
+            }
+        }
+        let inverse = invert(a)?;
+        let coefficients: Vec<f64> = inverse
+            .iter()
+            .map(|r| r.iter().zip(&b).map(|(x, y)| x * y).sum())
+            .collect();
+        let fitted =
+            |row: &Vec<f64>| -> f64 { row.iter().zip(&coefficients).map(|(x, c)| x * c).sum() };
+        let sse: f64 = rows
+            .iter()
+            .zip(y)
+            .map(|(r, y)| (y - fitted(r)).powi(2))
+            .sum();
+        let mean = y.iter().sum::<f64>() / n as f64;
+        let sst: f64 = y.iter().map(|y| (y - mean).powi(2)).sum();
+        let variance = sse / (n - k) as f64;
+        Some(Ols {
+            errors: (0..k)
+                .map(|i| (variance * inverse[i][i]).max(0.0).sqrt())
+                .collect(),
+            residual: variance.sqrt(),
+            r2: if sst > 0.0 { 1.0 - sse / sst } else { 0.0 },
+            coefficients,
+        })
+    }
+
+    pub fn predict(&self, row: &[f64]) -> f64 {
+        row.iter().zip(&self.coefficients).map(|(x, c)| x * c).sum()
+    }
+}
+
+/// Gauss-Jordan with row exchange; `None` when the matrix has no usable inverse.
+fn invert(mut a: Vec<Vec<f64>>) -> Option<Vec<Vec<f64>>> {
+    let n = a.len();
+    let scale: Vec<f64> = (0..n).map(|i| a[i][i].abs().max(1e-300)).collect();
+    let mut inverse: Vec<Vec<f64>> = (0..n)
+        .map(|i| (0..n).map(|j| f64::from(u8::from(i == j))).collect())
+        .collect();
+    for c in 0..n {
+        let pivot = (c..n).max_by(|x, y| a[*x][c].abs().total_cmp(&a[*y][c].abs()))?;
+        if a[pivot][c].abs() < scale[c] * 1e-10 {
+            return None;
+        }
+        a.swap(c, pivot);
+        inverse.swap(c, pivot);
+        let p = a[c][c];
+        for j in 0..n {
+            a[c][j] /= p;
+            inverse[c][j] /= p;
+        }
+        for r in 0..n {
+            let factor = a[r][c];
+            if r != c && factor != 0.0 {
+                for j in 0..n {
+                    a[r][j] -= factor * a[c][j];
+                    inverse[r][j] -= factor * inverse[c][j];
+                }
+            }
+        }
+    }
+    Some(inverse)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -526,5 +615,27 @@ mod tests {
         assert_eq!((c.precision(), c.recall(), c.accuracy()), (0.5, 0.5, 0.5));
         assert_eq!(auc(&[0.1, 0.9], &[false, true]), 1.0);
         assert!((mape(&[100.0, 200.0], &[110.0, 180.0]) - 0.1).abs() < 1e-9);
+    }
+
+    #[test]
+    fn least_squares_finds_the_coefficients_and_their_errors() {
+        let mut rng = Rng::new(5);
+        let rows: Vec<Vec<f64>> = (0..500)
+            .map(|_| vec![1.0, rng.normal(0.0, 1.0), rng.normal(0.0, 10.0)])
+            .collect();
+        let y: Vec<f64> = rows
+            .iter()
+            .map(|r| 3.0 + 2.0 * r[1] - 0.5 * r[2] + rng.normal(0.0, 1.0))
+            .collect();
+        let fit = Ols::fit(&rows, &y).unwrap();
+        for (c, truth) in fit.coefficients.iter().zip([3.0, 2.0, -0.5]) {
+            assert!((c - truth).abs() < 0.15, "{:?}", fit.coefficients);
+        }
+        assert!((fit.errors[1] - 0.045).abs() < 0.01, "{:?}", fit.errors);
+        assert!((fit.residual - 1.0).abs() < 0.1 && fit.r2 > 0.9);
+        // The same column twice has no single answer.
+        let twice: Vec<Vec<f64>> = rows.iter().map(|r| vec![1.0, r[1], r[1]]).collect();
+        assert!(Ols::fit(&twice, &y).is_none());
+        assert!(Ols::fit(&rows[..3], &y[..3]).is_none());
     }
 }

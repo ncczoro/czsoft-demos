@@ -1,0 +1,20 @@
+[package]
+name = "multilingual-search"
+description = "Finds the right help article for questions in any language without translating anything."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+czai.workspace = true
+serde_json.workspace = true
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "multilingual-search"
+path = "src/main.rs"
+test = false
