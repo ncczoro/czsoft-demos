@@ -31,10 +31,11 @@ cargo test -p energy-baseline                                   # tests: no mode
 
 On 28 December 2026.
 
-**Buildings somebody else has worked out.** [ComStock](https://comstock.nrel.gov/) by the US National Renewable Energy
-Laboratory simulates commercial buildings with and without a renovation in the same weather, so the true saving is known. We
-took the 100 buildings that ship with [OpenDSM](https://github.com/opendsm/opendsm), added the hours up to days,
-learned from every second week and judged the renovation in the others. It saves 37.9% on average, from 7.9% to 62.5%.
+**Buildings somebody else has worked out.** [ComStock](https://comstock.nlr.gov/) by the US National Laboratory of the
+Rockies (formerly NREL) simulates commercial buildings with and without a renovation in the same weather, so the true
+saving is known. We took the 100 buildings that ship with [OpenDSM](https://github.com/opendsm/opendsm), added the hours
+up to days, learned from every second week and judged the renovation in the others. It saves 37.9% on average, from 7.9%
+to 62.5%.
 
 | Error of the saving, in points of the use | In the middle | Worst tenth | At most |
 | ----------------------------------------- | ------------- | ----------- | ------- |

@@ -474,7 +474,12 @@ fn place(llm: &dyn Llm, text: &str) -> Result<Option<(bool, String)>, Error> {
     };
     let country = v["country"].as_str().unwrap_or_default().trim();
     let member = EU.iter().find(|c| country.contains(*c));
-    Ok((!country.is_empty()).then(|| (member.is_some(), format!("{named} ({country})"))))
+    let shown = if named.eq_ignore_ascii_case(country) {
+        named.clone()
+    } else {
+        format!("{named} ({country})")
+    };
+    Ok((!country.is_empty()).then_some((member.is_some(), shown)))
 }
 
 /// A question with yes or no. The reason comes first: asked for the bare word, a small model says "no" too often,
@@ -866,6 +871,21 @@ mod tests {
             .json(yes(false))
             .json(yes(false));
         assert_eq!(read(&llm, EXAMPLES[3].text).unwrap().in_eu, None);
+    }
+
+    #[test]
+    fn a_country_is_shown_once() {
+        let shown = |place: &str, country: &str| {
+            let llm = Scripted::new()
+                .json(json!({"place": place}))
+                .json(json!({"country": country}));
+            super::place(&llm, "For our shops in Lyon and in Canada.").unwrap()
+        };
+        assert_eq!(shown("Canada", "Canada"), Some((false, "Canada".into())));
+        assert_eq!(
+            shown("Lyon", "France"),
+            Some((true, "Lyon (France)".into()))
+        );
     }
 
     #[test]

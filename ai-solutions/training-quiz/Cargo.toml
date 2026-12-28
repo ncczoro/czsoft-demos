@@ -1,6 +1,6 @@
 [package]
 name = "training-quiz"
-description = "x"
+description = "Writes a quiz from a company document and throws out its own bad questions."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
